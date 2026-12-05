@@ -49,7 +49,7 @@ def simulated(meta):
     elif meta["policy"] == "uncalibrated":
         N, w, _ = run_policy(arr, svc, y, "predictive", erl, tau=tb.TAU, F=F, k=0.0, cooldown=0)
     else:
-        N, w, _ = run_policy(arr, svc, y, "reactive", lambda jobs: size_util(jobs / DT, mu0, 0.7), tau=tb.TAU)
+        N, w, _ = run_policy(arr, svc, y, "reactive", lambda jobs: size_util(jobs / DT, mu0, meta.get("reactive_u", 0.7)), tau=tb.TAU)
     m = job_metrics(arr, svc, w, N, M + WARM, tb.TSTAR)
     return {"sim_viol_pct": m["viol_pct"], "sim_over_pct": m["over_pct"], "sim_mean_nodes": N[M + WARM:].mean()}
 
