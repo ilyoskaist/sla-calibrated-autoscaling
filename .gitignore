@@ -8,3 +8,12 @@ results/testbed/*/events.jsonl
 results/testbed/*/starts-*.log
 results/testbed/*/t0
 results/testbed/*/sched.json
+testbed/calibration.json
+results/testbed_server/_calibration/
+results/testbed_server/*.log
+results/testbed_server/*/*/events.jsonl
+results/testbed_server/*/*/starts-*.log
+results/testbed_server/*/*/t0
+results/testbed_server/*/*/sched.json
+.venv/
+server_report.txt

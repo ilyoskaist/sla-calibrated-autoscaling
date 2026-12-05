@@ -37,7 +37,8 @@ def measured(d):
 
 
 def simulated(meta):
-    arr, svc = tb.build_jobs(meta["days"])
+    arr, svc = tb.build_jobs(meta["days"], seed=meta.get("seed", 0), rate=meta.get("rate", 1.8),
+                             trace=meta.get("trace", "azure_llm_conv"))
     T = (meta["days"] + 1) * M
     y = np.bincount((arr // DT).astype(int), minlength=T).astype(float)
     F = fc_holt_winters(y, tb.TAU)
@@ -57,12 +58,20 @@ def simulated(meta):
 if __name__ == "__main__":
     base = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "results", "testbed")
     rows = []
-    for name in sorted(os.listdir(base)):
-        d = os.path.join(base, name)
-        if os.path.exists(os.path.join(d, "meta.json")):
-            meta, m = measured(d)
-            rows.append({"policy": name, "target_pct": 100 * meta["eps"], **m, **simulated(meta)})
-    df = pd.DataFrame(rows).set_index("policy")
-    df.to_csv(os.path.join(base, "summary.csv"))
+    for root, _, files in sorted(os.walk(base)):
+        if "meta.json" in files and "jobs.csv" in files:
+            meta, m = measured(root)
+            rel = os.path.relpath(root, base).split(os.sep)
+            rows.append({"policy": rel[0], "run": rel[1] if len(rel) > 1 else "-",
+                         "target_pct": 100 * meta["eps"], **m, **simulated(meta)})
+    df = pd.DataFrame(rows)
+    df.to_csv(os.path.join(base, "summary.csv"), index=False)
     pd.set_option("display.width", 250)
-    print(df.round(2).T.to_string())
+    cols = ["viol_pct", "sim_viol_pct", "mean_nodes", "sim_mean_nodes", "over_pct", "mean_wait_s",
+            "p99_wait_s", "max_nodes", "svc_ratio", "boot_p50_s", "boot_p95_s"]
+    g = df.groupby("policy")[cols]
+    out = g.mean().round(2)
+    out.insert(0, "runs", g.size())
+    out.insert(2, "viol_sd", g["viol_pct"].std().round(2))
+    print(out.T.to_string())
+    out.to_csv(os.path.join(base, "summary_by_policy.csv"))
