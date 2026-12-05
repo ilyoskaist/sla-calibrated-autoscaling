@@ -7,6 +7,14 @@ import urllib.request
 
 IMAGE = "apache/spark:3.5.3-python3"
 NET = "sparknet"
+# CPU pinning (docker --cpuset-cpus syntax, e.g. "16-31"); empty = no pinning.
+WORKER_CPUSET = os.environ.get("WORKER_CPUSET", "")
+INFRA_CPUSET = os.environ.get("INFRA_CPUSET", "")
+DRIVER_CPUS = os.environ.get("DRIVER_CPUS", "1.0")
+
+
+def _pin(cpuset):
+    return ["--cpuset-cpus", cpuset] if cpuset else []
 HERE = os.path.dirname(os.path.abspath(__file__))
 _opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # container IPs are local
 
@@ -31,7 +39,7 @@ def cleanup():
 def start_master():
     sh("docker", "network", "create", NET, check=False)
     sh("docker", "run", "-d", "--name", "spark-master", "--hostname", "spark-master", "--network", NET,
-       "--label", "autoscale-testbed", IMAGE, "/opt/spark/bin/spark-class",
+       "--label", "autoscale-testbed", *_pin(INFRA_CPUSET), IMAGE, "/opt/spark/bin/spark-class",
        "org.apache.spark.deploy.master.Master", "--host", "spark-master")
     return ip_of("spark-master")
 
@@ -40,7 +48,8 @@ def start_worker(i, shared_dir):
     """Starts unthrottled so that the JVMs boot quickly; throttle() is applied once it serves."""
     name = f"spark-w{i}"
     sh("docker", "run", "-d", "--name", name, "--hostname", name, "--network", NET,
-       "--label", "autoscale-testbed", "--memory", "1100m", "-v", f"{shared_dir}:/shared", IMAGE, "/opt/spark/bin/spark-class",
+       "--label", "autoscale-testbed", "--memory", "1100m", *_pin(WORKER_CPUSET),
+       "-v", f"{shared_dir}:/shared", IMAGE, "/opt/spark/bin/spark-class",
        "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "-c", "1", "-m", "600m")
     return name
 
@@ -50,12 +59,14 @@ def throttle(name, cpus):
 
 
 def stop_worker(name):
-    sh("docker", "rm", "-f", name, check=False)
+    """Asynchronous: the control loop must not wait for the container to disappear."""
+    subprocess.Popen(["docker", "rm", "-f", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def start_driver(shared_dir, schedule_file):
     sh("docker", "run", "-d", "--name", "spark-driver", "--hostname", "spark-driver", "--network", NET,
-       "--label", "autoscale-testbed", "--cpus", "1.0", "-v", f"{shared_dir}:/shared", "-v", f"{HERE}:/code:ro",
+       "--label", "autoscale-testbed", "--cpus", DRIVER_CPUS, *_pin(INFRA_CPUSET),
+       "-v", f"{shared_dir}:/shared", "-v", f"{HERE}:/code:ro",
        IMAGE, "/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077",
        "--conf", "spark.driver.host=spark-driver", "--conf", "spark.driver.memory=1g",
        "/code/driver_workload.py", f"/shared/{schedule_file}", "/shared/events.jsonl", "spark://spark-master:7077")
