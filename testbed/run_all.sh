@@ -11,7 +11,15 @@
 #   INFRA_CPUSET   CPUs for the Spark master and driver  (default: the last 8 remaining CPUs)
 set -euo pipefail
 cd "$(dirname "$0")"
-[ -x ../.venv/bin/python ] && PY=../.venv/bin/python || PY=python3
+ROOT_DIR=$(cd .. && pwd)
+[ -x "$ROOT_DIR/.venv/bin/python" ] && PY="$ROOT_DIR/.venv/bin/python" || PY=python3
+if ! docker ps >/dev/null 2>&1; then
+  echo "Docker is not usable from this shell."
+  echo "If setup_server.sh has just been run, the 'docker' group is not active here yet."
+  echo "Fix: run   newgrp docker   in this terminal and start the script again"
+  echo "(or log out and in again; a tmux session started earlier must be restarted: tmux kill-server)."
+  exit 1
+fi
 
 expand() { # "16-31,40" -> one CPU id per line
   echo "$1" | tr ',' '\n' | while IFS=- read -r a b; do seq "$a" "${b:-$a}"; done
