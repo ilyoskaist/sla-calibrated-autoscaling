@@ -4,3 +4,7 @@ data/azure_functions/
 data/azure_llm/
 data/google2011/
 results/logs/
+results/testbed/*/events.jsonl
+results/testbed/*/starts-*.log
+results/testbed/*/t0
+results/testbed/*/sched.json
