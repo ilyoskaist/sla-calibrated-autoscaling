@@ -1,0 +1,5 @@
+policy,runs,viol_pct,viol_sd,sim_viol_pct,mean_nodes,sim_mean_nodes,over_pct,mean_wait_s,p99_wait_s,max_nodes,svc_ratio,boot_p50_s,boot_p95_s
+calibrated,1,5.88,,5.11,9.03,7.15,125.67,0.27,4.42,12.0,1.07,6.82,12.55
+reactive,1,58.29,,27.19,5.73,5.34,42.36,3.01,16.14,12.0,1.08,8.8,19.41
+reactive_u045,1,33.85,,5.75,7.72,8.29,75.51,1.99,17.68,12.0,1.18,12.76,24.36
+uncalibrated,1,37.62,,14.99,6.58,6.27,61.01,1.47,11.93,12.0,1.09,8.12,14.69
