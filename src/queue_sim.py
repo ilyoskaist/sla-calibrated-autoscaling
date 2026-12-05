@@ -1,0 +1,197 @@
+"""Job-level (queueing) evaluation of autoscaling policies.
+
+The cluster is a FCFS multi-server queue with a time-varying number of nodes;
+each node runs one job at a time. The SLA is defined on the waiting time:
+    P(W_q > t*) <= eps                                  (report, eq. 4.15)
+Time unit: minutes. Control step: 5 minutes.
+"""
+import heapq
+import math
+from collections import deque
+import numpy as np
+from core import M, Cluster, forecast_errors, rolling_sigma
+
+DT = 5.0          # control step, minutes
+
+
+# ----------------------------------------------------------------- Erlang C
+def erlang_c(c, a):
+    """Probability of waiting in M/M/c with offered load a = lambda/mu (c > a)."""
+    if c <= a:
+        return 1.0
+    b = 1.0
+    for k in range(1, c + 1):          # Erlang B recursion
+        b = a * b / (k + a * b)
+    return b / (1.0 - (a / c) * (1.0 - b))
+
+
+def p_wait_exceeds(c, lam, mu, tstar, cv2=1.0):
+    """P(W_q > t*) for M/M/c (cv2 = 1) or the Allen-Cunneen M/G/c approximation."""
+    a = lam / mu
+    if c <= a:
+        return 1.0
+    return erlang_c(c, a) * math.exp(-2.0 * (c * mu - lam) * tstar / (1.0 + cv2))
+
+
+def size_erlang(lam, mu, tstar, eps, cv2=1.0):
+    """Rule (4.16): the smallest c with P(W_q > t*) <= eps."""
+    if lam <= 0:
+        return 1
+    c = max(1, int(lam / mu) + 1)
+    while p_wait_exceeds(c, lam, mu, tstar, cv2) > eps:
+        c += 1
+    return c
+
+
+def size_util(lam, mu, ustar):
+    """Rule (4.3): target utilisation."""
+    return max(1, math.ceil(lam / (mu * ustar)))
+
+
+# ---------------------------------------------------------------- workload
+def make_jobs(counts_per_min, mean_rate, mean_service, cv=1.0, seed=0):
+    """Thin/scale a per-minute arrival-count trace to `mean_rate` jobs/min and draw
+    service times (exponential for cv = 1, log-normal otherwise)."""
+    rng = np.random.default_rng(seed)
+    lam = counts_per_min * (mean_rate / counts_per_min.mean())
+    n_min = rng.poisson(lam)
+    arr = np.repeat(np.arange(len(lam), dtype=float), n_min) + rng.random(n_min.sum())
+    arr.sort()
+    if cv == 1.0:
+        svc = rng.exponential(mean_service, len(arr))
+    else:
+        s2 = math.log(1.0 + cv * cv)
+        svc = rng.lognormal(math.log(mean_service) - s2 / 2, math.sqrt(s2), len(arr))
+    return arr, svc
+
+
+class QueueCluster:
+    """Event-driven FCFS queue advanced one control step at a time."""
+
+    def __init__(self, arr, svc):
+        self.arr, self.svc = arr, svc
+        self.n = len(arr)
+        self.wait = np.full(self.n, np.nan)
+        self.i = 0
+        self.busy = []
+        self.queue = deque()
+        self.now = 0.0
+
+    def _fill(self, c, t):
+        while self.queue and len(self.busy) < c:
+            j = self.queue.popleft()
+            self.wait[j] = t - self.arr[j]
+            heapq.heappush(self.busy, t + self.svc[j])
+
+    def advance(self, c, t_end):
+        arr, svc, busy, queue = self.arr, self.svc, self.busy, self.queue
+        self._fill(c, self.now)
+        i, n = self.i, self.n
+        while True:
+            ta = arr[i] if i < n else math.inf
+            tc = busy[0] if busy else math.inf
+            if min(ta, tc) >= t_end:
+                break
+            if tc <= ta:
+                heapq.heappop(busy)
+                self._fill(c, tc)
+            else:
+                if len(busy) < c and not queue:
+                    self.wait[i] = 0.0
+                    heapq.heappush(busy, ta + svc[i])
+                else:
+                    queue.append(i)
+                i += 1
+        self.i = i
+        self.now = t_end
+
+
+# -------------------------------------------------------------- closed loop
+def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta=1.0,
+               tstar=1.0, static_n=None, stab=3, cooldown=3):
+    """Closed-loop run. y[t] = arrivals in step t (the monitored signal).
+
+    policy: 'static' | 'reactive' (sizes for the current rate) |
+            'predictive' (report rule: forecast + k*sigma, cooldown) |
+            'calibrated' (forecast + online-calibrated reserve)
+    size_fn: jobs-per-step -> nodes.
+    Returns per-step node counts, waits per job, reserve trace.
+    """
+    T = len(y)
+    q = QueueCluster(arr, svc)
+    step_of = np.minimum((arr // DT).astype(int), T - 1)
+    first = np.searchsorted(step_of, np.arange(T + 1))     # job index range of each step
+    sigma = rolling_sigma(forecast_errors(y, F, tau)) if F is not None else None
+    n0 = static_n if policy == "static" else size_fn(max(y[0], 1.0))
+    cl = Cluster(n0, tau)
+    N = np.zeros(T, dtype=int)
+    R = np.full(T, np.nan)
+    r = None
+    need_hist = []
+    n_bar = max(y[:M].mean(), 1.0)
+    for t in range(T):
+        cl.tick(t)
+        N[t] = cl.active
+        q.advance(cl.active, (t + 1) * DT)
+        if policy == "static":
+            continue
+        have_fc = F is not None and not np.isnan(F[t]) and not np.isnan(sigma[t])
+        if policy == "reactive" or not have_fc:
+            need = size_fn(y[t])
+            total = cl.active + cl.n_pending
+            if need > total:
+                cl.add(t, need - total)
+            elif cl.n_pending == 0 and need < 0.9 * cl.active:
+                cl.remove(t, cl.active - need)
+        elif policy == "predictive":
+            if t - cl.last_action < cooldown:
+                continue
+            need = size_fn(max(F[t] + k * sigma[t], 0.0))
+            total = cl.active + cl.n_pending
+            if need > total:
+                cl.add(t, need - total)
+            elif cl.n_pending == 0 and total - need > 1:
+                cl.remove(t, total - need)
+        elif policy == "calibrated":
+            if r is None:
+                r = 0.0
+            # Exact feedback with one step of lag: every job of step t-1 has either
+            # started by now or has already waited longer than t*.
+            if t >= 1:
+                a, b = first[t - 1], first[t]
+                w = q.wait[a:b]
+                late = np.count_nonzero(np.isnan(w) | (w > tstar))
+                n_bar += 0.01 * ((b - a) - n_bar)            # running mean of jobs per step
+                scale = max(sigma[t], math.sqrt(max(F[t], 1.0)))
+                # job-weighted update: sum(late) / sum(jobs) -> eps
+                r += eta * scale * (late - eps * (b - a)) / n_bar
+            R[t] = r
+            P = max(F[t] + r, 0.0)
+            need = size_fn(P)
+            need_hist.append(need)
+            total = cl.active + cl.n_pending
+            if need > total:
+                cl.add(t, need - total)
+            else:
+                keep = max(need_hist[-stab:])
+                if cl.n_pending == 0 and cl.active > keep:
+                    cl.remove(t, cl.active - keep)
+        else:
+            raise ValueError(policy)
+    q.advance(cl.active, math.inf)
+    return N, q.wait, R
+
+
+def job_metrics(arr, svc, wait, N, t0_step, tstar=1.0):
+    """Metrics over jobs arriving from control step t0_step on."""
+    sel = arr >= t0_step * DT
+    w = wait[sel]
+    node_min = N[t0_step:].sum() * DT
+    return {
+        "viol_pct": 100.0 * (w > tstar).mean(),
+        "mean_wait_s": 60.0 * w.mean(),
+        "p99_wait_s": 60.0 * np.percentile(w, 99),
+        "over_pct": 100.0 * node_min / svc[sel].sum() - 100.0,
+        "node_hours": node_min / 60.0,
+        "actions": int((np.diff(N[t0_step:]) != 0).sum()),
+    }
