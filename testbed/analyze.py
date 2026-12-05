@@ -70,8 +70,8 @@ if __name__ == "__main__":
     pd.set_option("display.width", 250)
     cols = ["viol_pct", "sim_viol_pct", "mean_nodes", "sim_mean_nodes", "over_pct", "mean_wait_s",
             "p99_wait_s", "max_nodes", "svc_ratio", "boot_p50_s", "boot_p95_s"]
-    g = df.groupby("policy")[cols]
-    out = g.mean().round(2)
+    g = df.groupby("policy")
+    out = g[cols].mean().round(2)
     out.insert(0, "runs", g.size())
     out.insert(2, "viol_sd", g["viol_pct"].std().round(2))
     print(out.T.to_string())
