@@ -28,6 +28,7 @@ UNITS_PER_SEC = 65000                # k-means points processed per second at 0.
 CPUS, N_MAX = 0.25, 12
 BOOT = 8.0                           # s reserved for the real container + JVM start
 ETA, MU_ALPHA = 0.1, 0.05
+REACTIVE_U = float(os.environ.get("REACTIVE_U", 0.7))   # utilisation target of the reactive policy
 TRACE, FIRST_DAY = "azure_llm_conv", 1
 
 
@@ -186,7 +187,7 @@ def main(policy, out_dir, days=2, eps=0.05):
             elif n_boot == 0 and total - need > 1:
                 rem = total - need
         elif policy == "reactive":
-            need = size_util(y[g] / STEP, mu0, 0.7)
+            need = size_util(y[g] / STEP, mu0, REACTIVE_U)
             if need > total:
                 add = need - total
             elif n_boot == 0 and need < 0.9 * n_active:
@@ -216,7 +217,8 @@ def main(policy, out_dir, days=2, eps=0.05):
              "end": tail.done[j][1] - t0 if j in tail.done else np.nan,
              "nominal_svc": float(svc[run][j])} for j in sorted(tail.arr)]
     pd.DataFrame(rows).to_csv(os.path.join(out_dir, "jobs.csv"), index=False)
-    json.dump({"policy": policy, "eps": eps, "days": days, "boot_times": boot_times, "n0": n0},
+    json.dump({"policy": policy, "eps": eps, "days": days, "boot_times": boot_times, "n0": n0,
+               "reactive_u": REACTIVE_U},
               open(os.path.join(out_dir, "meta.json"), "w"))
     cleanup()
 
