@@ -4,8 +4,9 @@ Trace-driven study of predictive autoscaling for cloud analytics clusters.
 The controller keeps a safety reserve on top of a load forecast and tunes it
 online so that the long-run SLA-violation rate matches a target `eps`.
 
-Status: stage 1 (fluid capacity model on real workload traces). Queue-level
-(Erlang C) evaluation and a real Spark testbed are still to be done.
+Status: stage 1 (fluid capacity model), stage 2 (job-level queueing model with
+Erlang C sizing) and stage 3 (step-size sensitivity, regime change) are done on
+real workload traces. A real Spark testbed is still to be done.
 
 ## Traces
 
@@ -26,6 +27,9 @@ under CC-BY; cite the original papers when using the data.
 - `src/heavy_forecasts.py` – ARIMA, Prophet and LSTM baselines (cached in `results/forecasts/`)
 - `src/run_stage1.py` – all methods at the default settings
 - `src/run_pareto.py`, `src/run_stage1_final.py` – cost vs SLA sweeps, tables, figures
+- `src/queue_sim.py` – FCFS multi-server queue, Erlang C sizing, job-level calibration
+- `src/run_stage2_validate.py`, `src/run_stage2.py`, `src/run_stage2_summary.py` – job-level SLA evaluation
+- `src/run_stage3_eta.py` – step size `eta`, regime change, online service-time estimate
 - `src/check_reproduction.py` – synthetic workload sanity check
 - `results/` – tables (CSV) and figures
 

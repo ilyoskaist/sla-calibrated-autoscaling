@@ -27,10 +27,10 @@ def util_fn(u):
 def erl_fn(eps, cv2=1.0):
     cache = {}
 
-    def f(jobs):
-        key = round(jobs, 1)
+    def f(jobs, mu=MU):
+        key = (round(jobs, 1), round(mu, 3))
         if key not in cache:
-            cache[key] = size_erlang(key / DT, MU, TSTAR, eps, cv2)
+            cache[key] = size_erlang(key[0] / DT, key[1], TSTAR, eps, cv2)
         return cache[key]
     return f
 

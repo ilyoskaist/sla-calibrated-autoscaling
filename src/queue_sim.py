@@ -49,7 +49,7 @@ def size_util(lam, mu, ustar):
 
 
 # ---------------------------------------------------------------- workload
-def make_jobs(counts_per_min, mean_rate, mean_service, cv=1.0, seed=0):
+def make_jobs(counts_per_min, mean_rate, mean_service, cv=1.0, seed=0, shift=None):
     """Thin/scale a per-minute arrival-count trace to `mean_rate` jobs/min and draw
     service times (exponential for cv = 1, log-normal otherwise)."""
     rng = np.random.default_rng(seed)
@@ -62,6 +62,8 @@ def make_jobs(counts_per_min, mean_rate, mean_service, cv=1.0, seed=0):
     else:
         s2 = math.log(1.0 + cv * cv)
         svc = rng.lognormal(math.log(mean_service) - s2 / 2, math.sqrt(s2), len(arr))
+    if shift is not None:                 # regime change: (time in minutes, service-time factor)
+        svc = np.where(arr >= shift[0], svc * shift[1], svc)
     return arr, svc
 
 
@@ -108,33 +110,45 @@ class QueueCluster:
 
 # -------------------------------------------------------------- closed loop
 def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta=1.0,
-               tstar=1.0, static_n=None, stab=3, cooldown=3):
+               tstar=1.0, static_n=None, stab=3, cooldown=3, sigma=None, r0=0.0, n0=None,
+               mu_online=False, mu_alpha=0.05):
     """Closed-loop run. y[t] = arrivals in step t (the monitored signal).
 
     policy: 'static' | 'reactive' (sizes for the current rate) |
             'predictive' (report rule: forecast + k*sigma, cooldown) |
             'calibrated' (forecast + online-calibrated reserve)
     size_fn: jobs-per-step -> nodes.
+    mu_online=True: the mean service time is re-estimated online (exponential
+    moving average over the jobs of each step, two steps old so that most have
+    finished) and passed to size_fn(jobs, mu), which must then accept it.
     Returns per-step node counts, waits per job, reserve trace.
     """
     T = len(y)
     q = QueueCluster(arr, svc)
     step_of = np.minimum((arr // DT).astype(int), T - 1)
     first = np.searchsorted(step_of, np.arange(T + 1))     # job index range of each step
-    sigma = rolling_sigma(forecast_errors(y, F, tau)) if F is not None else None
-    n0 = static_n if policy == "static" else size_fn(max(y[0], 1.0))
+    if sigma is None and F is not None:
+        sigma = rolling_sigma(forecast_errors(y, F, tau))
+    if n0 is None:
+        n0 = static_n if policy == "static" else size_fn(max(y[0], 1.0))
     cl = Cluster(n0, tau)
     N = np.zeros(T, dtype=int)
     R = np.full(T, np.nan)
     r = None
     need_hist = []
     n_bar = max(y[:M].mean(), 1.0)
+    s_bar = None
+    size0 = size_fn
     for t in range(T):
         cl.tick(t)
         N[t] = cl.active
         q.advance(cl.active, (t + 1) * DT)
         if policy == "static":
             continue
+        if mu_online and t >= 2 and first[t - 1] > first[t - 2]:
+            m_ = svc[first[t - 2]:first[t - 1]].mean()
+            s_bar = m_ if s_bar is None else s_bar + mu_alpha * (m_ - s_bar)
+            size_fn = lambda jobs, _mu=1.0 / s_bar: size0(jobs, _mu)
         have_fc = F is not None and not np.isnan(F[t]) and not np.isnan(sigma[t])
         if policy == "reactive" or not have_fc:
             need = size_fn(y[t])
@@ -154,7 +168,7 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
                 cl.remove(t, total - need)
         elif policy == "calibrated":
             if r is None:
-                r = 0.0
+                r = r0
             # Exact feedback with one step of lag: every job of step t-1 has either
             # started by now or has already waited longer than t*.
             if t >= 1:
@@ -164,7 +178,8 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
                 n_bar += 0.01 * ((b - a) - n_bar)            # running mean of jobs per step
                 scale = max(sigma[t], math.sqrt(max(F[t], 1.0)))
                 # job-weighted update: sum(late) / sum(jobs) -> eps
-                r += eta * scale * (late - eps * (b - a)) / n_bar
+                z = (late - eps * (b - a)) / n_bar           # excess late jobs, in steps' worth of jobs
+                r += eta * scale * z
             R[t] = r
             P = max(F[t] + r, 0.0)
             need = size_fn(P)
