@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/azure_functions/
+data/azure_llm/
+data/google2011/
+results/logs/

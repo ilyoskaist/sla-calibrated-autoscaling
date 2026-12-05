@@ -1,0 +1,27 @@
+{
+ "azure_functions_all": {
+  "alpha": 0.1,
+  "beta": 0.0,
+  "gamma": 0.5
+ },
+ "azure_functions_http": {
+  "alpha": 0.3,
+  "beta": 0.0,
+  "gamma": 0.5
+ },
+ "azure_llm_conv": {
+  "alpha": 0.7,
+  "beta": 0.0,
+  "gamma": 0.05
+ },
+ "azure_llm_code": {
+  "alpha": 0.5,
+  "beta": 0.05,
+  "gamma": 0.05
+ },
+ "google2011_jobs": {
+  "alpha": 0.1,
+  "beta": 0.0,
+  "gamma": 0.3
+ }
+}
