@@ -60,6 +60,8 @@ print('CPU quota test: wall %.2fs, cpu %.2fs (ratio %.1f, expected about 4)' % (
     else
       echo "Spark image: not present (will need: docker pull apache/spark:3.5.3-python3, about 540 MB)"
     fi
+  elif ! pgrep -x dockerd >/dev/null 2>&1; then
+    echo "daemon: NOT running (start it with: sudo systemctl start docker)"
   elif sudo -n true 2>/dev/null; then
     echo "daemon: needs sudo (passwordless sudo is available)"
   else
