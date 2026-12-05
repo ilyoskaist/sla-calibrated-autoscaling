@@ -22,15 +22,16 @@ def measured(d):
     steps = pd.read_csv(os.path.join(d, "steps.csv"))
     meta = json.load(open(os.path.join(d, "meta.json")))
     t_end = (steps.k.max() + 1) * tb.STEP
-    j = jobs[(jobs.arr >= WARM * tb.STEP) & (jobs.arr < t_end)]
+    warm = min(WARM, len(steps) // 5)              # short smoke runs keep most of their steps
+    j = jobs[(jobs.arr >= warm * tb.STEP) & (jobs.arr < t_end)]
     w = (j.start - j.arr).fillna(np.inf)
     busy = (j.end - j.start).sum()
-    node_s = steps[steps.k >= WARM].active.sum() * tb.STEP
+    node_s = steps[steps.k >= warm].active.sum() * tb.STEP
     b = np.array(meta["boot_times"]) if meta["boot_times"] else np.array([np.nan])
     return meta, {
         "jobs": len(j), "viol_pct": 100 * (w > tb.TSTAR).mean(), "mean_wait_s": w[np.isfinite(w)].mean(),
         "p99_wait_s": np.percentile(w[np.isfinite(w)], 99), "over_pct": 100 * node_s / busy - 100,
-        "mean_nodes": steps[steps.k >= WARM].active.mean(), "max_nodes": steps.active.max(),
+        "mean_nodes": steps[steps.k >= warm].active.mean(), "max_nodes": steps.active.max(),
         "svc_ratio": ((j.end - j.start) / j.nominal_svc).median(), "boot_p50_s": np.nanmedian(b),
         "boot_p95_s": np.nanpercentile(b, 95), "unfinished": int(j.end.isna().sum()),
     }
