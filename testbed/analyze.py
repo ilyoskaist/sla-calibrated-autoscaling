@@ -34,6 +34,10 @@ def measured(d):
         "mean_nodes": steps[steps.k >= warm].active.mean(), "max_nodes": steps.active.max(),
         "svc_ratio": ((j.end - j.start) / j.nominal_svc).median(), "boot_p50_s": np.nanmedian(b),
         "boot_p95_s": np.nanpercentile(b, 95), "unfinished": int(j.end.isna().sum()),
+        "workers_added": int(steps.added.sum()),
+        # share of jobs that were the first one on a fresh worker and broke the SLA
+        "viol_first_job_pct": (100 * ((w > tb.TSTAR) & ~j.host.duplicated() & (j.host != "")).mean()
+                               if "host" in j and j.host.notna().any() else np.nan),
     }
 
 
@@ -69,7 +73,8 @@ if __name__ == "__main__":
     df.to_csv(os.path.join(base, "summary.csv"), index=False)
     pd.set_option("display.width", 250)
     cols = ["viol_pct", "sim_viol_pct", "mean_nodes", "sim_mean_nodes", "over_pct", "mean_wait_s",
-            "p99_wait_s", "max_nodes", "svc_ratio", "boot_p50_s", "boot_p95_s"]
+            "p99_wait_s", "max_nodes", "svc_ratio", "boot_p50_s", "boot_p95_s", "workers_added",
+            "viol_first_job_pct"]
     g = df.groupby("policy")
     out = g[cols].mean().round(2)
     out.insert(0, "runs", g.size())
