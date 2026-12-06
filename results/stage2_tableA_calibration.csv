@@ -1,9 +1,9 @@
 ,,1.0,2.0,5.0,10.0
-Calibrated: HW + Erlang C,azure_functions_all,0.96 ± 0.10,1.95 ± 0.14,4.93 ± 0.13,9.93 ± 0.10
-Calibrated: HW + Erlang C,azure_functions_http,1.13 ± 0.09,1.75 ± 0.05,5.09 ± 0.06,10.10 ± 0.08
-Calibrated: HW + Erlang C,azure_llm_conv,0.86 ± 0.29,1.80 ± 0.26,4.89 ± 0.25,10.04 ± 0.25
-Calibrated: HW + Erlang C,azure_llm_code,0.73 ± 0.13,1.63 ± 0.13,4.58 ± 0.25,9.05 ± 0.37
-Calibrated: HW + Erlang C,google2011_jobs,0.94 ± 0.02,1.90 ± 0.05,4.88 ± 0.10,9.85 ± 0.10
+Calibrated: HW + Erlang C,azure_functions_all,0.99 ± 0.11,1.97 ± 0.12,4.94 ± 0.15,9.94 ± 0.10
+Calibrated: HW + Erlang C,azure_functions_http,1.27 ± 0.07,2.21 ± 0.06,5.23 ± 0.08,10.21 ± 0.13
+Calibrated: HW + Erlang C,azure_llm_conv,0.71 ± 0.37,1.68 ± 0.29,4.87 ± 0.21,10.13 ± 0.19
+Calibrated: HW + Erlang C,azure_llm_code,1.05 ± 0.19,1.87 ± 0.41,4.98 ± 0.48,10.06 ± 0.35
+Calibrated: HW + Erlang C,google2011_jobs,1.00 ± 0.02,1.99 ± 0.03,4.97 ± 0.05,9.98 ± 0.05
 Uncalibrated: HW + Erlang C,azure_functions_all,3.14 ± 0.65,5.00 ± 1.01,9.61 ± 1.25,15.45 ± 1.73
 Uncalibrated: HW + Erlang C,azure_functions_http,4.33 ± 0.24,6.23 ± 0.47,10.61 ± 0.69,16.63 ± 1.17
 Uncalibrated: HW + Erlang C,azure_llm_conv,4.62 ± 1.31,7.29 ± 1.49,13.08 ± 1.94,20.84 ± 2.16
