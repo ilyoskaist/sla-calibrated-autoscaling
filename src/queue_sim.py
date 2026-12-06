@@ -111,12 +111,20 @@ class QueueCluster:
 # -------------------------------------------------------------- closed loop
 def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta=1.0,
                tstar=1.0, static_n=None, stab=3, cooldown=3, sigma=None, r0=0.0, n0=None,
-               mu_online=False, mu_alpha=0.05):
+               mu_online=False, mu_alpha=0.05, conf=None):
     """Closed-loop run. y[t] = arrivals in step t (the monitored signal).
 
     policy: 'static' | 'reactive' (sizes for the current rate) |
             'predictive' (report rule: forecast + k*sigma, cooldown) |
-            'calibrated' (forecast + online-calibrated reserve)
+            'calibrated' (forecast + online-calibrated reserve) |
+            'conformal' (forecast + conformal quantile of past forecast errors; the
+                         miscoverage level a is adapted online, see `conf`)
+    conf: {"mode": "aci", "alpha": target miscoverage, "gamma": step}  -- adaptive conformal
+          inference (Gibbs & Candes 2021): a += gamma * (alpha - [y > forecast + reserve]);
+          {"mode": "pace", "up": 1.0, "down": 0.2, "roll": steps, "a_min", "a_max"} -- the
+          level is paced by the SLA error e = max(rolling, cumulative violation rate) - eps
+          with asymmetric steps (the BACC recursion, Liu et al. 2026, without its
+          fixed-period budget ceiling and with the same Erlang C sizing as the other rules).
     size_fn: jobs-per-step -> nodes.
     mu_online=True: the mean service time is re-estimated online (exponential
     moving average over the jobs of each step, two steps old so that most have
@@ -183,6 +191,40 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
             R[t] = r
             P = max(F[t] + r, 0.0)
             need = size_fn(P)
+            need_hist.append(need)
+            total = cl.active + cl.n_pending
+            if need > total:
+                cl.add(t, need - total)
+            else:
+                keep = max(need_hist[-stab:])
+                if cl.n_pending == 0 and cl.active > keep:
+                    cl.remove(t, cl.active - keep)
+        elif policy == "conformal":
+            if r is None:
+                r = conf.get("a0", conf.get("alpha", eps))        # r holds the level a here
+                err_f = forecast_errors(y, F, tau)
+                q_hist = np.full(T, np.nan)
+                late_n, job_n = np.zeros(T), np.zeros(T)
+            if conf["mode"] == "aci":
+                if t >= tau and not np.isnan(q_hist[t - tau]):
+                    miss = float(y[t] > F[t - tau] + q_hist[t - tau])
+                    r += conf.get("gamma", 0.01) * (conf["alpha"] - miss)
+            elif t >= 1:
+                a, b = first[t - 1], first[t]
+                w = q.wait[a:b]
+                late_n[t], job_n[t] = np.count_nonzero(np.isnan(w) | (w > tstar)), b - a
+                lo = max(0, t - conf.get("roll", 36) + 1)
+                roll = late_n[lo:t + 1].sum() / max(job_n[lo:t + 1].sum(), 1.0)
+                cum = late_n[:t + 1].sum() / max(job_n[:t + 1].sum(), 1.0)
+                e = max(roll, cum) - eps
+                r -= (conf.get("up", 1.0) if e > 0 else conf.get("down", 0.2)) * e
+                r = min(max(r, conf.get("a_min", 0.001)), conf.get("a_max", 0.5))
+            R[t] = r
+            known = err_f[max(0, t - M + 1):t + 1]
+            known = known[~np.isnan(known)]
+            reserve = float(np.quantile(known, min(max(1.0 - r, 0.0), 1.0)))
+            q_hist[t] = reserve
+            need = size_fn(max(F[t] + reserve, 0.0))
             need_hist.append(need)
             total = cl.active + cl.n_pending
             if need > total:
