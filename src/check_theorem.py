@@ -19,7 +19,7 @@ for name in TRACES:
     y = np.bincount((arr//DT).astype(int), minlength=T).astype(float)
     t0 = TRACES[name]*M; F = fc_holt_winters(y, H)
     for eps in (0.05, 0.01):
-      for lab, kw in (("every step", {}), ("daily", dict(scale_every=M, scale_from=t0)), ("frozen", dict(scale_every=math.inf, scale_from=t0))):
+      for lab, kw in (("every step", dict(scale_every=1)), ("daily", dict(scale_every=M, scale_from=t0)), ("frozen", dict(scale_every=math.inf, scale_from=t0))):
         log={}
         N,w,R = run_policy(arr, svc, y, "calibrated", erl_fn(eps), tau=H, F=F, eps=eps, eta=ETA, tstar=TSTAR, log=log, **kw)
         m = job_metrics(arr, svc, w, N, t0, TSTAR)

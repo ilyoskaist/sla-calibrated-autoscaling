@@ -51,7 +51,8 @@ def simulated(meta):
     erl = lambda jobs, mu=mu0: size_erlang(max(jobs, 0.0) / DT, mu, tb.TSTAR, eps)
     if meta["policy"] == "calibrated":
         N, w, _ = run_policy(arr, svc, y, "calibrated", erl, tau=tb.TAU, F=F, eps=eps, eta=tb.ETA,
-                             tstar=tb.TSTAR, mu_online=True, mu_alpha=tb.MU_ALPHA)
+                             tstar=tb.TSTAR, mu_online=True, mu_alpha=tb.MU_ALPHA,
+                             scale_every=meta.get("scale_every", 1))
     elif meta["policy"] == "uncalibrated":
         N, w, _ = run_policy(arr, svc, y, "predictive", erl, tau=tb.TAU, F=F, k=0.0, cooldown=0)
     else:

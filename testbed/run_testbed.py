@@ -12,6 +12,7 @@ Environment (all optional):
   RATE         mean arrival rate, jobs per second (default 1.8)
   SEED         workload seed (default 0)
   REACTIVE_U   utilisation target of the reactive policy (default 0.7)
+  SCALE_EVERY  steps between refreshes of the calibration step size (default 288 = one day)
   TRACE        workload trace (default azure_llm_conv)
   WORKER_CPUSET / INFRA_CPUSET / DRIVER_CPUS   see cluster.py
 calibration.json (written by calibrate.py) overrides UNITS_PER_SEC and BOOT.
@@ -40,6 +41,7 @@ N_MAX = int(os.environ.get("N_MAX", 12))
 RATE = float(os.environ.get("RATE", 1.8))
 SEED = int(os.environ.get("SEED", 0))
 REACTIVE_U = float(os.environ.get("REACTIVE_U", 0.7))
+SCALE_EVERY = int(os.environ.get("SCALE_EVERY", M))      # steps between refreshes of the calibration step size
 TRACE = os.environ.get("TRACE", "azure_llm_conv")
 UNITS_PER_SEC = 65000.0              # k-means points per second on a throttled worker
 BOOT = 8.0                           # s reserved for the real container + JVM start
@@ -208,6 +210,7 @@ def main(policy, out_dir, days=2, eps=0.05):
     y = np.concatenate([y_hist, np.zeros(T)])
     pending = []                    # times at which a requested container must be launched
     r, n_bar, s_bar = 0.0, max(y_hist.mean(), 1.0), MEAN_SVC
+    gain = None
     need_hist, log = [], []
     by_step = {}
     seen = 0
@@ -248,7 +251,9 @@ def main(policy, out_dir, days=2, eps=0.05):
         add = rem = 0
         if policy == "calibrated":
             n_bar += 0.01 * (n_prev - n_bar)
-            r += ETA * max(sig, math.sqrt(max(f_t, 1.0))) * (late - eps * n_prev) / n_bar
+            if gain is None or k % SCALE_EVERY == 0:       # step size, refreshed once a day by default
+                gain = ETA * max(sig, math.sqrt(max(f_t, 1.0))) / n_bar
+            r += gain * (late - eps * n_prev)
             need = erl(f_t + r, 1.0 / s_bar)
             need_hist.append(need)
             if need > total:
@@ -292,7 +297,7 @@ def main(policy, out_dir, days=2, eps=0.05):
     json.dump({"policy": policy, "eps": eps, "days": days, "boot_times": ws.boot_times, "n0": n0,
                "reactive_u": REACTIVE_U, "n_max": N_MAX, "rate": RATE, "seed": SEED, "trace": TRACE,
                "units_per_sec": UNITS_PER_SEC, "boot_reserve_s": BOOT, "steps": T,
-               "warm_start": WARM_START},
+               "warm_start": WARM_START, "scale_every": SCALE_EVERY},
               open(os.path.join(out_dir, "meta.json"), "w"))
     cleanup()
 
