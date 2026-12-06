@@ -112,7 +112,7 @@ class QueueCluster:
 def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta=1.0,
                tstar=1.0, static_n=None, stab=3, cooldown=3, sigma=None, r0=0.0, n0=None,
                mu_online=False, mu_alpha=0.05, conf=None,
-               scale_every=1, scale_from=0, log=None):
+               scale_every=M, scale_from=0, log=None):
     """Closed-loop run. y[t] = arrivals in step t (the monitored signal).
 
     policy: 'static' | 'reactive' (sizes for the current rate) |
@@ -132,7 +132,8 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
     finished) and passed to size_fn(jobs, mu), which must then accept it.
     scale_every / scale_from: the step size g = eta * scale / n_bar of the calibrated rule
     is refreshed at every step before `scale_from` and every `scale_every` steps after it
-    (math.inf: frozen). log: optional dict that receives the per-step traces
+    (math.inf: frozen). The default refreshes it once a day, which keeps the
+    bound of the guarantee (paper/theory.md, Theorem 2) informative. log: optional dict that receives the per-step traces
     g (step size), late and n (late jobs and jobs fed back at that step).
     Returns per-step node counts, waits per job, reserve trace.
     """
