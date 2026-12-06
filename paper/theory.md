@@ -140,12 +140,13 @@ range of the reserve (an a-posteriori value; R_max itself depends on the unknown
 | 1 %    | frozen      | 1.02        | 57.9                 | 0.50                             |
 
 - The identity behind the proof holds to rounding error (max. deviation 1e-11 jobs) in all 90 runs.
-- With a frozen step size the exact excess (r_T − r_0)/(g Σn) is between −0.26 and +0.18 pct. points.
+- With a frozen step size the exact excess (r_T − r_0)/(g Σn) is between −0.47 and +0.25 pct. points over the 30 runs.
 - The three schedules give the same SLA and cost, but only the daily and frozen ones have an
   informative bound; refreshing the scale at every step makes the bound vacuous (W_T large)
   although the achieved rate is the same.
-- Largest per-trace mean for the daily schedule: 1.25 % at the 1 % target and 5.20 % at the 5 %
-  target (Azure Functions HTTP), inside the bound.
+- Largest per-trace mean for the daily schedule: 1.25 % at the 1 % target and 5.19 % at the 5 %
+  target (Azure Functions HTTP). In every one of the 90 runs the achieved rate is below
+  target + bound (smallest margin 0.18 pct. points).
 
 **Consequence for the method.** The scale should be refreshed once per day rather than at every
 step. The results reported so far (stages 1–3 and the server testbed) used the every-step
