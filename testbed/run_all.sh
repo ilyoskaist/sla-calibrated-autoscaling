@@ -38,7 +38,7 @@ N_MAX=${N_MAX:-$(( NW * 3 > 48 ? 48 : NW * 3 ))}
 RATE=${RATE:-$($PY -c "print(round($N_MAX / 7, 2))")}
 SEEDS=${SEEDS:-"0 1 2"}
 export WORKER_CPUSET INFRA_CPUSET N_MAX RATE DRIVER_CPUS=${DRIVER_CPUS:-2.0}
-OUT=../results/testbed_server
+OUT=../results/${OUT_NAME:-testbed_server_v2}
 mkdir -p "$OUT"
 echo "workers on CPUs $WORKER_CPUSET ($NW), master/driver on CPUs ${INFRA_CPUSET:-any}, N_MAX=$N_MAX, RATE=$RATE jobs/s, seeds: $SEEDS"
 
@@ -62,4 +62,4 @@ run reactive_u055 reactive 0.55
 run reactive_u045 reactive 0.45
 
 $PY analyze.py "$OUT"
-echo "== finished $(date '+%F %T'). Results: results/testbed_server/summary.csv"
+echo "== finished $(date '+%F %T'). Results: $OUT/summary_by_policy.csv"

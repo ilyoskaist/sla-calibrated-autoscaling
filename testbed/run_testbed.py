@@ -62,6 +62,8 @@ class Tail:
     def __init__(self, d):
         self.d, self.pos = d, {}
         self.arr, self.start, self.done = {}, {}, {}
+        self.host = {}              # job id -> worker that ran it
+        self.warm = set()           # workers whose first job has started computing
         self.app = None
 
     def poll(self):
@@ -81,15 +83,28 @@ class Tail:
                     elif e["e"] == "d":
                         self.done[e["id"]] = (e["start"], e["end"])
                         self.start[e["id"]] = e["start"]
+                        self.host[e["id"]] = e["host"]
                     elif e["e"] == "ready":
                         self.app = e["app"]
                 else:
                     j, s = line.split()
                     self.start.setdefault(int(j), float(s))
+                    self.warm.add(f[len("starts-"):-len(".log")])
+
+
+WARM_TIMEOUT = 10.0                  # s after which a worker is throttled even without a started job
+WARM_START = os.environ.get("WARM_START", "1") == "1"   # 0: throttle at registration (cold start throttled too)
 
 
 class Workers:
-    """Worker containers: launched in background threads, throttled once they serve."""
+    """Worker containers, launched in background threads.
+
+    A worker counts as active as soon as its executor registers, but its CPU limit
+    is applied only once its first job has started computing (or after WARM_TIMEOUT).
+    The first task on a fresh executor pays a JVM/Python cold start of a few
+    hundred milliseconds of CPU; with time compressed 60x and a 0.25-CPU limit
+    this would become several trace minutes, which no real deployment sees.
+    """
 
     def __init__(self, shared_dir):
         self.shared = shared_dir
@@ -117,17 +132,23 @@ class Workers:
                     self.launching -= 1
         threading.Thread(target=go, daemon=True).start()
 
-    def refresh(self, driver_ip, app):
+    def refresh(self, driver_ip, app, warm=()):
         try:
             ex = executors(driver_ip, app)
         except Exception:
             return None
+        now = time.time()
         with self.lock:
             for name, w in self.w.items():
                 if w["state"] == "boot" and w["ip"] in ex:
-                    throttle(name, CPUS)
                     w["state"] = "active"
-                    self.boot_times.append(time.time() - w["t"])
+                    w["joined"] = now
+                    w["throttled"] = False
+                    self.boot_times.append(now - w["t"])
+                if w["state"] == "active" and not w["throttled"] and (
+                        not WARM_START or name in warm or now - w["joined"] > WARM_TIMEOUT):
+                    throttle(name, CPUS)
+                    w["throttled"] = True
         return ex
 
     def counts(self):
@@ -197,7 +218,8 @@ def main(policy, out_dir, days=2, eps=0.05):
             for p in [p for p in pending if p <= now]:
                 pending.remove(p)
                 ws.launch()
-            ws.refresh(dip, tail.app)
+            tail.poll()
+            ws.refresh(dip, tail.app, tail.warm)
             time.sleep(max(0.0, min(0.5, end - time.time())))
         tail.poll()
         ids = sorted(tail.arr)
@@ -252,7 +274,7 @@ def main(policy, out_dir, days=2, eps=0.05):
             pending.append(time.time() + max(0.0, TAU * STEP - BOOT))
         removed = 0
         if rem > 0:
-            ex = ws.refresh(dip, tail.app) or {}
+            ex = ws.refresh(dip, tail.app, tail.warm) or {}
             removed = ws.remove_idle(ex, rem)
         log.append({"k": k, "t": time.time() - t0, "y": y[g], "active": n_active, "boot": n_boot, "need": need,
                     "added": add, "removed": removed, "r": r, "s_bar": s_bar, "forecast": f_t,
@@ -265,11 +287,12 @@ def main(policy, out_dir, days=2, eps=0.05):
     nominal = svc[run]
     rows = [{"id": j, "arr": tail.arr[j] - t0, "start": tail.start.get(j, np.nan) - t0,
              "end": tail.done[j][1] - t0 if j in tail.done else np.nan,
-             "nominal_svc": float(nominal[j])} for j in sorted(tail.arr)]
+             "nominal_svc": float(nominal[j]), "host": tail.host.get(j, "")} for j in sorted(tail.arr)]
     pd.DataFrame(rows).to_csv(os.path.join(out_dir, "jobs.csv"), index=False)
     json.dump({"policy": policy, "eps": eps, "days": days, "boot_times": ws.boot_times, "n0": n0,
                "reactive_u": REACTIVE_U, "n_max": N_MAX, "rate": RATE, "seed": SEED, "trace": TRACE,
-               "units_per_sec": UNITS_PER_SEC, "boot_reserve_s": BOOT, "steps": T},
+               "units_per_sec": UNITS_PER_SEC, "boot_reserve_s": BOOT, "steps": T,
+               "warm_start": WARM_START},
               open(os.path.join(out_dir, "meta.json"), "w"))
     cleanup()
 
