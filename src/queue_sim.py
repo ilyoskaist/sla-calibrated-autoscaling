@@ -111,7 +111,8 @@ class QueueCluster:
 # -------------------------------------------------------------- closed loop
 def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta=1.0,
                tstar=1.0, static_n=None, stab=3, cooldown=3, sigma=None, r0=0.0, n0=None,
-               mu_online=False, mu_alpha=0.05, conf=None):
+               mu_online=False, mu_alpha=0.05, conf=None,
+               scale_every=1, scale_from=0, log=None):
     """Closed-loop run. y[t] = arrivals in step t (the monitored signal).
 
     policy: 'static' | 'reactive' (sizes for the current rate) |
@@ -129,6 +130,10 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
     mu_online=True: the mean service time is re-estimated online (exponential
     moving average over the jobs of each step, two steps old so that most have
     finished) and passed to size_fn(jobs, mu), which must then accept it.
+    scale_every / scale_from: the step size g = eta * scale / n_bar of the calibrated rule
+    is refreshed at every step before `scale_from` and every `scale_every` steps after it
+    (math.inf: frozen). log: optional dict that receives the per-step traces
+    g (step size), late and n (late jobs and jobs fed back at that step).
     Returns per-step node counts, waits per job, reserve trace.
     """
     T = len(y)
@@ -142,7 +147,10 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
     cl = Cluster(n0, tau)
     N = np.zeros(T, dtype=int)
     R = np.full(T, np.nan)
-    r = None
+    r = g = None
+    f_max = 0.0
+    if log is not None:
+        log.update(g=np.full(T, np.nan), late=np.zeros(T), n=np.zeros(T))
     need_hist = []
     n_bar = max(y[:M].mean(), 1.0)
     s_bar = None
@@ -185,9 +193,14 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
                 late = np.count_nonzero(np.isnan(w) | (w > tstar))
                 n_bar += 0.01 * ((b - a) - n_bar)            # running mean of jobs per step
                 scale = max(sigma[t], math.sqrt(max(F[t], 1.0)))
+                if g is None or t < scale_from or (t - scale_from) % scale_every == 0:
+                    g = eta * scale / n_bar                  # step size, in load units per late job
                 # job-weighted update: sum(late) / sum(jobs) -> eps
-                z = (late - eps * (b - a)) / n_bar           # excess late jobs, in steps' worth of jobs
-                r += eta * scale * z
+                r += g * (late - eps * (b - a))
+                f_max = max(f_max, F[t])
+                r = max(r, -f_max)                           # floor: below it forecast + reserve is 0 anyway
+                if log is not None:
+                    log["g"][t], log["late"][t], log["n"][t] = g, late, b - a
             R[t] = r
             P = max(F[t] + r, 0.0)
             need = size_fn(P)
