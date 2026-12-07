@@ -74,4 +74,11 @@ Appendix A: proofs. Appendix B: trace preparation. Appendix C: testbed calibrati
   `reports/` (many were confirmed only through search results).
 - Journal: confirm SCIE/Scopus status and quartile at submission; check length limits and the
   LaTeX template (sn-jnl), then convert the Markdown drafts.
-- Authors, affiliations, funding statement (state research project), data/code availability statement.
+- Authors and affiliations (to be supplied); data/code availability statement.
+
+## Funding statement (as supplied by the project lead)
+
+This research was funded by the 2026 Research Fund of the Samarkand State University named after
+Sharof Rashidov, grant number 1-G-2026-01.05, and by the Agency for Innovative Development under
+the Ministry of Higher Education, Science and Innovation of the Republic of Uzbekistan, grant
+number AL-9224093980.
