@@ -50,6 +50,12 @@ reached steady state within a step; Section 4.1 measures how far real workloads 
 
 ## 3.4 The calibrated reserve
 
+Fig. 1 shows the control loop.
+
+**Fig. 1** (`fig1_control_loop`). Control loop of the calibrated autoscaler. The reserve is the
+only quantity driven by the service level; the forecaster and the service-rate estimate use
+ordinary measurements.
+
 A predictive rule provisions for the forecast plus a margin. We make the margin a single
 scalar r_t, the *reserve*, measured in jobs per step, and provision for
 
