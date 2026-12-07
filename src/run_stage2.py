@@ -67,6 +67,8 @@ def one(args):
         rec("Report rule: HW + U*=0.7", k, N, w)
         N, w, _ = run_policy(arr, svc, y, "predictive", erl_fn(0.05), tau=H, F=fcs["HW"], k=k)
         rec("Report rule: HW + Erlang C", k, N, w)
+        N, w, _ = run_policy(arr, svc, y, "predictive", erl_fn(0.05), tau=H, F=fcs["Naive"], k=k)
+        rec("Report rule: Naive + Erlang C", k, N, w)
     # calibrated rule: the knob IS the SLA target
     for e in EPS_GRID:
         for fc in ("HW", "Naive", "SAR", "Oracle"):
@@ -82,6 +84,12 @@ def one(args):
         rec("Uncalibrated: HW + Erlang C", e, N, w, target=100 * e)
         N, w, _ = run_policy(arr, svc, y, "predictive", erl_fn(e), tau=H, F=fcs["Oracle"], k=0.0, cooldown=0)
         rec("Uncalibrated: Oracle + Erlang C", e, N, w, target=100 * e)
+        N, w, _ = run_policy(arr, svc, y, "predictive", erl_fn(e), tau=H, F=fcs["Naive"], k=0.0, cooldown=0)
+        rec("Uncalibrated: Naive + Erlang C", e, N, w, target=100 * e)
+        # same sizing with the scale-up/hold logic of the calibrated rule but no calibration (eta = 0)
+        for fc in ("HW", "Naive", "Oracle"):
+            N, w, _ = run_policy(arr, svc, y, "calibrated", erl_fn(e), tau=H, F=fcs[fc], eps=e, eta=0.0, tstar=TSTAR)
+            rec(f"Uncalibrated + hold: {fc} + Erlang C", e, N, w, target=100 * e)
     return rows
 
 
