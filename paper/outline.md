@@ -57,7 +57,7 @@ Appendix A: proofs. Appendix B: trace preparation. Appendix C: testbed calibrati
 
 ## Figures and tables
 
-- Fig. 1 Control loop (forecast → reserve → Erlang C → scale-up/hold; feedback from late jobs).
+- Fig. 1 Control loop (forecast → reserve → Erlang C → scale-up/hold; feedback from late jobs) — `figures/fig1_control_loop`, `src/make_fig1.py`.
 - Fig. 2 Decomposition ladder (bar chart per trace, two targets).
 - Fig. 3 Achieved vs target violation rate (calibrated, uncalibrated, conformal baselines).
 - Fig. 4 Cost–SLA frontier per trace.
