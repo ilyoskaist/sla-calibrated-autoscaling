@@ -74,7 +74,9 @@ Appendix A: proofs. Appendix B: trace preparation. Appendix C: testbed calibrati
   `reports/` (many were confirmed only through search results).
 - Journal: confirm SCIE/Scopus status and quartile at submission; check length limits and the
   LaTeX template (sn-jnl), then convert the Markdown drafts.
-- Authors and affiliations (to be supplied); data/code availability statement.
+- Authors (names and order to be supplied); affiliation: Samarkand State University named after
+  Sharof Rashidov, Samarkand, Uzbekistan (department and postal address to be supplied);
+  data/code availability statement.
 
 ## Funding statement (as supplied by the project lead)
 
