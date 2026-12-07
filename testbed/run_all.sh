@@ -47,12 +47,12 @@ if [ ! -f calibration.json ]; then
   $PY calibrate.py "$OUT/_calibration"
 fi
 
-run() { # run <name> <policy> [REACTIVE_U]
+run() { # run <name> <policy> [REACTIVE_U] [days]
   for s in $SEEDS; do
     d="$OUT/$1/seed$s"
     if [ -f "$d/meta.json" ]; then echo "== skip $1 seed $s (done)"; continue; fi
     echo "== $(date '+%F %T') $1 seed $s"
-    SEED=$s REACTIVE_U=${3:-0.7} $PY run_testbed.py "$2" "$d" 2 0.05 2>&1 | tee "$OUT/$1-seed$s.log" | grep -E "^step|Error|Traceback" || true
+    SEED=$s REACTIVE_U=${3:-0.7} $PY run_testbed.py "$2" "$d" "${4:-2}" 0.05 2>&1 | tee "$OUT/$1-seed$s.log" | grep -E "^step|Error|Traceback" || true
   done
 }
 run calibrated calibrated
@@ -63,6 +63,12 @@ run reactive_u045 reactive 0.45
 # calibrated rule with the step size refreshed once a day (the runs in 'calibrated'
 # recorded before this option existed refreshed it at every step)
 run calibrated_daily calibrated
+# five-day runs (2 hours each): does the late fraction settle at the target after the start-up
+# transient, and what does the reactive rule cost over the same period
+run calibrated_daily_5d calibrated 0.7 5
+# Erlang C on the forecast without the reserve but with the same hold rule
+run uncalibrated_hold uncalibrated_hold
+run reactive_u055_5d reactive 0.55 5
 
 $PY analyze.py "$OUT"
 echo "== finished $(date '+%F %T'). Results: $OUT/summary_by_policy.csv"

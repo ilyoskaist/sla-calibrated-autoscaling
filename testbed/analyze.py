@@ -35,6 +35,10 @@ def measured(d):
         "svc_ratio": ((j.end - j.start) / j.nominal_svc).median(), "boot_p50_s": np.nanmedian(b),
         "boot_p95_s": np.nanpercentile(b, 95), "unfinished": int(j.end.isna().sum()),
         "workers_added": int(steps.added.sum()),
+        # late fraction on the last day of the run, and day by day (the first day excludes the warm-up)
+        "viol_last_day_pct": 100 * (w > tb.TSTAR)[j.arr >= t_end - M * tb.STEP].mean(),
+        "viol_by_day": " ".join(f"{100 * (w > tb.TSTAR)[(j.arr // (M * tb.STEP)) == d].mean():.2f}"
+                                for d in range(int(np.ceil(t_end / (M * tb.STEP))))),
         # share of jobs that were the first one on a fresh worker and broke the SLA
         "viol_first_job_pct": (100 * ((w > tb.TSTAR) & ~j.host.duplicated() & (j.host != "")).mean()
                                if "host" in j and j.host.notna().any() else np.nan),
@@ -53,6 +57,8 @@ def simulated(meta):
         N, w, _ = run_policy(arr, svc, y, "calibrated", erl, tau=tb.TAU, F=F, eps=eps, eta=tb.ETA,
                              tstar=tb.TSTAR, mu_online=True, mu_alpha=tb.MU_ALPHA,
                              scale_every=meta.get("scale_every", 1))
+    elif meta["policy"] == "uncalibrated_hold":       # eta = 0: no calibration, same scale-up/hold logic
+        N, w, _ = run_policy(arr, svc, y, "calibrated", erl, tau=tb.TAU, F=F, eps=eps, eta=0.0, tstar=tb.TSTAR)
     elif meta["policy"] == "uncalibrated":
         N, w, _ = run_policy(arr, svc, y, "predictive", erl, tau=tb.TAU, F=F, k=0.0, cooldown=0)
     else:
@@ -74,7 +80,7 @@ if __name__ == "__main__":
     df.to_csv(os.path.join(base, "summary.csv"), index=False)
     pd.set_option("display.width", 250)
     cols = ["viol_pct", "sim_viol_pct", "mean_nodes", "sim_mean_nodes", "over_pct", "mean_wait_s",
-            "p99_wait_s", "max_nodes", "svc_ratio", "boot_p50_s", "boot_p95_s", "workers_added",
+            "viol_last_day_pct", "p99_wait_s", "max_nodes", "svc_ratio", "boot_p50_s", "boot_p95_s", "workers_added",
             "viol_first_job_pct"]
     g = df.groupby("policy")
     out = g[cols].mean().round(2)
