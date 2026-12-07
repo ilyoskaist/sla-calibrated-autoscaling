@@ -201,7 +201,7 @@ i9-14900KF, 32 logical CPUs, 123 GB RAM, Ubuntu 26.04).
   are excluded. Per-machine calibration fixes the task size that gives the nominal service time.
 
 Policies on the testbed: calibrated, uncalibrated Erlang C, and reactive utilisation with
-U* ∈ {0.45, 0.55, 0.70}. TODO: add calibrated with the daily step-size refresh (running) and
+U* ∈ {0.45, 0.55, 0.70}. The calibrated rule is run with the step size refreshed once a day and, for comparison, at every step. TODO: add
 uncalibrated + hold.
 
 ## 3.12 Metrics and statistical analysis

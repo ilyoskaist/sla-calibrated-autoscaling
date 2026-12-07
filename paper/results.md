@@ -2,8 +2,7 @@
 
 Draft. All numbers are read from `results/` (simulation: 10 seeds unless stated; "±" is the
 half-width of the 95 % confidence interval over seeds). Figures are in `paper/figures/`.
-Section 4.7 will be updated when the testbed runs with the daily step-size refresh and the
-"uncalibrated + hold" policy are available.
+The "uncalibrated + hold" policy has not yet been run on the testbed (Section 4.7).
 
 ## 4.1 Why Erlang C sizing misses the target
 
@@ -182,38 +181,50 @@ late fraction is within a few tenths of a point of the target, and the gap close
 ## 4.7 Spark testbed
 
 Table 6 gives the testbed results for a 5 % target (three runs per policy, about 17,900 jobs
-per run after warm-up).
+per run after warm-up). The calibrated rule was run in two variants: with the step size
+refreshed once a day, as in the simulations, and with the step size refreshed at every step.
 
 **Table 6.** Spark testbed, target 5 %: mean ± 95 % CI over three runs, and the individual runs.
 
 | Policy | Late jobs, % | Runs | Mean workers | Over-provisioning, % | Same policy in the simulator, % late |
 |---|---|---|---|---|---|
-| Calibrated | 5.34 ± 2.10 | 4.38, 5.67, 5.97 | 22.75 ± 0.87 | 48.4 ± 4.1 | 5.20 |
+| Calibrated, daily refresh | 5.92 ± 1.26 | 5.39, 5.96, 6.41 | 22.35 ± 0.68 | 45.6 ± 1.6 | 5.23 |
+| Calibrated, refresh every step | 5.34 ± 2.10 | 4.38, 5.67, 5.97 | 22.75 ± 0.87 | 48.4 ± 4.1 | 5.20 |
 | Reactive, U* = 0.45 | 2.25 ± 2.72 | 1.02, 2.62, 3.12 | 30.36 ± 0.24 | 93.6 ± 5.5 | 0.18 |
 | Reactive, U* = 0.55 | 5.48 ± 3.22 | 4.35, 5.18, 6.89 | 25.24 ± 0.51 | 61.2 ± 2.5 | 0.42 |
 | Reactive, U* = 0.70 | 23.97 ± 6.48 | 23.14, 26.90, 21.88 | 20.15 ± 0.24 | 28.8 ± 4.0 | 3.27 |
 | Uncalibrated Erlang C | 47.05 ± 11.82 | 44.76, 52.52, 43.87 | 18.17 ± 0.11 | 17.4 ± 2.3 | 17.71 |
 
-**Fig. 6** (`fig6_testbed`). One testbed run of the calibrated rule and of reactive scaling with
-U* = 0.55 on the same workload: arrivals, active workers and late fraction in a six-hour window.
+**Fig. 6** (`fig6_testbed`). One testbed run of the calibrated rule (daily refresh) and of
+reactive scaling with U* = 0.55 on the same workload: arrivals, active workers and late fraction
+in a six-hour window.
 
-The calibrated rule reaches the target on the real cluster (5.34 %; 4.4–6.0 % in the three
-runs), and does so with 22.8 workers where the simulator needs 19.4 for the same jobs. The
+With the daily refresh the calibrated rule leaves 5.92 % of jobs late over the two-day run,
+0.9 points above the target and above it in each of the three runs (5.4–6.4 %); the confidence
+interval, 4.7–7.2 %, contains the target. The excess is the finite-horizon term of Theorem 2.
+Each run starts with a zero reserve, which has to rise to about 5–7 load units before the
+cluster is large enough, and the jobs that are late while it rises are counted. Split by day,
+the late fraction is 7.4 % on the first day after warm-up and 4.6 % on the second (2.7, 5.4 and
+5.7 % in the three runs). The variant that refreshes the step size at every step behaves the
+same way (6.6 % and 4.2 %) and ends closer to the target over the whole run, 5.34 %, at 0.4
+more workers. Over two days the testbed therefore shows convergence towards the target, not
+yet the target itself; the simulations, which run for 5 to 22 days, show the remaining gap
+closing (Section 4.6).
+
+The rule gets there with 22.4 workers where the simulator needs 19.3 for the same jobs. The
 difference is what the simulator does not model: service takes 7 % longer than nominal on the
 throttled workers, start-up time varies, and 1–2.6 % of jobs are late even in steps with
 sufficient capacity because of scheduling and executor jitter. The reserve absorbs all of this
-without being told, which is the point of calibrating on the SLA outcome rather than on a model.
+without being told, which is the point of calibrating on the SLA outcome and not on a model.
 The policies without feedback inherit the mismatch in full: reactive scaling that the simulator
 predicts to leave 0.4 % of jobs late leaves 5.5 %, and Erlang C sizing without calibration
 leaves 47 %.
 
-At the same late fraction, reactive scaling with U* = 0.55 uses 2.50 ± 0.36 more workers than
-the calibrated rule (about 10 %), consistently in all three seeds. With three runs the
-intervals on the late fraction are wide, so the comparison of late fractions between these two
-policies is not conclusive; the difference in workers is. The run in Fig. 6 also shows the cost
-of starting from a zero reserve: the late fraction is above target during the first hours and
-falls as the reserve builds up.
+Reactive scaling with U* = 0.55 has a similar late fraction (5.48 %; 6.5 % on the first day and
+4.6 % on the second) and uses 2.89 ± 0.33 more workers than the calibrated rule with the daily
+refresh, about 13 %, consistently in all three seeds. With three runs the intervals on the late
+fraction are wide, so the two policies cannot be told apart on that measure; the difference in
+workers is clear. The reactive setting was also found by trying three values of U* on this
+workload, whereas the calibrated rule was given only the target.
 
-TODO: add the calibrated rule with the daily step-size refresh (the runs above refreshed it at
-every step) and Erlang C without calibration but with the hold rule; state the time-compression
-caveat in Section 5.
+TODO: add Erlang C without calibration but with the hold rule.
