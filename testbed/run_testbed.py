@@ -6,7 +6,8 @@ A new worker is requested TAU steps ahead; the container is launched so that it
 joins about TAU*STEP seconds after the request (emulated VM boot + real JVM start).
 
 Usage: python run_testbed.py <policy> <out_dir> [days] [eps]
-  policy: calibrated | reactive | uncalibrated
+  policy: calibrated | reactive | uncalibrated | uncalibrated_hold
+  days: length of the run in trace days (at most 5 with the 7-day LLM trace)
 Environment (all optional):
   N_MAX        largest cluster size (default 12)
   RATE         mean arrival rate, jobs per second (default 1.8)
@@ -177,6 +178,8 @@ def main(policy, out_dir, days=2, eps=0.05):
     for f in os.listdir(out_dir):
         os.remove(os.path.join(out_dir, f))
     arr, svc = build_jobs(days)
+    if arr.max() < (days + 0.9) * 1440.0:
+        raise SystemExit(f"the trace is too short for a run of {days} days")
     hist = arr < 1440.0
     y_hist = np.bincount((arr[hist] // STEP).astype(int), minlength=M).astype(float)
     run = ~hist
@@ -266,6 +269,13 @@ def main(policy, out_dir, days=2, eps=0.05):
                 add = need - total
             elif n_boot == 0 and total - need > 1:
                 rem = total - need
+        elif policy == "uncalibrated_hold":            # Erlang C on the forecast, no reserve, same hold rule
+            need = erl(f_t, mu0)
+            need_hist.append(need)
+            if need > total:
+                add = need - total
+            elif n_boot == 0 and n_active > max(need_hist[-3:]):
+                rem = n_active - max(need_hist[-3:])
         elif policy == "reactive":
             need = size_util(y[g] / STEP, mu0, REACTIVE_U)
             if need > total:
