@@ -60,6 +60,9 @@ run uncalibrated uncalibrated
 run reactive_u070 reactive 0.70
 run reactive_u055 reactive 0.55
 run reactive_u045 reactive 0.45
+# calibrated rule with the step size refreshed once a day (the runs in 'calibrated'
+# recorded before this option existed refreshed it at every step)
+run calibrated_daily calibrated
 
 $PY analyze.py "$OUT"
 echo "== finished $(date '+%F %T'). Results: $OUT/summary_by_policy.csv"
