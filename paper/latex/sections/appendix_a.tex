@@ -1,0 +1,181 @@
+% Appendix A. Converted from paper/appendix_a.md and edited by hand; this file is now the source.
+
+\section{Proof of the long-run guarantee}\label{app:A}
+
+This appendix states the setting and assumptions of Section~\ref{sec:3.7} in full and proves
+Theorems~\ref{thm:bounded} and~\ref{thm:sla}. The notation is that of Section~\ref{sec:3}; the
+controller is the one of Sections~\ref{sec:3.4} and~\ref{sec:3.5}. The argument follows adaptive
+conformal inference \cite{Gibbs2021}, rolling risk control \cite{Feldman2022} and conformal
+decision theory \cite{Lekeufack2023}: a bounded iterate, a telescoping sum and division by the
+horizon. Three points need separate treatment in a queueing system and are where the proof
+differs. (i)~The loss fed back is a count of late jobs weighted by the number of jobs in the step,
+so the guarantee is on the job-weighted rate $V_T$. (ii)~Capacity follows the reserve only after
+the start-up delay and after the backlog has drained; Lemma~\ref{lem:capacity} handles this with
+the specific scale-up and scale-down rules. (iii)~The step size varies with the workload scale,
+which produces the explicit term $W_T$.
+
+\subsection{Setting}\label{app:A.1}
+
+Time is divided into control steps of length $\Delta$, indexed $t = 0, 1, 2, \dots$
+\begin{itemize}
+\item $n_t$: number of jobs that arrive in step $t$.
+\item $\ell_t$: number of those jobs whose queueing delay exceeds $t^*$ (\emph{late} jobs). We
+take $t^* \le \Delta$, so $\ell_t$ is known exactly at the end of step $t+1$: by then every job of
+step $t$ has either started or has already waited longer than $t^*$.
+\item $d_t = \ell_t - \varepsilon n_t$: excess of late jobs over the allowance
+$\varepsilon \in (0, 1)$.
+\item $c_t$: number of active nodes during step $t$; a node requested at the end of step $s$
+serves from step $s + \tau$ on (start-up delay $\tau \ge 0$ steps).
+\item $F_t \ge -B$: the workload forecast used at the end of step $t$ (any forecaster; $B \ge 0$
+bounds how negative it may be).
+\item $S_t(\cdot)$: the sizing rule at step $t$ (Erlang C with the current service-rate
+estimate), a non-decreasing function from load to nodes.
+\end{itemize}
+
+\paragraph{Controller.} At the end of step $t \ge 1$:
+\begin{enumerate}
+\item reserve update: $r_t = \max(r_{t-1} + g_t d_{t-1},\, r_{\min})$, with $g_t > 0$;
+\item requirement: $\mathrm{need}_t = S_t\bigl(\max(F_t + r_t, 0)\bigr)$;
+\item scale-up: if $\mathrm{need}_t$ exceeds active plus starting nodes, the difference is
+requested at once;
+\item scale-down: only if no node is starting, and never below
+$\max(\mathrm{need}_{t-2}, \mathrm{need}_{t-1}, \mathrm{need}_t)$.
+\end{enumerate}
+In the implementation $g_t = \eta\, \mathrm{scale}_t / \bar n_t$, where $\mathrm{scale}_t$ is a
+forecast-error scale and $\bar n_t$ a running mean of jobs per step; $r_{\min}$ is a floor below
+which forecast plus reserve is zero anyway. The quantity of interest is the job-weighted violation
+rate
+\begin{equation*}
+  V_T = \frac{\sum_{t<T} \ell_t}{\sum_{t<T} n_t}.
+\end{equation*}
+
+\subsection{Assumptions}\label{app:A.2}
+
+\begin{assumption}[bounded input]\label{as:1}
+$n_t \le n_{\max}$ and $0 < g_{\mathrm{lo}} \le g_t \le g_{\mathrm{hi}}$ for all $t$.
+\end{assumption}
+
+\begin{assumption}[feasibility, ``eventual safety'']\label{as:2}
+There are a capacity $\bar c$ (not above the cluster limit) and an integer $K_0 \ge 0$ such that,
+on the sample path considered, $c_s \ge \bar c$ for $s = t-K_0, \dots, t$ implies
+$\ell_t \le \varepsilon n_t$.
+\end{assumption}
+
+In words: enough nodes, held long enough to drain any backlog, keep the late fraction of a step
+within the allowance.
+
+\begin{assumption}[sizing responds to the reserve]\label{as:3}
+There is $\bar R$ with $S_t(\bar R - B) \ge \bar c$ for all $t$.
+\end{assumption}
+
+Nothing is assumed about the arrival process, the service-time distribution, the quality of the
+forecast or stationarity. Assumption~\ref{as:2} is the only place where the workload enters, and it
+is a feasibility condition: if it fails for every $\bar c$ the SLA cannot be met by any controller
+on that cluster.
+
+\subsection{Results}\label{app:A.3}
+
+Let $K = K_0 + \tau$ and $\delta = g_{\mathrm{hi}} (1 - \varepsilon)\, n_{\max}$, the largest
+possible increase of the reserve in one step.
+
+\begin{lemma}[capacity follows the reserve]\label{lem:capacity}
+If $r_s \ge \bar R$ for $s = u-\tau, \dots, u-1$, then $c_u \ge \bar c$.
+\end{lemma}
+
+\begin{proof}
+At the end of step $u - \tau$,
+$\mathrm{need} \ge S(\max(F + r, 0)) \ge S(\bar R - B) \ge \bar c$ by Assumption~\ref{as:3} and
+monotonicity, so after rule~3 active plus starting nodes are at least $\bar c$, and every node
+starting at that moment is active by step $u$. During steps $u-\tau, \dots, u-1$ rule~4 removes
+nodes only when none is starting and leaves at least $\mathrm{need}_s \ge \bar c$ active. Hence
+$c_u \ge \bar c$.
+\end{proof}
+
+\begin{theorem}[the reserve is bounded above]\label{thm:bounded}
+Under Assumptions~\ref{as:1}--\ref{as:3},
+\begin{equation*}
+  r_t \le R_{\max} := \max(r_0, \bar R) + (K + 1)\,\delta \qquad \text{for all } t.
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Suppose not, and let $t$ be the first step with $r_t > R_{\max}$. Then $r_t > r_{t-1}$, so
+$d_{t-1} > 0$, i.e.\ $\ell_{t-1} > \varepsilon n_{t-1}$. Since the reserve rises by at most
+$\delta$ per step,
+\begin{equation*}
+  r_{t-j} \ge r_t - j\delta > \max(r_0, \bar R) + (K + 1 - j)\,\delta \ge \bar R
+  \qquad \text{for } j = 1, \dots, K+1
+\end{equation*}
+(these steps exist because $r_t > r_0 + (K+1)\delta$ forces $t > K+1$). So $r_s \ge \bar R$ for
+all $s$ from $t-1-K$ to $t-2$; by Lemma~\ref{lem:capacity}, $c_u \ge \bar c$ for
+$u = t-1-K_0, \dots, t-1$, and Assumption~\ref{as:2} gives $\ell_{t-1} \le \varepsilon n_{t-1}$, a
+contradiction.
+\end{proof}
+
+\begin{theorem}[SLA guarantee]\label{thm:sla}
+Under Assumptions~\ref{as:1}--\ref{as:3}, for every horizon $T$,
+\begin{equation*}
+  V_T \le \varepsilon + R\, \frac{1/g_1 + W_T}{\sum_{t<T} n_t},
+\end{equation*}
+where $R = R_{\max} - r_{\min}$ and
+$W_T = \sum_{t=1}^{T-1} \bigl(1/g_{t+1} - 1/g_t\bigr)^+$ is the upward variation of the inverse
+step size.
+\end{theorem}
+
+\begin{proof}
+The floor only raises the reserve, so $r_t \ge r_{t-1} + g_t d_{t-1}$, i.e.\
+$d_{t-1} \le a_t (\rho_t - \rho_{t-1})$ with $a_t = 1/g_t$ and $\rho_t = r_t - r_{\min} \in [0, R]$
+(Theorem~\ref{thm:bounded}). Summation by parts gives
+\begin{align*}
+  \sum_{t=1}^{T} a_t (\rho_t - \rho_{t-1})
+  &= a_T \rho_T - a_1 \rho_0 + \sum_{t=1}^{T-1} \rho_t (a_t - a_{t+1}) \\
+  &\le R \Bigl( a_T + \sum_{t=1}^{T-1} (a_t - a_{t+1})^+ \Bigr) = R\, (a_1 + W_T),
+\end{align*}
+the last equality because $a_T - a_1 = \sum_{t=1}^{T-1} (a_{t+1} - a_t)$. Hence
+$\sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t \le R\,(a_1 + W_T)$; divide by
+$\sum_{t<T} n_t$.
+\end{proof}
+
+\begin{corollary}[constant step size]\label{cor:const}
+If $g_t \equiv g$, then $W_T = 0$, no floor is needed, and
+\begin{align*}
+  \sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t &= \frac{r_T - r_0}{g}
+  \qquad \text{(exact identity)}, \\
+  V_T &\le \varepsilon + \frac{R_{\max} - r_0}{g \sum_{t<T} n_t} = \varepsilon + O(1/T).
+\end{align*}
+\end{corollary}
+
+\begin{corollary}[step size refreshed $J$ times]\label{cor:refresh}
+If $g_t$ changes at most $J$ times up to $T$, then
+$W_T \le J\,(1/g_{\mathrm{lo}} - 1/g_{\mathrm{hi}})$.
+\end{corollary}
+
+Refreshing the scale once per day therefore keeps the extra term a factor ``steps per day''
+(288 here) smaller than refreshing it at every step.
+
+\begin{remark}[two-sided statement]
+The guarantee is one-sided, which is what an SLA requires. If, in addition, a persistently low
+reserve makes $\ell_t \ge \varepsilon n_t$ (the load is high enough for the constraint to bind),
+the same argument bounds the reserve from below and $V_T \to \varepsilon$: the controller does not
+over-deliver in the long run. When the constraint does not bind even at minimum capacity there is
+nothing to save.
+\end{remark}
+
+\begin{remark}[what the theorem does not say]
+(i)~It is a long-run statement; over a short window the violation rate can exceed $\varepsilon$
+by $R(1/g_1 + W_T)/\sum_{t<T} n_t$, which is why Section~\ref{sec:4.6} reports that term.
+(ii)~Assumption~\ref{as:2} is a condition on the sample path; it excludes a cluster limit below
+$\bar c$ and workloads whose backlog cannot be drained in bounded time. (iii)~Exact one-step
+feedback needs $t^* \le \Delta$; with longer $t^*$ the feedback of step $t$ is delayed by
+$\lceil t^*/\Delta \rceil$ steps, which enlarges $K$ only. (iv)~The bound says nothing about cost;
+cost is an empirical question.
+\end{remark}
+
+\subsection{Numerical check}\label{app:A.4}
+
+The identity of Corollary~\ref{cor:const} and the bound of Theorem~\ref{thm:sla} were evaluated
+on 90 simulation runs (five traces, three seeds, two targets, three step-size schedules). The
+identity holds to rounding error (largest deviation $10^{-11}$ jobs). In every run the achieved
+rate is below the target plus the bound computed with the realised range of the reserve; the
+smallest margin is 0.18 percentage points. Table~\ref{tab:5} in Section~\ref{sec:4.6} gives the
+averages.

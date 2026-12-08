@@ -1,0 +1,87 @@
+%% Manuscript for Cluster Computing (Springer Nature), sn-jnl template v3.1 (December 2024).
+%% Build: latexmk -pdf main.tex   (or: pdflatex, bibtex, pdflatex, pdflatex)
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array,tabularx}
+
+\graphicspath{{../figures/}}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}{Remark}
+\theoremstyle{thmstylethree}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+
+% Drafting marker; remove all uses before submission.
+\newcommand{\todo}[1]{\textcolor{orange}{[#1]}}
+
+\raggedbottom
+
+\begin{document}
+
+\title[SLA-Calibrated Predictive Autoscaling]{SLA-Calibrated Predictive Autoscaling: Meeting a Waiting-Time Target Without Tuning}
+
+%% TODO authors: names, order, department, postal address and the corresponding author's e-mail.
+\author*[1]{\fnm{First} \sur{Author}}\email{corresponding.author@example.org}
+\author[1]{\fnm{Second} \sur{Author}}
+
+\affil*[1]{\orgdiv{Department}, \orgname{Samarkand State University named after Sharof Rashidov},
+  \orgaddress{\street{Street}, \city{Samarkand}, \postcode{000000}, \country{Uzbekistan}}}
+
+\abstract{\unboldmath\input{sections/abstract}}
+
+\keywords{autoscaling, service level agreement, waiting time, Erlang C, online calibration, conformal inference, Apache Spark}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+
+\backmatter
+
+\bmhead{Acknowledgements}
+\todo{Optional; add if needed.}
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding.} This research was funded by the 2026 Research Fund of the Samarkand State
+University named after Sharof Rashidov, grant number 1-G-2026-01.05, and by the Agency for
+Innovative Development under the Ministry of Higher Education, Science and Innovation of the
+Republic of Uzbekistan, grant number AL-9224093980.
+\item \textbf{Competing interests.} The authors have no competing interests to declare that are
+relevant to the content of this article.
+\item \textbf{Ethics approval and consent to participate.} Not applicable.
+\item \textbf{Consent for publication.} Not applicable.
+\item \textbf{Data availability.} The traces used are public (Azure Public Dataset; Google
+cluster-data). The derived per-minute series and the raw results of every run are available at
+\todo{repository URL or archive DOI}.
+\item \textbf{Code availability.} The simulator, the controller, the testbed scripts and the
+analysis scripts are available at \todo{repository URL or archive DOI}.
+\item \textbf{Author contributions.} \todo{CRediT statement once the author list is fixed.}
+\end{itemize}
+
+\begin{appendices}
+\input{sections/appendix_a}
+\input{sections/appendix_b}
+\input{sections/appendix_c}
+\end{appendices}
+
+\bibliography{refs}
+
+\end{document}
