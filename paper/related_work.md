@@ -33,24 +33,25 @@ level at almost the same cost as with Holt-Winters (Section 4.3).
 Every predictive rule has to decide how much capacity to add beyond the forecast. Four patterns
 recur in the work we examined. (a) A fixed padding or utilisation target chosen by the operator
 [Gong2010; HPA-docs]. (b) Padding adapted heuristically from recent prediction errors and
-burstiness, as in CloudScale [Shen2011]. (c) A high percentile of recent usage plus a margin,
-with the margin selected per job among a set of candidate models in Autopilot [Rzadca2020]
-(TODO-check). (d) A quantile or uncertainty estimate from a probabilistic forecaster together with
+burstiness, as in CloudScale [Shen2011]. (c) A percentile of decayed recent usage, with a
+recommender that chooses per job among candidate models differing in decay and safety margin, in
+Autopilot [Rzadca2020] (TODO-check). (d) A quantile or uncertainty estimate from a probabilistic forecaster together with
 a risk parameter [Flunkert2020; Luo2022; Pan2023; Hang2024]. In all four the margin or the risk
 level is an input. The rule proposed here belongs with (d) in that it sizes for a forecast plus a
 reserve, but the reserve is driven by the realised service level, not by the forecaster's own
 uncertainty model, and its target is the SLA parameter ε.
 
-Closest in spirit among the non-statistical approaches is SATA [Pozdniakova2024], which moves the
-utilisation threshold of the Horizontal Pod Autoscaler according to SLA fulfilment (TODO-check).
-It is rule-based and states no convergence property. Learning-based resource managers such as
+Closest in spirit among the non-statistical approaches is SATA [Pozdniakova2024], which adjusts the
+utilisation threshold of the Horizontal Pod Autoscaler according to SLA fulfilment. It is
+rule-based and states no convergence property (TODO-check). Learning-based resource managers such as
 FIRM [Qiu2020], Sinan [Zhang2021] and Autothrottle [Wang2024] also act on service-level
 feedback, for microservice graphs and with learned models; they need training on the target
 application and give no bound on the violation rate.
 
 For data-parallel frameworks, Spark's dynamic allocation requests executors while tasks are
-pending and releases them after an idle timeout [Spark-docs]; managed services add their own
-reactive rules [Databricks2018; EMR-docs] (TODO-check). Research systems size a job for a runtime
+pending and releases them after an idle timeout [Spark-docs]; managed services react to the current
+cluster state, such as idle executors or pending containers, rather than to a forecast
+[Databricks2018; EMR-docs]. Research systems size a job for a runtime
 target from performance models [Ferguson2012; Venkataraman2016; Thamsen2017; Scheinert2021]. They
 address the duration of a single job; this paper addresses the waiting time of a stream of jobs
 that share a cluster.
@@ -78,9 +79,10 @@ to clusters: the start-up delay and the scale-down logic.
 
 In cloud computing, queueing models serve mostly as steady-state performance predictors fed by a
 measured or forecast rate: per-tier G/G/1 models [Urgaonkar2008], M/G/1/PS servers [Villela2007],
-M/G/*m*/*m*+*r* centres [Khazaei2012], and multi-server models inside a cost optimisation
-[Jiang2013] (TODO-check). AHPA [Zhou2023] feeds a decomposition-based forecast into M/M/1 or
-M/M/*c* performance models in production, with a target on mean response time. Recent work builds
+M/G/*m*/*m*+*r* centres [Khazaei2012], and a multi-server model inside a cost–latency
+optimisation driven by a request-rate forecast [Jiang2013]. AHPA [Zhou2023] feeds a
+decomposition-based forecast, with a quantile upper bound on the residual, into M/M/1 or M/M/*c*
+performance models in production, with a target on mean response time. Recent work builds
 queueing models of LLM inference for the same purpose [Ramani2026]. Start-up delay is analysed
 exactly for stationary arrivals in the M/M/*k*/setup line [Gandhi2010; Gandhi2014] and for
 serverless cold starts [Mahmoudi2022; Gias2020]. None of these works corrects the model online
@@ -111,8 +113,8 @@ Angelopoulos2024] and adds integral and predictive terms [Angelopoulos2023]. Con
 control [Angelopoulos2022] replaces coverage by a general monotone loss in the exchangeable
 setting; rolling risk control [Feldman2022] and conformal decision theory [Lekeufack2023] do so
 online, so that the recursion acts directly on the loss of a decision. Conformal Lyapunov
-optimisation [Binucci2025] embeds such an update in a resource-allocation loop for edge inference
-(TODO-check), and [Wang2026b] studies online risk control with delayed feedback. The guarantee in
+optimisation [Binucci2025] embeds an online conformal risk-control update in a Lyapunov
+resource-allocation loop for hierarchical edge inference, and [Wang2026b] studies online risk control with delayed feedback. The guarantee in
 Section 3.7 is an instance of this argument. What has to be established for a cluster is that its
 premises hold: the loss in a step (late jobs) depends on the backlog left by earlier steps, the
 effect of the reserve appears only after the start-up delay, the number of jobs per step varies,
@@ -156,14 +158,14 @@ than the SLA target whose appropriate value depends on the workload.
 | HPA-style reactive [HPA-docs] | Utilisation target | Utilisation | Target | None | — |
 | AutoScale [Gandhi2012] | Delayed release of idle servers | Load | Idle timeout | None | Testbed |
 | CloudScale [Shen2011] | Padding from past errors and burstiness | Prediction error | Padding rule | None | Testbed |
-| AHPA [Zhou2023] | Queueing model on forecast | None (hybrid fallback) | Response-time model | None | Production |
-| RobustScaler [Qian2022] | Stochastic constraint | None | Risk level | Under NHPP arrivals | Traces |
-| MagicScaler [Pan2023] | Forecast variance | None | Risk trade-off | None | Traces |
-| OptScaler [Zou2024] | Chance constraint | Reactive estimator | Confidence level | None | Traces, production |
+| AHPA [Zhou2023] | Queueing model on quantile-upper-bound forecast | None (downgrade protection) | Target mean response time | None | Production |
+| RobustScaler [Qian2022] | Chance constraint | None | Risk level | Under NHPP arrivals with known intensity | Traces |
+| MagicScaler [Pan2023] | GP predictive uncertainty, stochastic constraint | None | Cost–risk trade-off | None | Traces |
+| OptScaler [Zou2024] | Chance constraint | Online (Widrow–Hoff) reactive estimator | Confidence level | Per-step, under its error model | Traces, production |
 | ACI + sizing (baseline) [Gibbs2021] | Conformal interval | Forecast coverage | Level α | On coverage, not on the SLA | This paper |
 | BACC [Liu2026] | Conformal level, budget ceiling | SLO violation rate | Steps, bounds, windows, score constant (one setting for all traces) | None (stated) | Traces, Kubernetes |
 | HARP [Luo2026] | ACI margin, policy arbitration | Coverage, error budget | Several | Regret of arbitration | Simulation |
 | This paper | Additive reserve + Erlang C | Late-job count | None beyond ε (step scale η has a default) | Long-run, distribution-free (Theorem 2) | Traces, Spark testbed |
 
-Entries for AHPA, RobustScaler, MagicScaler and OptScaler are to be re-checked against the full
-texts (TODO-check).
+Entries for AHPA, RobustScaler and OptScaler were checked against the full texts; the guarantee
+and evaluation entries for MagicScaler rest on the abstract (TODO-check).
