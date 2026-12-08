@@ -10,7 +10,7 @@ import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PARTS = ["abstract.md", "introduction.md", "related_work.md", "methods.md", "results.md", "discussion.md",
-         "appendix_a.md"]
+         "appendix_a.md", "appendix_b.md", "appendix_c.md"]
 TITLE = "SLA-Calibrated Predictive Autoscaling: Meeting a Waiting-Time Target Without Tuning"
 
 
