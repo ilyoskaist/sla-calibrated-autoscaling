@@ -101,16 +101,22 @@ base = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RES, "testbed_server_v
 f = os.path.join(base, "summary.csv")
 if os.path.exists(f):
     s = pd.read_csv(f)
-    ref = "calibrated_daily" if "calibrated_daily" in set(s.policy) else "calibrated"
-    r = s[s.policy == ref].set_index("run")
+    # paired by seed against the calibrated rule of the same run length (two-day or five-day runs)
+    refs = {d: [p for p in ("calibrated_daily_5d",) if d == 5] + ["calibrated_daily", "calibrated"] for d in (2, 5)}
+    days = {p: (5 if p.endswith("_5d") else 2) for p in set(s.policy)}
     out = []
     for pol, g in s.groupby("policy"):
         g = g.set_index("run")
-        row = {"policy": pol, "runs": len(g), "violation, %": pm(g.viol_pct), "values": " ".join(f"{v:.2f}" for v in g.viol_pct),
+        ref = next(p for p in refs[days[pol]] if p in set(s.policy))
+        r = s[s.policy == ref].set_index("run")
+        row = {"policy": pol, "days": days[pol], "runs": len(g), "violation, %": pm(g.viol_pct),
+               "values": " ".join(f"{v:.2f}" for v in g.viol_pct),
+               "last day, %": pm(g.viol_last_day_pct) if "viol_last_day_pct" in g else "",
                "nodes": pm(g.mean_nodes), "over-provisioning, %": pm(g.over_pct, "{:.1f} ± {:.1f}")}
         if pol != ref:
             dn = (g.mean_nodes - r.mean_nodes).dropna()
-            row[f"nodes minus {ref}"] = "{:+.2f} ± {:.2f}".format(dn.mean(), ci(dn))
+            row["reference"] = ref
+            row["nodes minus reference"] = "{:+.2f} ± {:.2f}".format(dn.mean(), ci(dn))
         out.append(row)
     t3 = pd.DataFrame(out).set_index("policy")
     print(f"\n[3] Testbed ({os.path.basename(base)}), target 5 %: mean ± 95 % CI over runs (t-interval, wide with 3 runs)")

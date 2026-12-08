@@ -16,7 +16,7 @@ Alternative titles:
 | C3 | A scalar reserve updated from the observed number of late jobs makes the long-run late fraction at most the target, for any arrival process, service-time distribution and forecaster, under a feasibility condition. | `paper/theory.md` (Theorems 1–2), `results/theorem_check.csv` |
 | C4 | In simulation on five traces the rule reaches the target without tuning (5.02 ± 0.05 % at a 5 % target, 0.99 ± 0.03 % at 1 %); conformal baselines either over-deliver at higher cost or need a per-workload level. | `results/stats_calibration_ci.csv` |
 | C5 | At equal SLA the rule is cheaper than utilisation-based reactive scaling (13.5 pp less over-provisioning) and close to the best hindsight-tuned alternative (2.5 pp more than swept ACI). | `results/stats_cost_paired.csv` |
-| C6 | On a real Spark cluster the rule absorbs effects the simulator does not model (slower service, variable start-up, platform jitter) and, started from a zero reserve, comes within a point of the target in a two-day run (5.92 ± 1.26 %; 4.6 % on day 2); a hand-tuned reactive rule with a similar late fraction needs about 13 % more nodes. | `results/testbed_server_v2/`, `results/stats_testbed_ci.csv` |
+| C6 | On a real Spark cluster the rule absorbs effects the simulator does not model and reaches the target over five-day runs (5.11 ± 0.61 %); Erlang C + hold without the reserve leaves 27 % (5.9 % in the simulator); a hand-tuned reactive rule uses ~11 % more workers and misses (7.5 %). | `results/testbed_server_v2/`, `results/stats_testbed_ci.csv` |
 
 What the paper does **not** claim: that it is the first to feed SLA violations into a conformal-style
 recursion (BACC did), that it is the cheapest policy, or that the guarantee holds over short windows.
@@ -68,7 +68,7 @@ Appendix A: proofs. Appendix B: trace preparation. Appendix C: testbed calibrati
 
 ## Open items before submission
 
-- Testbed: uncalibrated + hold variant (to add). Daily-refresh runs done: 5.92 % over two days, 4.6 % on day 2.
+- Testbed: done (five-day calibrated and reactive runs, uncalibrated + hold).
 - BACC: align the re-implementation with the paper text (arXiv:2606.20575) or state the differences.
 - References: every entry must be checked against the publisher page; statuses are in
   `reports/` (many were confirmed only through search results).

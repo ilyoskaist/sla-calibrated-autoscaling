@@ -192,7 +192,8 @@ i9-14900KF, 32 logical CPUs, 123 GB RAM, Ubuntu 26.04).
   moment the task starts computing on a worker.
 - **Time compression.** One trace minute is replayed in one second: Δ = 5 s, τ = 15 s,
   mean service time 2 s, t* = 1 s. The arrival pattern is the Azure LLM conversation series,
-  one day of history and two days of control (576 steps), at a mean of 6.86 jobs per second.
+  one day of history and two or five days of control (576 or 1,440 steps), at a mean of
+  6.86 jobs per second.
 - **Start-up.** A requested worker container is launched so that it registers about τΔ after
   the request; a calibration run measures the real container and JVM start-up, which is
   subtracted from the emulated delay.
@@ -206,9 +207,10 @@ i9-14900KF, 32 logical CPUs, 123 GB RAM, Ubuntu 26.04).
 - **Runs.** Each policy is run three times with different seeds; the first 60 steps of each run
   are excluded. Per-machine calibration fixes the task size that gives the nominal service time.
 
-Policies on the testbed: calibrated, uncalibrated Erlang C, and reactive utilisation with
-U* ∈ {0.45, 0.55, 0.70}. The calibrated rule is run with the step size refreshed once a day and, for comparison, at every step. TODO: add
-uncalibrated + hold.
+Policies on the testbed: the calibrated rule and reactive utilisation scaling with U* = 0.55
+over five days; and over two days the calibrated rule (step size refreshed once a day or at every
+step), Erlang C without calibration with and without the hold rule, and reactive utilisation
+scaling with U* ∈ {0.45, 0.55, 0.70}.
 
 ## 3.12 Metrics and statistical analysis
 
