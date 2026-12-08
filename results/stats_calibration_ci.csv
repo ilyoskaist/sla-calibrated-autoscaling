@@ -1,6 +1,7 @@
 target,family,azure_functions_all,azure_functions_http,azure_llm_conv,azure_llm_code,google2011_jobs,all traces
 5.0,Calibrated: HW + Erlang C,4.96 ± 0.09,5.25 ± 0.09,5.01 ± 0.20,4.91 ± 0.26,4.97 ± 0.04,5.02 ± 0.05
 5.0,Calibrated: Naive + Erlang C,4.97 ± 0.05,5.30 ± 0.08,5.00 ± 0.13,4.91 ± 0.17,4.95 ± 0.03,5.03 ± 0.04
+5.0,BACC control: HW + Erlang C,3.87 ± 0.20,4.05 ± 0.13,4.05 ± 0.16,3.87 ± 0.39,4.36 ± 0.04,4.04 ± 0.09
 5.0,SLO-paced conformal: HW + Erlang C,2.53 ± 0.10,3.14 ± 0.12,2.58 ± 0.21,2.84 ± 0.26,3.92 ± 0.15,3.00 ± 0.08
 5.0,ACI (alpha = eps): HW + Erlang C,0.14 ± 0.07,0.78 ± 0.07,0.03 ± 0.02,0.18 ± 0.15,1.36 ± 0.08,0.50 ± 0.03
 5.0,Uncalibrated + hold: HW + Erlang C,4.22 ± 0.38,5.28 ± 0.27,5.61 ± 0.94,8.34 ± 1.06,26.91 ± 0.46,10.07 ± 0.33
@@ -8,6 +9,7 @@ target,family,azure_functions_all,azure_functions_http,azure_llm_conv,azure_llm_
 5.0,Uncalibrated: HW + Erlang C,9.15 ± 0.78,10.98 ± 0.49,12.44 ± 1.23,18.34 ± 1.62,46.98 ± 0.54,19.58 ± 0.52
 1.0,Calibrated: HW + Erlang C,0.95 ± 0.06,1.31 ± 0.05,0.84 ± 0.21,0.89 ± 0.21,0.99 ± 0.02,0.99 ± 0.03
 1.0,Calibrated: Naive + Erlang C,0.97 ± 0.05,1.23 ± 0.05,0.95 ± 0.06,1.08 ± 0.27,1.08 ± 0.03,1.06 ± 0.05
+1.0,BACC control: HW + Erlang C,0.61 ± 0.04,0.98 ± 0.04,0.60 ± 0.07,0.74 ± 0.12,0.88 ± 0.03,0.76 ± 0.03
 1.0,SLO-paced conformal: HW + Erlang C,0.43 ± 0.05,0.87 ± 0.04,0.35 ± 0.09,0.54 ± 0.15,0.86 ± 0.02,0.61 ± 0.03
 1.0,ACI (alpha = eps): HW + Erlang C,0.01 ± 0.01,0.60 ± 0.02,0.00 ± 0.00,0.01 ± 0.01,0.23 ± 0.07,0.17 ± 0.01
 1.0,Uncalibrated + hold: HW + Erlang C,1.26 ± 0.20,2.08 ± 0.17,1.64 ± 0.42,3.29 ± 0.59,17.52 ± 0.37,5.16 ± 0.18

@@ -35,12 +35,15 @@ def pm(x, fmt="{:.2f} ± {:.2f}"):
 df = pd.read_csv(os.path.join(RES, "stage2_runs.csv"))
 cf = pd.read_csv(os.path.join(RES, "stage2_conformal_runs.csv"))
 cf = cf[cf.family != MAIN]
-al = pd.concat([df, cf], ignore_index=True)
+bf = os.path.join(RES, "stage2_bacc_runs.csv")                 # BACC's published control (run_stage2_bacc.py)
+bf = pd.read_csv(bf) if os.path.exists(bf) else pd.DataFrame(columns=cf.columns)
+bf = bf[bf.family != MAIN].drop(columns=["mean_level"], errors="ignore")
+al = pd.concat([df, cf, bf], ignore_index=True)
 al = al[al.cv == 1.0]
 print(f"seeds: {al.seed.nunique()}")
 
 # ---------------------------------------------------------------- [1]
-fams = [MAIN, "Calibrated: Naive + Erlang C", "SLO-paced conformal: HW + Erlang C", "ACI (alpha = eps): HW + Erlang C",
+fams = [MAIN, "Calibrated: Naive + Erlang C", "BACC control: HW + Erlang C", "SLO-paced conformal: HW + Erlang C", "ACI (alpha = eps): HW + Erlang C",
         "Uncalibrated + hold: HW + Erlang C", "Uncalibrated + hold: Naive + Erlang C", "Uncalibrated: HW + Erlang C"]
 d = al[al.family.isin(fams) & al.target.isin([1.0, 5.0])]
 t1 = d.groupby(["target", "family", "trace"]).viol_pct.apply(pm).unstack("trace")[order]
@@ -71,7 +74,7 @@ c = pd.DataFrame(rows)
 piv = c.pivot_table(index=["target", "trace", "seed"], columns="family", values="cost", dropna=False)
 others = ["Reactive: utilisation", "Reactive: Erlang C", "Report rule: HW + Erlang C", "Report rule: Naive + Erlang C",
           "Report rule: HW + U*=0.7", "ACI swept: HW + Erlang C", "Calibrated: Naive + Erlang C",
-          "Calibrated: Oracle + Erlang C"]
+          "Calibrated: Oracle + Erlang C", "BACC control: HW + Erlang C", "BACC control, c = 10"]
 out = []
 for tg in (5.0, 1.0):
     p = piv.loc[tg]

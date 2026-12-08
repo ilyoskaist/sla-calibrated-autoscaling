@@ -52,9 +52,9 @@ The update has the form of adaptive conformal inference [Gibbs2021] with the rea
 loss in place of a coverage indicator, as in rolling risk control [Feldman2022] and conformal
 decision theory [Lekeufack2023]. We are not the first to drive such a recursion with service-level
 violations in an autoscaler: BACC [Liu2026] sets a conformal risk level from the observed
-violation rate, and HARP [Luo2026] shifts a coverage target by an error-budget signal. Neither
-states a guarantee on the achieved violation rate, and both leave step sizes and clipping ranges
-to the operator. Our contribution is to give the recursion a form for which a guarantee can be
+violation rate and a remaining-budget ceiling, and HARP [Luo2026] shifts a coverage target by an
+error-budget signal. Neither states a guarantee on the achieved violation rate, and both use
+asymmetric or clipped updates whose settings are chosen by the designer. Our contribution is to give the recursion a form for which a guarantee can be
 proved in the queueing setting, where late jobs depend on the backlog left by earlier decisions
 and feedback arrives after the start-up delay, and to test it against the alternatives on traces
 and on a real cluster.
@@ -78,8 +78,9 @@ The contributions are as follows.
    same settings. At equal service level it uses 13.5 percentage points less over-provisioning
    than utilisation-based reactive scaling. A coverage-driven conformal baseline with its level
    chosen in hindsight for each trace is 2.5 points cheaper; with its level set to ε it
-   over-delivers tenfold, and the violation-paced recursion of [Liu2026], as we re-implemented it,
-   settles at 3.0 %.
+   over-delivers tenfold. The budget-paced control of [Liu2026], transcribed with its published
+   configuration, meets the target with a margin (4.0 %) at two to three times the
+   over-provisioning.
 5. **A testbed evaluation.** On an Apache Spark cluster in containers the rule, started from a
    zero reserve, leaves 5.11 ± 0.61 % of jobs late over five-day runs, although service is slower
    and start-up more variable than in the simulator. Erlang C sizing without the reserve, which
