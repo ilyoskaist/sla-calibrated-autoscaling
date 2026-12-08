@@ -49,7 +49,7 @@ recursion (BACC did), that it is the cheapest policy, or that the guarantee hold
 5. **Discussion** (~1.5 pages)
    - What calibration buys and what it does not (accuracy vs cost; value of a better forecast).
    - Threats to validity: 60× time compression, three runs per policy on the testbed, re-implemented
-     BACC recursion, synthetic service times, single-queue model, feasibility assumption.
+     BACC control (Erlang C sizing, score constant chosen), synthetic service times, single-queue model, feasibility assumption.
    - Practical guidance: choosing η, daily refresh of the step size, cluster limits.
 6. **Conclusion** (~0.3 page)
 
@@ -69,7 +69,7 @@ Appendix A: proofs. Appendix B: trace preparation. Appendix C: testbed calibrati
 ## Open items before submission
 
 - Testbed: done (five-day calibrated and reactive runs, uncalibrated + hold).
-- BACC: align the re-implementation with the paper text (arXiv:2606.20575) or state the differences.
+- BACC: done — published control transcribed (src/run_stage2_bacc.py); differences stated in 3.8 and 4.4.
 - References: every entry must be checked against the publisher page; statuses are in
   `reports/` (many were confirmed only through search results).
 - Journal: confirm SCIE/Scopus status and quartile at submission; check length limits and the

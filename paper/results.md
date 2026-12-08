@@ -42,12 +42,14 @@ Table 3 and Fig. 3 compare the late fraction achieved with the target.
 |---|---|---|---|---|---|---|---|
 | 5 % | Calibrated, Holt–Winters | 4.96 ± 0.09 | 5.25 ± 0.09 | 5.01 ± 0.20 | 4.91 ± 0.26 | 4.97 ± 0.04 | 5.02 ± 0.05 |
 | 5 % | Calibrated, last value | 4.97 ± 0.05 | 5.30 ± 0.08 | 5.00 ± 0.13 | 4.91 ± 0.17 | 4.95 ± 0.03 | 5.03 ± 0.04 |
+| 5 % | BACC control | 3.87 ± 0.20 | 4.05 ± 0.13 | 4.05 ± 0.16 | 3.87 ± 0.39 | 4.36 ± 0.04 | 4.04 ± 0.09 |
 | 5 % | SLO-paced conformal | 2.53 ± 0.10 | 3.14 ± 0.12 | 2.58 ± 0.21 | 2.84 ± 0.26 | 3.92 ± 0.15 | 3.00 ± 0.08 |
 | 5 % | ACI, α = ε | 0.14 ± 0.07 | 0.78 ± 0.07 | 0.03 ± 0.02 | 0.18 ± 0.15 | 1.36 ± 0.08 | 0.50 ± 0.03 |
 | 5 % | Uncalibrated + hold | 4.22 ± 0.38 | 5.28 ± 0.27 | 5.61 ± 0.94 | 8.34 ± 1.06 | 26.91 ± 0.46 | 10.07 ± 0.33 |
 | 5 % | Uncalibrated | 9.15 ± 0.78 | 10.98 ± 0.49 | 12.44 ± 1.23 | 18.34 ± 1.62 | 46.98 ± 0.54 | 19.58 ± 0.52 |
 | 1 % | Calibrated, Holt–Winters | 0.95 ± 0.06 | 1.31 ± 0.05 | 0.84 ± 0.21 | 0.89 ± 0.21 | 0.99 ± 0.02 | 0.99 ± 0.03 |
 | 1 % | Calibrated, last value | 0.97 ± 0.05 | 1.23 ± 0.05 | 0.95 ± 0.06 | 1.08 ± 0.27 | 1.08 ± 0.03 | 1.06 ± 0.05 |
+| 1 % | BACC control | 0.61 ± 0.04 | 0.98 ± 0.04 | 0.60 ± 0.07 | 0.74 ± 0.12 | 0.88 ± 0.03 | 0.76 ± 0.03 |
 | 1 % | SLO-paced conformal | 0.43 ± 0.05 | 0.87 ± 0.04 | 0.35 ± 0.09 | 0.54 ± 0.15 | 0.86 ± 0.02 | 0.61 ± 0.03 |
 | 1 % | ACI, α = ε | 0.01 ± 0.01 | 0.60 ± 0.02 | 0.00 ± 0.00 | 0.01 ± 0.01 | 0.23 ± 0.07 | 0.17 ± 0.01 |
 | 1 % | Uncalibrated + hold | 1.26 ± 0.20 | 2.08 ± 0.17 | 1.64 ± 0.42 | 3.29 ± 0.59 | 17.52 ± 0.37 | 5.16 ± 0.18 |
@@ -92,6 +94,8 @@ in which both policies reach the target.
 | Calibrated, last-value forecast | −0.1 ± 1.4 | 17 / 50 | 0.25 |
 | ACI, α chosen in hindsight | −2.5 ± 0.5 | 0 / 40 | 2·10⁻¹² |
 | Calibrated, oracle forecast | −17.8 ± 3.8 | 0 / 50 | 2·10⁻¹⁵ |
+| BACC control, c = 1 (reaches 4.0 %) | +88.0 ± 22.3 | 50 / 50 | 2·10⁻¹⁵ |
+| BACC control, c = 10 (reaches 4.0 %) | +45.4 ± 6.3 | 50 / 50 | 2·10⁻¹⁵ |
 
 The calibrated rule needs 35.3 ± 0.8 % over-provisioning for a 5 % late fraction. It is
 clearly cheaper than reactive scaling on a utilisation target, most of all on the Google trace
@@ -117,8 +121,8 @@ as not reaching the target there.
 
 ## 4.4 Conformal baselines
 
-Both conformal baselines share the forecaster, the sizing rule and the scaling logic of the
-calibrated rule; only the calibration signal differs (Table 3, Fig. 3).
+The conformal baselines share the forecaster, the sizing rule and the scaling logic of the
+calibrated rule; only the calibration differs (Table 3, Fig. 3).
 
 *ACI with α = ε* calibrates the coverage of the forecast interval, not the SLA. A forecast that
 is exceeded in 5 % of the steps leaves far fewer than 5 % of jobs late, because Erlang C adds its
@@ -126,14 +130,32 @@ own headroom: the achieved rate is 0.50 ± 0.03 % at a 5 % target, at 66.0 % ove
 against 35.3 % for the calibrated rule. Coverage and SLA are different quantities, and no value
 of α maps one to the other across traces (Section 4.3).
 
-*The SLO-paced level*, which moves the conformal level by the SLA error with a larger step when
-the SLA is violated than when it is met, does respond to the right signal but settles below the
-target: 3.00 ± 0.08 % at 5 % and 5.89 % at 10 %. The asymmetry and the use of the larger of the
-rolling and cumulative rates make it conservative by design; with symmetric steps the rate rises
-to 3.45 % but still does not reach the target, because the level is clipped and acts through a
-quantile of forecast errors. Compared at equal achieved rate it costs more: 44.5 % over-provisioning
-for 5.9 % late jobs against 35.3 % for 5.0 %. We stress that this baseline is our re-implementation
-of the recursion, not the complete published system (Section 3.8).
+*BACC control* responds to the right signal and meets the target on every trace, with a margin:
+4.04 ± 0.09 % late jobs at 5 % and 0.76 ± 0.03 % at 1 %. The margin is what its design aims at.
+Tightening is five times faster than relaxing, the error is the larger of a rolling and a
+cumulative rate, and the remaining-budget ceiling lowers the tolerance further as the period
+ends; all three push the outcome below the budget. Its risk tolerance settles at about 0.23 for
+a 5 % target, far above ε, as in the original paper: the tolerance is a per-step miss
+probability of the forecast, not the SLA. The cost is high. At a 5 % target it needs 123 %
+over-provisioning with c = 1, 81 % with c = 10 and 69 % with c = 50, against 35 % for the
+calibrated rule, which is cheaper in all 50 trace–seed pairs (Table 4). The difference is not
+only the lower violation rate: the calibrated rule run for a 2 % target leaves 1.96 % of jobs late
+at 46 % over-provisioning, less than BACC control at 4 % late for any c and on every trace. Most
+of the cost comes from the ratio score, not from the ceiling: without the ceiling the cost is
+unchanged (131 %), whereas the ablation below, with additive scores, needs 52 % at an even lower
+violation rate. A multiplicative correction derived from quiet steps is applied at peak load, and on the burstiest series (Google, 288 % at c = 1) the clipped
+scores reach large values. The sensitivity to c, which the paper does not report, is a second
+tuning dimension.
+
+*The SLO-paced ablation* keeps the pacing recursion but uses additive scores, a 3-hour window and
+no ceiling. It is cheaper than the full control (52 % over-provisioning) and settles further
+below the target: 3.00 ± 0.08 % at 5 %. With symmetric steps the rate rises to 3.45 % but does not reach the target, because the
+level is clipped and acts through a quantile of forecast errors.
+
+Both versions are transcriptions inside our simulator, not the published system: sizing uses
+Erlang C instead of a measured load profile, the decision interval is one control step, and the
+violation model is a queue with backlog, whereas the BACC simulator draws violations per minute
+from a load profile without carry-over (Section 3.8).
 
 ## 4.5 Step size and regime change
 

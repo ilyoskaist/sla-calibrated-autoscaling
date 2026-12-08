@@ -78,10 +78,12 @@ better while using 2.5 ± 1.0 more workers, more in every seed.
 The runs last five days of trace time at most (two for most baselines); the late fraction over
 the whole run is on target, but over a single day it still varies between 3 and 8 %.
 
-**Baselines.** The SLO-paced conformal baseline is our re-implementation of the feedback law of
-BACC inside our sizing and scaling logic, without its budget ceiling and load-profile sizing.
-The conclusion we draw concerns that law, asymmetric steps on a clipped level, and is not a
-verdict on the complete system. OptScaler, MagicScaler and RobustScaler were not re-implemented;
+**Baselines.** The BACC baseline transcribes its published risk-tolerance control, but inside our
+sizing and scaling logic: Erlang C replaces its measured load profile, decisions are taken every
+control step, and its score constant, which the paper does not report, had to be chosen; the cost
+varies by a factor of almost two over the values tried. The conclusion concerns the calibration
+and is not a verdict on the complete system, whose profile-based sizing may suit its own
+platform better. OptScaler, MagicScaler and RobustScaler were not re-implemented;
 their margins are set by a confidence or risk level, and the fixed-margin and conformal
 baselines stand in for that class.
 

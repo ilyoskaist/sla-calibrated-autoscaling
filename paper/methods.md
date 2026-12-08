@@ -133,15 +133,27 @@ All policies run in the same simulator on the same jobs.
 | Uncalibrated Erlang C | rule (3) on the forecast, immediate release | target ε |
 | Uncalibrated Erlang C + hold | rule (3) on the forecast with the logic of Section 3.5 and η = 0 | target ε |
 | ACI + Erlang C | forecast + conformal quantile of the last day's forecast errors; the miscoverage level follows adaptive conformal inference with step 0.01 | α = ε, or swept over {0.005, …, 0.5} |
-| SLO-paced conformal + Erlang C | as above, but the level is moved by e = max(rolling, cumulative late fraction) − ε with step 1.0 when e > 0 and 0.2 otherwise, clipped to [0.001, 0.5] | target ε |
+| BACC control + Erlang C | the risk-tolerance control of BACC as published: ratio scores, pacing, remaining-budget ceiling (see below) | target ε |
+| SLO-paced conformal + Erlang C (ablation) | forecast + quantile of additive forecast errors; level moved by e = max(rolling 3 h, cumulative late fraction) − ε with step 1.0 when e > 0 and 0.2 otherwise, clipped to [0.001, 0.5]; no ceiling | target ε |
 | Calibrated (this paper) | Sections 3.2–3.6 | target ε |
 
 The predictive rule with fixed margin is the rule of our earlier project report
-(N = ⌈(ŷ + kσ)/(μU*)⌉). The SLO-paced conformal baseline re-implements the pacing recursion
-of BACC with the sizing and scaling logic of the calibrated rule, so that only the calibration
-signal differs; BACC's fixed-period budget ceiling and its empirical load-profile sizing are not
-reproduced, and the rolling window (36 steps) is our choice. TODO: check against the BACC text.
-The two conformal baselines and the calibrated rule share the scale-up/hold logic.
+(N = ⌈(ŷ + kσ)/(μU*)⌉).
+
+*BACC control* transcribes Section III of [Liu2026] (v2) with its published configuration, for a
+decision at every control step. Each completed step gives a score s = (y + c)/(ŷ + c), clipped
+to [1/20, 20], where ŷ is the forecast made τ steps earlier; the last 12 hours of scores are kept.
+For a risk tolerance a the calibrated demand is (ŷ + c)·s₍ⱼ₎ − c with j = min(m, ⌈(m + 1)(1 − a)⌉).
+The tolerance is paced by e = max(rolling 24-hour, cumulative violation rate) − ε with steps 1.0
+(e > 0) and 0.2 (e ≤ 0) within [0.2ε, 0.9], starting from ε, and then capped by the
+remaining-budget ceiling of [Liu2026, eqs. (10)–(12)] over the evaluation period, with lower
+bound 0.1ε. The score constant c is not reported; we use c = 1 job per step and check c = 10
+and c = 50 (about the mean load per step). Two parts of BACC are replaced: the measured
+load–violation profile used for sizing becomes Erlang C rule (3), so that all rules size alike,
+and the per-minute early trigger is dropped because our controller already decides at every step.
+*SLO-paced conformal* is an earlier, simplified version of the same feedback law (additive scores,
+a 3-hour rolling window, no ceiling), kept as an ablation. All conformal baselines and the
+calibrated rule share the scale-up/hold logic.
 
 Swept families (utilisation, k, α) are compared at equal SLA by interpolating their
 cost–violation curve at the target; this gives them a knob chosen in hindsight per trace.

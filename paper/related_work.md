@@ -121,12 +121,14 @@ standard telescoping argument, with job-weighted counts in place of indicators.
 
 **Conformal methods in autoscaling.** Applications appeared only recently. RSR [Majd2026] builds
 conformal intervals for virtual-machine right-sizing; the level is fixed and there is no feedback
-from the service level. BACC [Liu2026] is the closest system. It calibrates a peak-demand ratio
-score around an arbitrary forecaster and sets the conformal risk level by a recursion driven by
-the observed SLO violation rate, namely the larger of a rolling and a cumulative rate minus the
-budget, with a larger step for tightening than for relaxing and with the level clipped to a
-fixed range. It is evaluated on the Azure Functions 2019 trace, and its authors state that the
-procedure does not guarantee compliance. HARP [Luo2026] arbitrates between a reactive and a
+from the service level. BACC [Liu2026] is the closest system. It treats a fixed-period SLO as a
+violation budget, calibrates a peak-demand ratio score around an arbitrary forecaster, and sets
+the conformal risk tolerance by an ACI-form recursion driven by the observed violation rate: the
+larger of a rolling and a cumulative rate minus the budget, with a step of 1.0 for tightening and
+0.2 for relaxing, within fixed bounds. A ceiling computed from the budget remaining in the period
+lowers the tolerance further, and a measured load–violation profile converts demand into
+replicas. It is evaluated on five Azure Functions 2019 series in simulation and on Kubernetes,
+and its authors state that these estimates "do not guarantee compliance for every workload". HARP [Luo2026] arbitrates between a reactive and a
 predictive policy with an online-learning rule and widens an ACI margin when the error budget is
 being consumed; its analysis bounds the regret of the arbitration, not the violation rate, and
 its evaluation is by simulation.
@@ -134,13 +136,13 @@ its evaluation is by simulation.
 The rule proposed here differs from BACC in three respects. First, the recursion is symmetric:
 the up-step and the down-step are in the ratio (1 − ε) : ε, which is what makes ε the fixed point
 and permits a proof, whereas a maximum of two rates and unequal steps bias the outcome below the
-budget (in our re-implementation the achieved rate is 3.0 % for a 5 % target, Section 4.4).
+budget (in our transcription the achieved rate is 4.0 % for a 5 % target, Section 4.4).
 Second, the calibrated quantity is an additive reserve in load units with no upper clip, not a
 quantile level in a bounded range, so the correction is not limited by the spread of past
 forecast scores. Third, the sizing step is a queueing formula for a waiting-time target, and the
-evaluation includes a real cluster. Our baseline reproduces the recursion of BACC but not its
-budget ceiling or its load-profile sizing (Section 3.8), so the comparison concerns the feedback
-law only. (TODO: align with the text of arXiv:2606.20575v2 or state the remaining differences.)
+evaluation includes a real cluster. Our baseline transcribes BACC's risk-tolerance control with
+its published configuration but sizes by Erlang C instead of a measured profile (Section 3.8), so
+the comparison concerns the calibration, not the complete system.
 
 ## 2.4 Positioning
 
@@ -159,7 +161,7 @@ than the SLA target whose appropriate value depends on the workload.
 | MagicScaler [Pan2023] | Forecast variance | None | Risk trade-off | None | Traces |
 | OptScaler [Zou2024] | Chance constraint | Reactive estimator | Confidence level | None | Traces, production |
 | ACI + sizing (baseline) [Gibbs2021] | Conformal interval | Forecast coverage | Level α | On coverage, not on the SLA | This paper |
-| BACC [Liu2026] | Conformal level | SLO violation rate | Steps, clip range | None (stated) | Traces |
+| BACC [Liu2026] | Conformal level, budget ceiling | SLO violation rate | Steps, bounds, windows, score constant (one setting for all traces) | None (stated) | Traces, Kubernetes |
 | HARP [Luo2026] | ACI margin, policy arbitration | Coverage, error budget | Several | Regret of arbitration | Simulation |
 | This paper | Additive reserve + Erlang C | Late-job count | None beyond ε (step scale η has a default) | Long-run, distribution-free (Theorem 2) | Traces, Spark testbed |
 
