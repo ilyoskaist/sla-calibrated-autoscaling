@@ -1,0 +1,2102 @@
+{
+ "Lorido-Botran2014": {
+  "cited": "Lorido-Botran, Miguel-Alonso, Lozano (2014). A Review of Auto-scaling Techniques for Elastic Applications in Cloud Environments. *J. Grid Computing* 12(4):559–592. DOI 10.1007/s10723-014-9314-7.",
+  "title_cited": "A Review of Auto-scaling Techniques for Elastic Applications in Cloud Environments",
+  "crossref": {
+   "title": "A Review of Auto-scaling Techniques for Elastic Applications in Cloud Environments",
+   "authors": [
+    "Lorido-Botran",
+    "Miguel-Alonso",
+    "Lozano"
+   ],
+   "year": 2014,
+   "venue": "Journal of Grid Computing",
+   "volume": "12",
+   "issue": "4",
+   "pages": "559-592",
+   "doi": "10.1007/s10723-014-9314-7",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Qu2018": {
+  "cited": "Qu, Calheiros, Buyya (2018). Auto-scaling Web Applications in Clouds: A Taxonomy and Survey. *ACM Computing Surveys* 51(4), Art. 73. DOI 10.1145/3148149; arXiv:1609.09224.",
+  "title_cited": "Auto-scaling Web Applications in Clouds: A Taxonomy and Survey",
+  "crossref": {
+   "title": "Auto-Scaling Web Applications in Clouds",
+   "authors": [
+    "Qu",
+    "Calheiros",
+    "Buyya"
+   ],
+   "year": 2018,
+   "venue": "ACM Computing Surveys",
+   "volume": "51",
+   "issue": "4",
+   "pages": "1-33",
+   "doi": "10.1145/3148149",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Auto-scaling Web Applications in Clouds: A Taxonomy and Survey",
+   "authors": [
+    "Qu",
+    "Calheiros",
+    "Buyya"
+   ],
+   "full_authors": [
+    "Chenhao Qu",
+    "Rodrigo N. Calheiros",
+    "Rajkumar Buyya"
+   ],
+   "published": "2016-09-29",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 0.78,
+  "first_author_match": true
+ },
+ "HPA-docs": {
+  "cited": "Kubernetes HPA, KEDA ScaledObject, AWS Predictive Scaling documentation; Meta \"Throughput autoscaling\" (2020). , , ,",
+  "title_cited": ""
+ },
+ "Roy2011": {
+  "cited": "Roy, Dubey, Gokhale (2011). Efficient Autoscaling in the Cloud Using Predictive Models for Workload Forecasting. *IEEE CLOUD 2011*, 500–507.",
+  "title_cited": "Efficient Autoscaling in the Cloud Using Predictive Models for Workload Forecasting",
+  "search_doi": "10.1109/cloud.2011.42",
+  "crossref": {
+   "title": "Efficient Autoscaling in the Cloud Using Predictive Models for Workload Forecasting",
+   "authors": [
+    "Roy",
+    "Dubey",
+    "Gokhale"
+   ],
+   "year": 2011,
+   "venue": "2011 IEEE 4th International Conference on Cloud Computing",
+   "volume": null,
+   "issue": null,
+   "pages": "500-507",
+   "doi": "10.1109/cloud.2011.42",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Calheiros2015": {
+  "cited": "Calheiros, Masoumi, Ranjan, Buyya (2015). Workload Prediction Using ARIMA Model and Its Impact on Cloud Applications' QoS. *IEEE TCC* 3(4):449–458. DOI 10.1109/TCC.2014.2350475.",
+  "title_cited": "Workload Prediction Using ARIMA Model and Its Impact on Cloud Applications' QoS",
+  "crossref": {
+   "title": "Workload Prediction Using ARIMA Model and Its Impact on Cloud Applications’ QoS",
+   "authors": [
+    "Calheiros",
+    "Masoumi",
+    "Ranjan",
+    "Buyya"
+   ],
+   "year": 2015,
+   "venue": "IEEE Transactions on Cloud Computing",
+   "volume": "3",
+   "issue": "4",
+   "pages": "449-458",
+   "doi": "10.1109/tcc.2014.2350475",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Bauer2019": {
+  "cited": "Bauer, Herbst, Spinner, Ali-Eldin, Kounev (2019). Chameleon: A Hybrid, Proactive Auto-Scaling Mechanism on a Level-Playing Field. *IEEE TPDS* 30(4):800–813. DOI 10.1109/TPDS.2018.2870389.",
+  "title_cited": "Chameleon: A Hybrid, Proactive Auto-Scaling Mechanism on a Level-Playing Field",
+  "crossref": {
+   "title": "Chameleon: A Hybrid, Proactive Auto-Scaling Mechanism on a Level-Playing Field",
+   "authors": [
+    "Bauer",
+    "Herbst",
+    "Spinner",
+    "Ali-Eldin",
+    "Kounev"
+   ],
+   "year": 2019,
+   "venue": "IEEE Transactions on Parallel and Distributed Systems",
+   "volume": "30",
+   "issue": "4",
+   "pages": "800-813",
+   "doi": "10.1109/tpds.2018.2870389",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Shen2011": {
+  "cited": "Shen, Subbiah, Gu, Wilkes (2011). CloudScale: Elastic Resource Scaling for Multi-Tenant Cloud Systems. *ACM SoCC 2011*. DOI 10.1145/2038916.2038921.",
+  "title_cited": "CloudScale: Elastic Resource Scaling for Multi-Tenant Cloud Systems",
+  "crossref": {
+   "title": "CloudScale",
+   "authors": [
+    "Shen",
+    "Subbiah",
+    "Gu",
+    "Wilkes"
+   ],
+   "year": 2011,
+   "venue": "Proceedings of the 2nd ACM Symposium on Cloud Computing",
+   "volume": null,
+   "issue": null,
+   "pages": "1-14",
+   "doi": "10.1145/2038916.2038921",
+   "type": "proceedings-article"
+  },
+  "title_match": 0.26,
+  "first_author_match": true
+ },
+ "Flunkert2020": {
+  "cited": "Flunkert, Rebjock, Castellon, Callot, Januschowski (2020). A Simple and Effective Predictive Resource Scaling Heuristic for Large-Scale Cloud Applications. arXiv:2008.01215.",
+  "title_cited": "A Simple and Effective Predictive Resource Scaling Heuristic for Large-Scale Cloud Applications",
+  "arxiv": {
+   "title": "A simple and effective predictive resource scaling heuristic for large-scale cloud applications",
+   "authors": [
+    "Flunkert",
+    "Rebjock",
+    "Castellon",
+    "Callot",
+    "Januschowski"
+   ],
+   "full_authors": [
+    "Valentin Flunkert",
+    "Quentin Rebjock",
+    "Joel Castellon",
+    "Laurent Callot",
+    "Tim Januschowski"
+   ],
+   "published": "2020-08-03",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Pan2023": {
+  "cited": "Pan, Wang, Zhang, Yang, Cheng, Chen, Guo, Wen, Tian, Dou, Zhou, Yang, Zhou, Yang (2023). MagicScaler: Uncertainty-aware, Predictive Autoscaling. *PVLDB* 16(12):3808–3821. DOI 10.14778/3611540.3611566.",
+  "title_cited": "MagicScaler: Uncertainty-aware, Predictive Autoscaling",
+  "crossref": {
+   "title": "MagicScaler: Uncertainty-Aware, Predictive Autoscaling",
+   "authors": [
+    "Pan",
+    "Wang",
+    "Zhang",
+    "Yang",
+    "Cheng",
+    "Chen",
+    "Guo",
+    "Wen",
+    "Tian",
+    "Dou",
+    "Zhou",
+    "Yang",
+    "Zhou",
+    "Yang"
+   ],
+   "year": 2023,
+   "venue": "Proceedings of the VLDB Endowment",
+   "volume": "16",
+   "issue": "12",
+   "pages": "3808-3821",
+   "doi": "10.14778/3611540.3611566",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Hang2024": {
+  "cited": "Hang, Tang, Sun, Bao, Lo, Wang (2024). Robust Auto-Scaling with Probabilistic Workload Forecasting for Cloud Databases. *ICDE 2024*, 4016–4029. DOI 10.1109/ICDE60146.2024.00308.",
+  "title_cited": "Robust Auto-Scaling with Probabilistic Workload Forecasting for Cloud Databases",
+  "crossref": {
+   "title": "Robust Auto-Scaling with Probabilistic Workload Forecasting for Cloud Databases",
+   "authors": [
+    "Hang",
+    "Tang",
+    "Sun",
+    "Bao",
+    "Lo",
+    "Wang"
+   ],
+   "year": 2024,
+   "venue": "2024 IEEE 40th International Conference on Data Engineering (ICDE)",
+   "volume": null,
+   "issue": null,
+   "pages": "4016-4029",
+   "doi": "10.1109/icde60146.2024.00308",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Zhou2023": {
+  "cited": "Zhou, Zhang, Ma, Gu, Qian, Wen, Sun, Li, Tang (2023). AHPA: Adaptive Horizontal Pod Autoscaling Systems on Alibaba Cloud Container Service for Kubernetes. *AAAI* 37(13):15621–15629. DOI 10.1609/aaai.v37i13.26852; arXiv:2303.03640.",
+  "title_cited": "AHPA: Adaptive Horizontal Pod Autoscaling Systems on Alibaba Cloud Container Service for Kubernetes",
+  "crossref": {
+   "title": "AHPA: Adaptive Horizontal Pod Autoscaling Systems on Alibaba Cloud Container Service for Kubernetes",
+   "authors": [
+    "Zhou",
+    "Zhang",
+    "Ma",
+    "Gu",
+    "Qian",
+    "Wen",
+    "Sun",
+    "Li",
+    "Tang"
+   ],
+   "year": 2023,
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "volume": "37",
+   "issue": "13",
+   "pages": "15621-15629",
+   "doi": "10.1609/aaai.v37i13.26852",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "AHPA: Adaptive Horizontal Pod Autoscaling Systems on Alibaba Cloud Container Service for Kubernetes",
+   "authors": [
+    "Zhou",
+    "Zhang",
+    "Ma",
+    "Gu",
+    "Qian",
+    "Wen",
+    "Sun",
+    "Li",
+    "Tang"
+   ],
+   "full_authors": [
+    "Zhiqiang Zhou",
+    "Chaoli Zhang",
+    "Lingna Ma",
+    "Jing Gu",
+    "Huajie Qian",
+    "Qingsong Wen",
+    "Liang Sun",
+    "Peng Li",
+    "Zhimin Tang"
+   ],
+   "published": "2023-03-07",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Green2001": {
+  "cited": "Green, Kolesar, Soares (2001). Improving the SIPP Approach for Staffing Service Systems That Have Cyclic Demands. *Operations Research* 49(4):549–564. DOI 10.1287/opre.49.4.549.11228.",
+  "title_cited": "Improving the SIPP Approach for Staffing Service Systems That Have Cyclic Demands",
+  "crossref": {
+   "title": "Improving the Sipp Approach for Staffing Service Systems That Have Cyclic Demands",
+   "authors": [
+    "Green",
+    "Kolesar",
+    "Soares"
+   ],
+   "year": 2001,
+   "venue": "Operations Research",
+   "volume": "49",
+   "issue": "4",
+   "pages": "549-564",
+   "doi": "10.1287/opre.49.4.549.11228",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Green2007": {
+  "cited": "Green, Kolesar, Whitt (2007). Coping with Time-Varying Demand When Setting Staffing Requirements for a Service System. *POM* 16(1):13–39. DOI 10.1111/j.1937-5956.2007.tb00164.x.",
+  "title_cited": "Coping with Time-Varying Demand When Setting Staffing Requirements for a Service System",
+  "crossref": {
+   "title": "Coping with Time‐Varying Demand When Setting Staffing Requirements for a Service System",
+   "authors": [
+    "Green",
+    "Kolesar",
+    "Whitt"
+   ],
+   "year": 2007,
+   "venue": "Production and Operations Management",
+   "volume": "16",
+   "issue": "1",
+   "pages": "13-39",
+   "doi": "10.1111/j.1937-5956.2007.tb00164.x",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Gibbs2021": {
+  "cited": "Gibbs, Candès (2021). Adaptive Conformal Inference Under Distribution Shift. arXiv:2106.00170.",
+  "title_cited": "Adaptive Conformal Inference Under Distribution Shift",
+  "arxiv": {
+   "title": "Adaptive Conformal Inference Under Distribution Shift",
+   "authors": [
+    "Gibbs",
+    "Candès"
+   ],
+   "full_authors": [
+    "Isaac Gibbs",
+    "Emmanuel Candès"
+   ],
+   "published": "2021-06-01",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Feldman2022": {
+  "cited": "Feldman, Ringel, Bates, Romano (2022). Achieving Risk Control in Online Learning Settings. arXiv:2205.09095.",
+  "title_cited": "Achieving Risk Control in Online Learning Settings",
+  "arxiv": {
+   "title": "Achieving Risk Control in Online Learning Settings",
+   "authors": [
+    "Feldman",
+    "Ringel",
+    "Bates",
+    "Romano"
+   ],
+   "full_authors": [
+    "Shai Feldman",
+    "Liran Ringel",
+    "Stephen Bates",
+    "Yaniv Romano"
+   ],
+   "published": "2022-05-18",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Lekeufack2023": {
+  "cited": "Lekeufack, Angelopoulos, Bajcsy, Jordan, Malik (2023). Conformal Decision Theory: Safe Autonomous Decisions from Imperfect Predictions. arXiv:2310.05921.",
+  "title_cited": "Conformal Decision Theory: Safe Autonomous Decisions from Imperfect Predictions",
+  "arxiv": {
+   "title": "Conformal Decision Theory: Safe Autonomous Decisions from Imperfect Predictions",
+   "authors": [
+    "Lekeufack",
+    "Angelopoulos",
+    "Bajcsy",
+    "Jordan",
+    "Malik"
+   ],
+   "full_authors": [
+    "Jordan Lekeufack",
+    "Anastasios N. Angelopoulos",
+    "Andrea Bajcsy",
+    "Michael I. Jordan",
+    "Jitendra Malik"
+   ],
+   "published": "2023-10-09",
+   "journal_ref": null,
+   "doi": null
+  },
+  "search_doi": "10.1109/icra57147.2024.10610041",
+  "crossref": {
+   "title": "Conformal Decision Theory: Safe Autonomous Decisions from Imperfect Predictions",
+   "authors": [
+    "Lekeufack",
+    "Angelopoulos",
+    "Bajcsy",
+    "Jordan",
+    "Malik"
+   ],
+   "year": 2024,
+   "venue": "2024 IEEE International Conference on Robotics and Automation (ICRA)",
+   "volume": null,
+   "issue": null,
+   "pages": "11668-11675",
+   "doi": "10.1109/icra57147.2024.10610041",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Liu2026": {
+  "cited": "Liu, Farkiani, Li, Crowley (2026). BACC: Budget-Aware Calibration and Control for Horizontal Autoscaling. arXiv:2606.20575.",
+  "title_cited": "BACC: Budget-Aware Calibration and Control for Horizontal Autoscaling",
+  "arxiv": {
+   "title": "BACC: Budget-Aware Calibration and Control for Horizontal Autoscaling",
+   "authors": [
+    "Liu",
+    "Farkiani",
+    "Li",
+    "Crowley"
+   ],
+   "full_authors": [
+    "Fan Liu",
+    "Behrooz Farkiani",
+    "Guanqi Li",
+    "Patrick Crowley"
+   ],
+   "published": "2026-05-01",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Luo2026": {
+  "cited": "Luo, Peng, Zhang (2026). HARP: An Adaptive Hybrid Autoscaling Framework with Online Policy Arbitration for SLO-Aware Cloud-Native ML Inference. *International Journal of Advanced Engineering and Technology Research* 3(2):16–24.",
+  "title_cited": "HARP: An Adaptive Hybrid Autoscaling Framework with Online Policy Arbitration for SLO-Aware Cloud-Native ML Inference",
+  "search_doi": "10.54097/8vyfba92",
+  "crossref": {
+   "title": "HARP: An Adaptive Hybrid Autoscaling Framework with Online Policy Arbitration for SLO-Aware Cloud-Native ML Inference",
+   "authors": [
+    "Luo",
+    "Peng",
+    "Zhang"
+   ],
+   "year": 2026,
+   "venue": "International Journal of Advanced Engineering and Technology Research",
+   "volume": "3",
+   "issue": "2",
+   "pages": "16-24",
+   "doi": "10.54097/8vyfba92",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Kumar2026": {
+  "cited": "Kumar, Verma, Buyya (2026). Predictive Autoscaling in Cloud-Native and Federated Cloud-Edge Computing Environments. arXiv:2606.07046.",
+  "title_cited": "Predictive Autoscaling in Cloud-Native and Federated Cloud-Edge Computing Environments",
+  "arxiv": {
+   "title": "Predictive Autoscaling in Cloud-Native and Federated Cloud-Edge Computing Environments: A Taxonomy and Future Directions",
+   "authors": [
+    "Kumar",
+    "Verma",
+    "Buyya"
+   ],
+   "full_authors": [
+    "Bablu Kumar",
+    "Anshul Verma",
+    "Rajkumar Buyya"
+   ],
+   "published": "2026-06-05",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 0.84,
+  "first_author_match": true
+ },
+ "KEDA-docs": {
+  "cited": "Kubernetes HPA, KEDA ScaledObject, AWS Predictive Scaling documentation; Meta \"Throughput autoscaling\" (2020). , , ,",
+  "title_cited": ""
+ },
+ "Gandhi2012": {
+  "cited": "Gandhi, Harchol-Balter, Raghunathan, Kozuch (2012). AutoScale: Dynamic, Robust Capacity Management for Multi-Tier Data Centers. *ACM TOCS* 30(4), Art. 14. DOI 10.1145/2382553.2382556.",
+  "title_cited": "AutoScale: Dynamic, Robust Capacity Management for Multi-Tier Data Centers",
+  "crossref": {
+   "title": "AutoScale",
+   "authors": [
+    "Gandhi",
+    "Harchol-Balter",
+    "Raghunathan",
+    "Kozuch"
+   ],
+   "year": 2012,
+   "venue": "ACM Transactions on Computer Systems",
+   "volume": "30",
+   "issue": "4",
+   "pages": "1-26",
+   "doi": "10.1145/2382553.2382556",
+   "type": "journal-article"
+  },
+  "title_match": 0.22,
+  "first_author_match": true
+ },
+ "Islam2012": {
+  "cited": "Islam, Keung, Lee, Liu (2012). Empirical Prediction Models for Adaptive Resource Provisioning in the Cloud. *FGCS* 28(1):155–162. DOI 10.1016/j.future.2011.05.027.",
+  "title_cited": "Empirical Prediction Models for Adaptive Resource Provisioning in the Cloud",
+  "crossref": {
+   "title": "Empirical prediction models for adaptive resource provisioning in the cloud",
+   "authors": [
+    "Islam",
+    "Keung",
+    "Lee",
+    "Liu"
+   ],
+   "year": 2012,
+   "venue": "Future Generation Computer Systems",
+   "volume": "28",
+   "issue": "1",
+   "pages": "155-162",
+   "doi": "10.1016/j.future.2011.05.027",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Gong2010": {
+  "cited": "Gong, Gu, Wilkes (2010). PRESS: PRedictive Elastic ReSource Scaling for Cloud Systems. *CNSM 2010*.",
+  "title_cited": "PRESS: PRedictive Elastic ReSource Scaling for Cloud Systems",
+  "search_doi": "10.1109/cnsm.2010.5691343",
+  "crossref": {
+   "title": "PRESS: PRedictive Elastic ReSource Scaling for cloud systems",
+   "authors": [
+    "Zhenhuan Gong",
+    "Xiaohui Gu",
+    "Wilkes"
+   ],
+   "year": 2010,
+   "venue": "2010 International Conference on Network and Service Management",
+   "volume": null,
+   "issue": null,
+   "pages": "9-16",
+   "doi": "10.1109/cnsm.2010.5691343",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Nguyen2013": {
+  "cited": "Nguyen, Shen, Gu, Subbiah, Wilkes (2013). AGILE: Elastic Distributed Resource Scaling for Infrastructure-as-a-Service. *ICAC 2013* (USENIX), 69–82.",
+  "title_cited": "AGILE: Elastic Distributed Resource Scaling for Infrastructure-as-a-Service"
+ },
+ "Imdoukh2020": {
+  "cited": "Imdoukh, Ahmad, Alfailakawi (2020). Machine Learning-Based Auto-Scaling for Containerized Applications. *Neural Computing and Applications* 32(13):9745–9760. DOI 10.1007/s00521-019-04507-z.",
+  "title_cited": "Machine Learning-Based Auto-Scaling for Containerized Applications",
+  "crossref": {
+   "title": "Machine learning-based auto-scaling for containerized applications",
+   "authors": [
+    "Imdoukh",
+    "Ahmad",
+    "Alfailakawi"
+   ],
+   "year": 2019,
+   "venue": "Neural Computing and Applications",
+   "volume": "32",
+   "issue": "13",
+   "pages": "9745-9760",
+   "doi": "10.1007/s00521-019-04507-z",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Dang-Quang2021": {
+  "cited": "Dang-Quang, Yoo (2021). Deep Learning-Based Autoscaling Using Bidirectional LSTM for Kubernetes. *Applied Sciences* 11(9):3835. DOI 10.3390/app11093835.",
+  "title_cited": "Deep Learning-Based Autoscaling Using Bidirectional LSTM for Kubernetes",
+  "crossref": {
+   "title": "Deep Learning-Based Autoscaling Using Bidirectional Long Short-Term Memory for Kubernetes",
+   "authors": [
+    "Dang-Quang",
+    "Yoo"
+   ],
+   "year": 2021,
+   "venue": "Applied Sciences",
+   "volume": "11",
+   "issue": "9",
+   "pages": "3835",
+   "doi": "10.3390/app11093835",
+   "type": "journal-article"
+  },
+  "title_match": 0.89,
+  "first_author_match": true
+ },
+ "Urgaonkar2008": {
+  "cited": "Urgaonkar, Shenoy, Chandra, Goyal, Wood (2008). Agile Dynamic Provisioning of Multi-tier Internet Applications. *ACM TAAS* 3(1). DOI 10.1145/1342171.1342172.",
+  "title_cited": "Agile Dynamic Provisioning of Multi-tier Internet Applications",
+  "crossref": {
+   "title": "Agile dynamic provisioning of multi-tier Internet applications",
+   "authors": [
+    "Urgaonkar",
+    "Shenoy",
+    "Chandra",
+    "Goyal",
+    "Wood"
+   ],
+   "year": 2008,
+   "venue": "ACM Transactions on Autonomous and Adaptive Systems",
+   "volume": "3",
+   "issue": "1",
+   "pages": "1-39",
+   "doi": "10.1145/1342171.1342172",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Gandhi2011": {
+  "cited": "Gandhi, Chen, Gmach, Arlitt, Marwah (2011). Minimizing Data Center SLA Violations and Power Consumption via Hybrid Resource Provisioning. *IGCC 2011*. DOI 10.1109/IGCC.2011.6008611.",
+  "title_cited": "Minimizing Data Center SLA Violations and Power Consumption via Hybrid Resource Provisioning",
+  "crossref": {
+   "title": "Minimizing data center SLA violations and power consumption via hybrid resource provisioning",
+   "authors": [
+    "Gandhi",
+    "Yuan Chen",
+    "Gmach",
+    "Arlitt",
+    "Marwah"
+   ],
+   "year": 2011,
+   "venue": "2011 International Green Computing Conference and Workshops",
+   "volume": null,
+   "issue": null,
+   "pages": "1-8",
+   "doi": "10.1109/igcc.2011.6008611",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Ali-Eldin2012": {
+  "cited": "Ali-Eldin, Tordsson, Elmroth (2012). An Adaptive Hybrid Elasticity Controller for Cloud Infrastructures. *IEEE NOMS 2012*, 204–212. DOI 10.1109/NOMS.2012.6211900.",
+  "title_cited": "An Adaptive Hybrid Elasticity Controller for Cloud Infrastructures",
+  "crossref": {
+   "title": "An adaptive hybrid elasticity controller for cloud infrastructures",
+   "authors": [
+    "Ali-Eldin",
+    "Tordsson",
+    "Elmroth"
+   ],
+   "year": 2012,
+   "venue": "2012 IEEE Network Operations and Management Symposium",
+   "volume": null,
+   "issue": null,
+   "pages": "204-212",
+   "doi": "10.1109/noms.2012.6211900",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "AWS-docs": {
+  "cited": "Kubernetes HPA, KEDA ScaledObject, AWS Predictive Scaling documentation; Meta \"Throughput autoscaling\" (2020). , , ,",
+  "title_cited": ""
+ },
+ "Rzadca2020": {
+  "cited": "Rzadca, Findeisen, Swiderski, Zych, Broniek, Kusmierek, Nowak, Strack, Witusowski, Hand, Wilkes (2020). Autopilot: Workload Autoscaling at Google. *EuroSys 2020*, Art. 16. DOI 10.1145/3342195.3387524.",
+  "title_cited": "Autopilot: Workload Autoscaling at Google",
+  "crossref": {
+   "title": "Autopilot",
+   "authors": [
+    "Rzadca",
+    "Findeisen",
+    "Swiderski",
+    "Zych",
+    "Broniek",
+    "Kusmierek",
+    "Nowak",
+    "Strack",
+    "Witusowski",
+    "Hand",
+    "Wilkes"
+   ],
+   "year": 2020,
+   "venue": "Proceedings of the Fifteenth European Conference on Computer Systems",
+   "volume": null,
+   "issue": null,
+   "pages": "1-16",
+   "doi": "10.1145/3342195.3387524",
+   "type": "proceedings-article"
+  },
+  "title_match": 0.37,
+  "first_author_match": true
+ },
+ "Poppe2020": {
+  "cited": "Poppe et al. (2020). Seagull: An Infrastructure for Load Prediction and Optimized Resource Allocation. *PVLDB* 14(2):154–162. DOI 10.14778/3425879.3425886; arXiv:2009.12922.",
+  "title_cited": "Seagull: An Infrastructure for Load Prediction and Optimized Resource Allocation",
+  "crossref": {
+   "title": "Seagull",
+   "authors": [
+    "Poppe",
+    "Amuneke",
+    "Banda",
+    "De",
+    "Green",
+    "Knoertzer",
+    "Nosakhare",
+    "Rajendran",
+    "Shankargouda",
+    "Wang",
+    "Au",
+    "Curino",
+    "Guo",
+    "Jindal",
+    "Kalhan",
+    "Oslake",
+    "Parchani",
+    "Ramani",
+    "Sellappan",
+    "Sen",
+    "Shrotri",
+    "Srinivasan",
+    "Xia",
+    "Xu",
+    "Yang",
+    "Zhu"
+   ],
+   "year": 2020,
+   "venue": "Proceedings of the VLDB Endowment",
+   "volume": "14",
+   "issue": "2",
+   "pages": "154-162",
+   "doi": "10.14778/3425879.3425886",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Seagull: An Infrastructure for Load Prediction and Optimized Resource Allocation",
+   "authors": [
+    "Poppe",
+    "Amuneke",
+    "Banda",
+    "De",
+    "Green",
+    "Knoertzer",
+    "Nosakhare",
+    "Rajendran",
+    "Shankargouda",
+    "Wang",
+    "Au",
+    "Curino",
+    "Guo",
+    "Jindal",
+    "Kalhan",
+    "Oslake",
+    "Parchani",
+    "Ramani",
+    "Sellappan",
+    "Sen",
+    "Shrotri",
+    "Srinivasan",
+    "Xia",
+    "Xu",
+    "Yang",
+    "Zhu"
+   ],
+   "full_authors": [
+    "Olga Poppe",
+    "Tayo Amuneke",
+    "Dalitso Banda",
+    "Aritra De",
+    "Ari Green",
+    "Manon Knoertzer",
+    "Ehi Nosakhare",
+    "Karthik Rajendran",
+    "Deepak Shankargouda",
+    "Meina Wang",
+    "Alan Au",
+    "Carlo Curino",
+    "Qun Guo",
+    "Alekh Jindal",
+    "Ajay Kalhan",
+    "Morgan Oslake",
+    "Sonia Parchani",
+    "Vijay Ramani",
+    "Raj Sellappan",
+    "Saikat Sen",
+    "Sheetal Shrotri",
+    "Soundararajan Srinivasan",
+    "Ping Xia",
+    "Shize Xu",
+    "Alicia Yang",
+    "Yiwen Zhu"
+   ],
+   "published": "2020-09-27",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 0.16,
+  "first_author_match": true
+ },
+ "Christofidi2023": {
+  "cited": "Christofidi, Papaioannou, Doudali (2023). Is Machine Learning Necessary for Cloud Resource Usage Forecasting? *ACM SoCC 2023*, 544–554. DOI 10.1145/3620678.3624790.",
+  "title_cited": "Is Machine Learning Necessary for Cloud Resource Usage Forecasting? *ACM SoCC 2023*, 544–554",
+  "crossref": {
+   "title": "Is Machine Learning Necessary for Cloud Resource Usage Forecasting?",
+   "authors": [
+    "Christofidi",
+    "Papaioannou",
+    "Doudali"
+   ],
+   "year": 2023,
+   "venue": "Proceedings of the 2023 ACM Symposium on Cloud Computing",
+   "volume": null,
+   "issue": null,
+   "pages": "544-554",
+   "doi": "10.1145/3620678.3624790",
+   "type": "proceedings-article"
+  },
+  "title_match": 0.86,
+  "first_author_match": true
+ },
+ "Papadopoulos2016": {
+  "cited": "Papadopoulos, Ali-Eldin, Årzén, Tordsson, Elmroth (2016). PEAS: A Performance Evaluation Framework for Auto-Scaling Strategies in Cloud Applications. *ACM TOMPECS* 1(4), Art. 15. DOI 10.1145/2930659.",
+  "title_cited": "PEAS: A Performance Evaluation Framework for Auto-Scaling Strategies in Cloud Applications",
+  "crossref": {
+   "title": "PEAS",
+   "authors": [
+    "Papadopoulos",
+    "Ali-Eldin",
+    "Årzén",
+    "Tordsson",
+    "Elmroth"
+   ],
+   "year": 2016,
+   "venue": "ACM Transactions on Modeling and Performance Evaluation of Computing Systems",
+   "volume": "1",
+   "issue": "4",
+   "pages": "1-31",
+   "doi": "10.1145/2930659",
+   "type": "journal-article"
+  },
+  "title_match": 0.09,
+  "first_author_match": true
+ },
+ "Ilyushkin2018": {
+  "cited": "Ilyushkin, Ali-Eldin, Herbst, Bauer, Papadopoulos, Epema, Iosup (2018). An Experimental Performance Evaluation of Autoscalers for Complex Workflows. *ACM TOMPECS* 3(2), Art. 8. DOI 10.1145/3164537.",
+  "title_cited": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
+  "crossref": {
+   "title": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
+   "authors": [
+    "Ilyushkin",
+    "Ali-Eldin",
+    "Herbst",
+    "Bauer",
+    "Papadopoulos",
+    "Epema",
+    "Iosup"
+   ],
+   "year": 2018,
+   "venue": "ACM Transactions on Modeling and Performance Evaluation of Computing Systems",
+   "volume": "3",
+   "issue": "2",
+   "pages": "1-32",
+   "doi": "10.1145/3164537",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Luo2022": {
+  "cited": "Luo, Xu, Ye, Xu, Zhang, Yang, Xu (2022). The Power of Prediction: Microservice Auto Scaling via Workload Learning. *ACM SoCC 2022*, 355–369. DOI 10.1145/3542929.3563477.",
+  "title_cited": "The Power of Prediction: Microservice Auto Scaling via Workload Learning",
+  "crossref": {
+   "title": "The power of prediction",
+   "authors": [
+    "Luo",
+    "Xu",
+    "Ye",
+    "Xu",
+    "Zhang",
+    "Yang",
+    "Xu"
+   ],
+   "year": 2022,
+   "venue": "Proceedings of the 13th Symposium on Cloud Computing",
+   "volume": null,
+   "issue": null,
+   "pages": "355-369",
+   "doi": "10.1145/3542929.3563477",
+   "type": "proceedings-article"
+  },
+  "title_match": 0.49,
+  "first_author_match": true
+ },
+ "Pozdniakova2024": {
+  "cited": "Pozdniakova, Mažeika, Cholomskis (2024). SLA-Adaptive Threshold Adjustment for a Kubernetes Horizontal Pod Autoscaler. *Electronics* 13(7):1242. DOI 10.3390/electronics13071242.",
+  "title_cited": "SLA-Adaptive Threshold Adjustment for a Kubernetes Horizontal Pod Autoscaler",
+  "crossref": {
+   "title": "SLA-Adaptive Threshold Adjustment for a Kubernetes Horizontal Pod Autoscaler",
+   "authors": [
+    "Pozdniakova",
+    "Mažeika",
+    "Cholomskis"
+   ],
+   "year": 2024,
+   "venue": "Electronics",
+   "volume": "13",
+   "issue": "7",
+   "pages": "1242",
+   "doi": "10.3390/electronics13071242",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Qiu2020": {
+  "cited": "Qiu, Banerjee, Jha, Kalbarczyk, Iyer (2020). FIRM: An Intelligent Fine-grained Resource Management Framework for SLO-Oriented Microservices. *OSDI 2020*, 805–825; arXiv:2008.08509.",
+  "title_cited": "FIRM: An Intelligent Fine-grained Resource Management Framework for SLO-Oriented Microservices",
+  "arxiv": {
+   "title": "FIRM: An Intelligent Fine-Grained Resource Management Framework for SLO-Oriented Microservices",
+   "authors": [
+    "Qiu",
+    "Banerjee",
+    "Jha",
+    "Kalbarczyk",
+    "Iyer"
+   ],
+   "full_authors": [
+    "Haoran Qiu",
+    "Subho S. Banerjee",
+    "Saurabh Jha",
+    "Zbigniew T. Kalbarczyk",
+    "Ravishankar K. Iyer"
+   ],
+   "published": "2020-08-19",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Zhang2021": {
+  "cited": "Zhang, Hua, Zhou, Suh, Delimitrou (2021). Sinan. *ASPLOS '21*. DOI 10.1145/3445814.3446693.",
+  "title_cited": "Sinan",
+  "crossref": {
+   "title": "Sinan: ML-based and QoS-aware resource management for cloud microservices",
+   "authors": [
+    "Zhang",
+    "Hua",
+    "Zhou",
+    "Suh",
+    "Delimitrou"
+   ],
+   "year": 2021,
+   "venue": "Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems",
+   "volume": null,
+   "issue": null,
+   "pages": "167-181",
+   "doi": "10.1145/3445814.3446693",
+   "type": "proceedings-article"
+  },
+  "title_match": 0.13,
+  "first_author_match": true
+ },
+ "Wang2024": {
+  "cited": "Wang, Li, Liang, Wu, Yan (2024). Autothrottle: A Practical Bi-Level Approach to Resource Management for SLO-Targeted Microservices. *NSDI '24*; arXiv:2212.12180.",
+  "title_cited": "Autothrottle: A Practical Bi-Level Approach to Resource Management for SLO-Targeted Microservices",
+  "arxiv": {
+   "title": "Autothrottle: A Practical Bi-Level Approach to Resource Management for SLO-Targeted Microservices",
+   "authors": [
+    "Wang",
+    "Li",
+    "Liang",
+    "Wu",
+    "Yan"
+   ],
+   "full_authors": [
+    "Zibo Wang",
+    "Pinghe Li",
+    "Chieh-Jan Mike Liang",
+    "Feng Wu",
+    "Francis Y. Yan"
+   ],
+   "published": "2022-12-23",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Spark-docs": {
+  "cited": "Apache Spark documentation: Job Scheduling — Dynamic Resource Allocation; Configuration; Running on Kubernetes.",
+  "title_cited": ""
+ },
+ "Databricks2018": {
+  "cited": "Chockalingam, Liang, Das, Stephan (2018). Introducing Databricks Optimized Autoscaling on Apache Spark. Databricks blog.",
+  "title_cited": "Introducing Databricks Optimized Autoscaling on Apache Spark"
+ },
+ "EMR-docs": {
+  "cited": "AWS. Using managed scaling in Amazon EMR; Google Cloud. Autoscale Dataproc clusters. ,",
+  "title_cited": ""
+ },
+ "Ferguson2012": {
+  "cited": "Ferguson, Bodík, Kandula, Boutin, Fonseca (2012). Jockey: Guaranteed Job Latency in Data Parallel Clusters. *EuroSys '12*, 99–112.",
+  "title_cited": "Jockey: Guaranteed Job Latency in Data Parallel Clusters"
+ },
+ "Venkataraman2016": {
+  "cited": "Venkataraman, Yang, Franklin, Recht, Stoica (2016). Ernest. *NSDI '16*, 363–378.",
+  "title_cited": "Ernest"
+ },
+ "Thamsen2017": {
+  "cited": "Thamsen et al. (2017). Ellis: Dynamically Scaling Distributed Dataflows to Meet Runtime Targets. *IEEE CloudCom 2017*, 146–153. DOI 10.1109/CloudCom.2017.37.",
+  "title_cited": "Ellis: Dynamically Scaling Distributed Dataflows to Meet Runtime Targets",
+  "crossref": {
+   "title": "Ellis: Dynamically Scaling Distributed Dataflows to Meet Runtime Targets",
+   "authors": [
+    "Thamsen",
+    "Verbitskiy",
+    "Beilharz",
+    "Renner",
+    "Polze",
+    "Kao"
+   ],
+   "year": 2017,
+   "venue": "2017 IEEE International Conference on Cloud Computing Technology and Science (CloudCom)",
+   "volume": null,
+   "issue": null,
+   "pages": "146-153",
+   "doi": "10.1109/cloudcom.2017.37",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Scheinert2021": {
+  "cited": "Scheinert, Zhu, Thamsen, Geldenhuys, Will, Acker, Kao (2021). Enel. *IEEE IPCCC 2021*. DOI 10.1109/IPCCC51483.2021.9679361; arXiv:2108.12211.",
+  "title_cited": "Enel",
+  "crossref": {
+   "title": "Enel: Context-Aware Dynamic Scaling of Distributed Dataflow Jobs using Graph Propagation",
+   "authors": [
+    "Scheinert",
+    "Zhu",
+    "Thamsen",
+    "Geldenhuys",
+    "Will",
+    "Acker",
+    "Kao"
+   ],
+   "year": 2021,
+   "venue": "2021 IEEE International Performance, Computing, and Communications Conference (IPCCC)",
+   "volume": null,
+   "issue": null,
+   "pages": "1-8",
+   "doi": "10.1109/ipccc51483.2021.9679361",
+   "type": "proceedings-article"
+  },
+  "arxiv": {
+   "title": "Enel: Context-Aware Dynamic Scaling of Distributed Dataflow Jobs using Graph Propagation",
+   "authors": [
+    "Scheinert",
+    "Zhu",
+    "Thamsen",
+    "Geldenhuys",
+    "Will",
+    "Acker",
+    "Kao"
+   ],
+   "full_authors": [
+    "Dominik Scheinert",
+    "Houkun Zhu",
+    "Lauritz Thamsen",
+    "Morgan K. Geldenhuys",
+    "Jonathan Will",
+    "Alexander Acker",
+    "Odej Kao"
+   ],
+   "published": "2021-08-27",
+   "journal_ref": "IEEE IPCCC (2021) 1-8",
+   "doi": "10.1109/IPCCC51483.2021.9679361"
+  },
+  "title_match": 0.09,
+  "first_author_match": true
+ },
+ "Halfin1981": {
+  "cited": "Halfin, Whitt (1981). Heavy-Traffic Limits for Queues with Many Exponential Servers. *Operations Research* 29(3):567–588. DOI 10.1287/opre.29.3.567.",
+  "title_cited": "Heavy-Traffic Limits for Queues with Many Exponential Servers",
+  "crossref": {
+   "title": "Heavy-Traffic Limits for Queues with Many Exponential Servers",
+   "authors": [
+    "Halfin",
+    "Whitt"
+   ],
+   "year": 1981,
+   "venue": "Operations Research",
+   "volume": "29",
+   "issue": "3",
+   "pages": "567-588",
+   "doi": "10.1287/opre.29.3.567",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Whitt1992": {
+  "cited": "Whitt (1992). Understanding the Efficiency of Multi-Server Service Systems. *Management Science* 38(5):708–723. DOI 10.1287/mnsc.38.5.708.",
+  "title_cited": "Understanding the Efficiency of Multi-Server Service Systems",
+  "crossref": {
+   "title": "Understanding the Efficiency of Multi-Server Service Systems",
+   "authors": [
+    "Whitt"
+   ],
+   "year": 1992,
+   "venue": "Management Science",
+   "volume": "38",
+   "issue": "5",
+   "pages": "708-723",
+   "doi": "10.1287/mnsc.38.5.708",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Borst2004": {
+  "cited": "Borst, Mandelbaum, Reiman (2004). Dimensioning Large Call Centers. *Operations Research* 52(1):17–34. DOI 10.1287/opre.1030.0081.",
+  "title_cited": "Dimensioning Large Call Centers",
+  "crossref": {
+   "title": "Dimensioning Large Call Centers",
+   "authors": [
+    "Borst",
+    "Mandelbaum",
+    "Reiman"
+   ],
+   "year": 2004,
+   "venue": "Operations Research",
+   "volume": "52",
+   "issue": "1",
+   "pages": "17-34",
+   "doi": "10.1287/opre.1030.0081",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Whitt1993": {
+  "cited": "Whitt (1993). Approximations for the GI/G/m Queue. *Production and Operations Management* 2(2):114–161. DOI 10.1111/j.1937-5956.1993.tb00094.x.",
+  "title_cited": "Approximations for the GI/G/m Queue",
+  "crossref": {
+   "title": "APPROXIMATIONS FOR THE GI/G/m QUEUE",
+   "authors": [
+    "WHITT"
+   ],
+   "year": 1993,
+   "venue": "Production and Operations Management",
+   "volume": "2",
+   "issue": "2",
+   "pages": "114-161",
+   "doi": "10.1111/j.1937-5956.1993.tb00094.x",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Garnett2002": {
+  "cited": "Garnett, Mandelbaum, Reiman (2002). Designing a Call Center with Impatient Customers. *MSOM* 4(3):208–227. DOI 10.1287/msom.4.3.208.7753.",
+  "title_cited": "Designing a Call Center with Impatient Customers",
+  "crossref": {
+   "title": "Designing a Call Center with Impatient Customers",
+   "authors": [
+    "Garnett",
+    "Mandelbaum",
+    "Reiman"
+   ],
+   "year": 2002,
+   "venue": "Manufacturing &amp; Service Operations Management",
+   "volume": "4",
+   "issue": "3",
+   "pages": "208-227",
+   "doi": "10.1287/msom.4.3.208.7753",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Gans2003": {
+  "cited": "Gans, Koole, Mandelbaum (2003). Telephone Call Centers: Tutorial, Review, and Research Prospects. *MSOM* 5(2):79–141. DOI 10.1287/msom.5.2.79.16071.",
+  "title_cited": "Telephone Call Centers: Tutorial, Review, and Research Prospects",
+  "crossref": {
+   "title": "Telephone Call Centers: Tutorial, Review, and Research Prospects",
+   "authors": [
+    "Gans",
+    "Koole",
+    "Mandelbaum"
+   ],
+   "year": 2003,
+   "venue": "Manufacturing &amp; Service Operations Management",
+   "volume": "5",
+   "issue": "2",
+   "pages": "79-141",
+   "doi": "10.1287/msom.5.2.79.16071",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Green1997": {
+  "cited": "Green, Kolesar (1997). The Lagged PSA for Estimating Peak Congestion in Multiserver Markovian Queues with Periodic Arrival Rates. *Management Science* 43(1):80–87. DOI 10.1287/mnsc.43.1.80.",
+  "title_cited": "The Lagged PSA for Estimating Peak Congestion in Multiserver Markovian Queues with Periodic Arrival Rates",
+  "crossref": {
+   "title": "The Lagged PSA for Estimating Peak Congestion in Multiserver Markovian Queues with Periodic Arrival Rates",
+   "authors": [
+    "Green",
+    "Kolesar"
+   ],
+   "year": 1997,
+   "venue": "Management Science",
+   "volume": "43",
+   "issue": "1",
+   "pages": "80-87",
+   "doi": "10.1287/mnsc.43.1.80",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Eick1993": {
+  "cited": "Eick, Massey, Whitt (1993). The Physics of the Mt/G/∞ Queue. *Operations Research* 41(4):731–742. DOI 10.1287/opre.41.4.731.",
+  "title_cited": "The Physics of the Mt/G/∞ Queue",
+  "crossref": {
+   "title": "The Physics of the Mt/G/∞ Queue",
+   "authors": [
+    "Eick",
+    "Massey",
+    "Whitt"
+   ],
+   "year": 1993,
+   "venue": "Operations Research",
+   "volume": "41",
+   "issue": "4",
+   "pages": "731-742",
+   "doi": "10.1287/opre.41.4.731",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Jennings1996": {
+  "cited": "Jennings, Mandelbaum, Massey, Whitt (1996). Server Staffing to Meet Time-Varying Demand. *Management Science* 42(10):1383–1394. DOI 10.1287/mnsc.42.10.1383.",
+  "title_cited": "Server Staffing to Meet Time-Varying Demand",
+  "crossref": {
+   "title": "Server Staffing to Meet Time-Varying Demand",
+   "authors": [
+    "Jennings",
+    "Mandelbaum",
+    "Massey",
+    "Whitt"
+   ],
+   "year": 1996,
+   "venue": "Management Science",
+   "volume": "42",
+   "issue": "10",
+   "pages": "1383-1394",
+   "doi": "10.1287/mnsc.42.10.1383",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Feldman2008": {
+  "cited": "Feldman, Mandelbaum, Massey, Whitt (2008). Staffing of Time-Varying Queues to Achieve Time-Stable Performance. *Management Science* 54(2):324–338. DOI 10.1287/mnsc.1070.0821.",
+  "title_cited": "Staffing of Time-Varying Queues to Achieve Time-Stable Performance",
+  "crossref": {
+   "title": "Staffing of Time-Varying Queues to Achieve Time-Stable Performance",
+   "authors": [
+    "Feldman",
+    "Mandelbaum",
+    "Massey",
+    "Whitt"
+   ],
+   "year": 2008,
+   "venue": "Management Science",
+   "volume": "54",
+   "issue": "2",
+   "pages": "324-338",
+   "doi": "10.1287/mnsc.1070.0821",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Defraeye2016": {
+  "cited": "Defraeye, Van Nieuwenhuyse (2016). Staffing and scheduling under nonstationary demand for service: A literature review. *Omega* 58:4–25. DOI 10.1016/j.omega.2015.04.002.",
+  "title_cited": "Staffing and scheduling under nonstationary demand for service: A literature review",
+  "crossref": {
+   "title": "Staffing and scheduling under nonstationary demand for service: A literature review",
+   "authors": [
+    "Defraeye",
+    "Van Nieuwenhuyse"
+   ],
+   "year": 2016,
+   "venue": "Omega",
+   "volume": "58",
+   "issue": null,
+   "pages": "4-25",
+   "doi": "10.1016/j.omega.2015.04.002",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Whitt2006": {
+  "cited": "Whitt (2006). Staffing a Call Center with Uncertain Arrival Rate and Absenteeism. *POM* 15(1):88–102. DOI 10.1111/j.1937-5956.2006.tb00005.x.",
+  "title_cited": "Staffing a Call Center with Uncertain Arrival Rate and Absenteeism",
+  "crossref": {
+   "title": "Staffing a Call Center with Uncertain Arrival Rate and Absenteeism",
+   "authors": [
+    "Whitt"
+   ],
+   "year": 2006,
+   "venue": "Production and Operations Management",
+   "volume": "15",
+   "issue": "1",
+   "pages": "88-102",
+   "doi": "10.1111/j.1937-5956.2006.tb00005.x",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Steckley2009": {
+  "cited": "Steckley, Henderson, Mehrotra (2009). Forecast Errors in Service Systems. *Probability in the Engineering and Informational Sciences* 23(2):305–332. DOI 10.1017/S0269964809000187.",
+  "title_cited": "Forecast Errors in Service Systems",
+  "crossref": {
+   "title": "FORECAST ERRORS IN SERVICE SYSTEMS",
+   "authors": [
+    "Steckley",
+    "Henderson",
+    "Mehrotra"
+   ],
+   "year": 2009,
+   "venue": "Probability in the Engineering and Informational Sciences",
+   "volume": "23",
+   "issue": "2",
+   "pages": "305-332",
+   "doi": "10.1017/s0269964809000187",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Bassamboo2010": {
+  "cited": "Bassamboo, Randhawa, Zeevi (2010). Capacity Sizing Under Parameter Uncertainty: Safety Staffing Principles Revisited. *Management Science* 56(10):1668–1686. DOI 10.1287/mnsc.1100.1203.",
+  "title_cited": "Capacity Sizing Under Parameter Uncertainty: Safety Staffing Principles Revisited",
+  "crossref": {
+   "title": "Capacity Sizing Under Parameter Uncertainty: Safety Staffing Principles Revisited",
+   "authors": [
+    "Bassamboo",
+    "Randhawa",
+    "Zeevi"
+   ],
+   "year": 2010,
+   "venue": "Management Science",
+   "volume": "56",
+   "issue": "10",
+   "pages": "1668-1686",
+   "doi": "10.1287/mnsc.1100.1203",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Villela2007": {
+  "cited": "Villela, Pradhan, Rubenstein (2007). Provisioning Servers in the Application Tier for E-commerce Systems. *ACM TOIT* 7(1), Art. 7. DOI 10.1145/1189740.1189747.",
+  "title_cited": "Provisioning Servers in the Application Tier for E-commerce Systems",
+  "crossref": {
+   "title": "Provisioning servers in the application tier for e-commerce systems",
+   "authors": [
+    "Villela",
+    "Pradhan",
+    "Rubenstein"
+   ],
+   "year": 2007,
+   "venue": "ACM Transactions on Internet Technology",
+   "volume": "7",
+   "issue": "1",
+   "pages": "7",
+   "doi": "10.1145/1189740.1189747",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Khazaei2012": {
+  "cited": "Khazaei, Misic, Misic (2012). Performance Analysis of Cloud Computing Centers Using M/G/m/m+r Queuing Systems. *IEEE TPDS* 23(5):936–943. DOI 10.1109/TPDS.2011.199.",
+  "title_cited": "Performance Analysis of Cloud Computing Centers Using M/G/m/m+r Queuing Systems",
+  "crossref": {
+   "title": "Performance Analysis of Cloud Computing Centers Using M/G/m/m+r Queuing Systems",
+   "authors": [
+    "Khazaei",
+    "Misic",
+    "Misic"
+   ],
+   "year": 2012,
+   "venue": "IEEE Transactions on Parallel and Distributed Systems",
+   "volume": "23",
+   "issue": "5",
+   "pages": "936-943",
+   "doi": "10.1109/tpds.2011.199",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Jiang2013": {
+  "cited": "Jiang, Lu, Zhang, Long (2013). Optimal Cloud Resource Auto-Scaling for Web Applications. *CCGrid 2013*, 58–65. DOI 10.1109/CCGrid.2013.73.",
+  "title_cited": "Optimal Cloud Resource Auto-Scaling for Web Applications",
+  "crossref": {
+   "title": "Optimal Cloud Resource Auto-Scaling for Web Applications",
+   "authors": [
+    "Jing Jiang",
+    "Jie Lu",
+    "Guangquan Zhang",
+    "Guodong Long"
+   ],
+   "year": 2013,
+   "venue": "2013 13th IEEE/ACM International Symposium on Cluster, Cloud, and Grid Computing",
+   "volume": null,
+   "issue": null,
+   "pages": "58-65",
+   "doi": "10.1109/ccgrid.2013.73",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Ramani2026": {
+  "cited": "Ramani, Tantawi (2026). An Approximate Queueing Model of LLM Inference Serving for SLO-Driven Autoscaling. arXiv:2609.20957.",
+  "title_cited": "An Approximate Queueing Model of LLM Inference Serving for SLO-Driven Autoscaling",
+  "arxiv": {
+   "title": "An Approximate Queueing Model of LLM Inference Serving for SLO-Driven Autoscaling",
+   "authors": [
+    "Ramani",
+    "Tantawi"
+   ],
+   "full_authors": [
+    "Vishakha Ramani",
+    "Asser N. Tantawi"
+   ],
+   "published": "2026-09-17",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Gandhi2010": {
+  "cited": "Gandhi, Harchol-Balter, Adan (2010). Server farms with setup costs. *Performance Evaluation* 67(11):1123–1138. DOI 10.1016/j.peva.2010.07.004.",
+  "title_cited": "Server farms with setup costs",
+  "crossref": {
+   "title": "Server farms with setup costs",
+   "authors": [
+    "Gandhi",
+    "Harchol-Balter",
+    "Adan"
+   ],
+   "year": 2010,
+   "venue": "Performance Evaluation",
+   "volume": "67",
+   "issue": "11",
+   "pages": "1123-1138",
+   "doi": "10.1016/j.peva.2010.07.004",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Gandhi2014": {
+  "cited": "Gandhi, Doroudi, Harchol-Balter, Scheller-Wolf (2014). Exact analysis of the M/M/k/setup class of Markov chains via recursive renewal reward. *Queueing Systems* 77(2):177–209. DOI 10.1007/s11134-014-9409-7.",
+  "title_cited": "Exact analysis of the M/M/k/setup class of Markov chains via recursive renewal reward",
+  "crossref": {
+   "title": "Exact analysis of the M/M/k/setup class of Markov chains via recursive renewal reward",
+   "authors": [
+    "Gandhi",
+    "Doroudi",
+    "Harchol-Balter",
+    "Scheller-Wolf"
+   ],
+   "year": 2014,
+   "venue": "Queueing Systems",
+   "volume": "77",
+   "issue": "2",
+   "pages": "177-209",
+   "doi": "10.1007/s11134-014-9409-7",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Mahmoudi2022": {
+  "cited": "Mahmoudi, Khazaei (2022; early access 2020). Performance Modeling of Serverless Computing Platforms. *IEEE TCC*. DOI 10.1109/TCC.2020.3033373.",
+  "title_cited": "Performance Modeling of Serverless Computing Platforms",
+  "crossref": {
+   "title": "Performance Modeling of Serverless Computing Platforms",
+   "authors": [
+    "Mahmoudi",
+    "Khazaei"
+   ],
+   "year": 2022,
+   "venue": "IEEE Transactions on Cloud Computing",
+   "volume": "10",
+   "issue": "4",
+   "pages": "2834-2847",
+   "doi": "10.1109/tcc.2020.3033373",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Gias2020": {
+  "cited": "Gias, Casale (2020). COCOA: Cold Start Aware Capacity Planning for Function-as-a-Service Platforms. *MASCOTS 2020*. DOI 10.1109/MASCOTS50786.2020.9285966; arXiv:2007.01222.",
+  "title_cited": "COCOA: Cold Start Aware Capacity Planning for Function-as-a-Service Platforms",
+  "crossref": {
+   "title": "COCOA: Cold Start Aware Capacity Planning for Function-as-a-Service Platforms",
+   "authors": [
+    "Gias",
+    "Casale"
+   ],
+   "year": 2020,
+   "venue": "2020 28th International Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems (MASCOTS)",
+   "volume": null,
+   "issue": null,
+   "pages": "1-8",
+   "doi": "10.1109/mascots50786.2020.9285966",
+   "type": "proceedings-article"
+  },
+  "arxiv": {
+   "title": "COCOA: Cold Start Aware Capacity Planning for Function-as-a-Service Platforms",
+   "authors": [
+    "Gias",
+    "Casale"
+   ],
+   "full_authors": [
+    "Alim Ul Gias",
+    "Giuliano Casale"
+   ],
+   "published": "2020-07-02",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Chen2024": {
+  "cited": "Chen, Liu, Hong (2024). An Online Learning Approach to Dynamic Pricing and Capacity Sizing in Service Systems. *Operations Research* 72(6):2677–2697. DOI 10.1287/opre.2020.0612; arXiv:2009.02911.",
+  "title_cited": "An Online Learning Approach to Dynamic Pricing and Capacity Sizing in Service Systems",
+  "crossref": {
+   "title": "An Online Learning Approach to Dynamic Pricing and Capacity Sizing in Service Systems",
+   "authors": [
+    "Chen",
+    "Liu",
+    "Hong"
+   ],
+   "year": 2024,
+   "venue": "Operations Research",
+   "volume": "72",
+   "issue": "6",
+   "pages": "2677-2697",
+   "doi": "10.1287/opre.2020.0612",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "An online learning approach to dynamic pricing and capacity sizing in service systems",
+   "authors": [
+    "Chen",
+    "Liu",
+    "Hong"
+   ],
+   "full_authors": [
+    "Xinyun Chen",
+    "Yunan Liu",
+    "Guiyu Hong"
+   ],
+   "published": "2020-09-07",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Qian2022": {
+  "cited": "Qian, Wen, Sun, Gu, Niu, Tang (2022). RobustScaler: QoS-Aware Autoscaling for Complex Workloads. *ICDE 2022*; arXiv:2204.07197.",
+  "title_cited": "RobustScaler: QoS-Aware Autoscaling for Complex Workloads",
+  "arxiv": {
+   "title": "RobustScaler: QoS-Aware Autoscaling for Complex Workloads",
+   "authors": [
+    "Qian",
+    "Wen",
+    "Sun",
+    "Gu",
+    "Niu",
+    "Tang"
+   ],
+   "full_authors": [
+    "Huajie Qian",
+    "Qingsong Wen",
+    "Liang Sun",
+    "Jing Gu",
+    "Qiulin Niu",
+    "Zhimin Tang"
+   ],
+   "published": "2022-04-14",
+   "journal_ref": "The 38th IEEE International Conference on Data Engineering (ICDE 2022)",
+   "doi": null
+  },
+  "search_doi": "10.1109/icde53745.2022.00252",
+  "crossref": {
+   "title": "RobustScaler: QoS-Aware Autoscaling for Complex Workloads",
+   "authors": [
+    "Qian",
+    "Wen",
+    "Sun",
+    "Gu",
+    "Niu",
+    "Tang"
+   ],
+   "year": 2022,
+   "venue": "2022 IEEE 38th International Conference on Data Engineering (ICDE)",
+   "volume": null,
+   "issue": null,
+   "pages": "2762-2775",
+   "doi": "10.1109/icde53745.2022.00252",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Zou2024": {
+  "cited": "Zou, Lu, Zhu, Lu, Zhou, Wang, Liu, Wang, Wang, Sun (2024). OptScaler: A Collaborative Framework for Robust Autoscaling in the Cloud. *PVLDB* 17(12):4090–4103. DOI 10.14778/3685800.3685829; arXiv:2311.12864.",
+  "title_cited": "OptScaler: A Collaborative Framework for Robust Autoscaling in the Cloud",
+  "crossref": {
+   "title": "OptScaler: A Collaborative Framework for Robust Autoscaling in the Cloud",
+   "authors": [
+    "Zou",
+    "Lu",
+    "Zhu",
+    "Lu",
+    "Zhou",
+    "Wang",
+    "Liu",
+    "Wang",
+    "Sun",
+    "Wang"
+   ],
+   "year": 2024,
+   "venue": "Proceedings of the VLDB Endowment",
+   "volume": "17",
+   "issue": "12",
+   "pages": "4090-4103",
+   "doi": "10.14778/3685800.3685829",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "OptScaler: A Collaborative Framework for Robust Autoscaling in the Cloud",
+   "authors": [
+    "Zou",
+    "Lu",
+    "Zhu",
+    "Lu",
+    "Zhou",
+    "Wang",
+    "Liu",
+    "Wang",
+    "Wang",
+    "Sun"
+   ],
+   "full_authors": [
+    "Ding Zou",
+    "Wei Lu",
+    "Zhibo Zhu",
+    "Xingyu Lu",
+    "Jun Zhou",
+    "Xiaojin Wang",
+    "Kangyu Liu",
+    "Haiqing Wang",
+    "Kefan Wang",
+    "Renen Sun"
+   ],
+   "published": "2023-10-26",
+   "journal_ref": null,
+   "doi": "10.14778/3685800.3685829"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Wang2026a": {
+  "cited": "Wang, Sun, Huang, Su, Xu, Awate (2026). SLO-Scaler: Uncertainty-Aware SLO-Driven Autoscaling for Microservices. arXiv:2608.18390.",
+  "title_cited": "SLO-Scaler: Uncertainty-Aware SLO-Driven Autoscaling for Microservices",
+  "arxiv": {
+   "title": "SLO-Scaler: Uncertainty-Aware SLO-Driven Autoscaling for Microservices",
+   "authors": [
+    "Wang",
+    "Sun",
+    "Huang",
+    "Su",
+    "Xu",
+    "Awate"
+   ],
+   "full_authors": [
+    "Shuo Wang",
+    "Xiaoxuan Sun",
+    "Shao-yu Huang",
+    "Bencheng Su",
+    "Shuo Xu",
+    "Netra Awate"
+   ],
+   "published": "2026-08-18",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Zhang2025": {
+  "cited": "Zhang, Vippagunta, Nandagopal, Raman, Xu, Pfeiffer, Chatterjee, Tan, Guo, Jiang (2025). AAPA: An Archetype-Aware Predictive Autoscaler with Uncertainty Quantification for Serverless Workloads on Kubernetes. arXiv:2507.05653.",
+  "title_cited": "AAPA: An Archetype-Aware Predictive Autoscaler with Uncertainty Quantification for Serverless Workloads on Kubernetes",
+  "arxiv": {
+   "title": "AAPA: An Archetype-Aware Predictive Autoscaler with Uncertainty Quantification for Serverless Workloads on Kubernetes",
+   "authors": [
+    "Zhang",
+    "Vippagunta",
+    "Nandagopal",
+    "Raman",
+    "Xu",
+    "Pfeiffer",
+    "Chatterjee",
+    "Tan",
+    "Guo",
+    "Jiang"
+   ],
+   "full_authors": [
+    "Guilin Zhang",
+    "Srinivas Vippagunta",
+    "Raghavendra Nandagopal",
+    "Suchitra Raman",
+    "Jeff Xu",
+    "Marcus Pfeiffer",
+    "Shreeshankar Chatterjee",
+    "Ziqi Tan",
+    "Wulan Guo",
+    "Hailong Jiang"
+   ],
+   "published": "2025-07-08",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Gibbs2024": {
+  "cited": "Gibbs, Candès (2024). Conformal Inference for Online Prediction with Arbitrary Distribution Shifts. *JMLR* 25(162):1–36; arXiv:2208.08401.",
+  "title_cited": "Conformal Inference for Online Prediction with Arbitrary Distribution Shifts",
+  "arxiv": {
+   "title": "Conformal Inference for Online Prediction with Arbitrary Distribution Shifts",
+   "authors": [
+    "Gibbs",
+    "Candès"
+   ],
+   "full_authors": [
+    "Isaac Gibbs",
+    "Emmanuel Candès"
+   ],
+   "published": "2022-08-17",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Zaffran2022": {
+  "cited": "Zaffran, Dieuleveut, Féron, Goude, Josse (2022). Adaptive Conformal Predictions for Time Series. arXiv:2202.07282.",
+  "title_cited": "Adaptive Conformal Predictions for Time Series",
+  "arxiv": {
+   "title": "Adaptive Conformal Predictions for Time Series",
+   "authors": [
+    "Zaffran",
+    "Dieuleveut",
+    "Féron",
+    "Goude",
+    "Josse"
+   ],
+   "full_authors": [
+    "Margaux Zaffran",
+    "Aymeric Dieuleveut",
+    "Olivier Féron",
+    "Yannig Goude",
+    "Julie Josse"
+   ],
+   "published": "2022-02-15",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Bhatnagar2023": {
+  "cited": "Bhatnagar, Wang, Xiong, Bai (2023). Improved Online Conformal Prediction via Strongly Adaptive Online Learning. arXiv:2302.07869.",
+  "title_cited": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+  "arxiv": {
+   "title": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+   "authors": [
+    "Bhatnagar",
+    "Wang",
+    "Xiong",
+    "Bai"
+   ],
+   "full_authors": [
+    "Aadyot Bhatnagar",
+    "Huan Wang",
+    "Caiming Xiong",
+    "Yu Bai"
+   ],
+   "published": "2023-02-15",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Angelopoulos2024": {
+  "cited": "Angelopoulos, Barber, Bates (2024). Online conformal prediction with decaying step sizes. arXiv:2402.01139.",
+  "title_cited": "Online conformal prediction with decaying step sizes",
+  "arxiv": {
+   "title": "Online conformal prediction with decaying step sizes",
+   "authors": [
+    "Angelopoulos",
+    "Barber",
+    "Bates"
+   ],
+   "full_authors": [
+    "Anastasios N. Angelopoulos",
+    "Rina Foygel Barber",
+    "Stephen Bates"
+   ],
+   "published": "2024-02-02",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Angelopoulos2023": {
+  "cited": "Angelopoulos, Candès, Tibshirani (2023). Conformal PID Control for Time Series Prediction. arXiv:2307.16895.",
+  "title_cited": "Conformal PID Control for Time Series Prediction",
+  "arxiv": {
+   "title": "Conformal PID Control for Time Series Prediction",
+   "authors": [
+    "Angelopoulos",
+    "Candes",
+    "Tibshirani"
+   ],
+   "full_authors": [
+    "Anastasios N. Angelopoulos",
+    "Emmanuel J. Candes",
+    "Ryan J. Tibshirani"
+   ],
+   "published": "2023-07-31",
+   "journal_ref": null,
+   "doi": null
+  },
+  "search_doi": "10.52202/075280-1000",
+  "crossref": {
+   "title": "Conformal PID Control for Time Series Prediction",
+   "authors": [
+    "Angelopoulos",
+    "Candes",
+    "Tibshirani"
+   ],
+   "year": 2023,
+   "venue": "Advances in Neural Information Processing Systems 36",
+   "volume": null,
+   "issue": null,
+   "pages": "23047-23074",
+   "doi": "10.52202/075280-1000",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Angelopoulos2022": {
+  "cited": "Angelopoulos, Bates, Fisch, Lei, Schuster (2022). Conformal Risk Control. arXiv:2208.02814.",
+  "title_cited": "Conformal Risk Control",
+  "arxiv": {
+   "title": "Conformal Risk Control",
+   "authors": [
+    "Angelopoulos",
+    "Bates",
+    "Fisch",
+    "Lei",
+    "Schuster"
+   ],
+   "full_authors": [
+    "Anastasios N. Angelopoulos",
+    "Stephen Bates",
+    "Adam Fisch",
+    "Lihua Lei",
+    "Tal Schuster"
+   ],
+   "published": "2022-08-04",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Binucci2025": {
+  "cited": "Binucci, Simeone, Banelli (2025). Conformal Lyapunov Optimization: Optimal Resource Allocation under Deterministic Reliability Constraints. arXiv:2503.00486.",
+  "title_cited": "Conformal Lyapunov Optimization: Optimal Resource Allocation under Deterministic Reliability Constraints",
+  "arxiv": {
+   "title": "Conformal Lyapunov Optimization: Optimal Resource Allocation under Deterministic Reliability Constraints",
+   "authors": [
+    "Binucci",
+    "Simeone",
+    "Banelli"
+   ],
+   "full_authors": [
+    "Francesco Binucci",
+    "Osvaldo Simeone",
+    "Paolo Banelli"
+   ],
+   "published": "2025-03-01",
+   "journal_ref": null,
+   "doi": null
+  },
+  "search_doi": "10.1109/tsp.2025.3619882",
+  "crossref": {
+   "title": "Conformal Lyapunov Optimization: Optimal Resource Allocation Under Deterministic Reliability Constraints",
+   "authors": [
+    "Binucci",
+    "Simeone",
+    "Banelli"
+   ],
+   "year": 2025,
+   "venue": "IEEE Transactions on Signal Processing",
+   "volume": "73",
+   "issue": null,
+   "pages": "4521-4538",
+   "doi": "10.1109/tsp.2025.3619882",
+   "type": "journal-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Wang2026b": {
+  "cited": "Wang, Simeone (2026). Capacity-Constrained Delayed Feedback for Online Conformal Risk Control. arXiv:2611.17059.",
+  "title_cited": "Capacity-Constrained Delayed Feedback for Online Conformal Risk Control",
+  "arxiv": {
+   "title": "Capacity-Constrained Delayed Feedback for Online Conformal Risk Control",
+   "authors": [
+    "Wang",
+    "Simeone"
+   ],
+   "full_authors": [
+    "Bowen Wang",
+    "Osvaldo Simeone"
+   ],
+   "published": "2026-11-12",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Majd2026": {
+  "cited": "Majd, Cheng, Pahlevan (2026). Right-sizing Recommendations (RSR): Cloud Workload Conformal Prediction for Virtual Machines in Data Center Operations. arXiv:2607.24773.",
+  "title_cited": "Right-sizing Recommendations (RSR): Cloud Workload Conformal Prediction for Virtual Machines in Data Center Operations",
+  "arxiv": {
+   "title": "Right-sizing Recommendations (RSR): Cloud Workload Conformal Prediction for Virtual Machines in Data Center Operations",
+   "authors": [
+    "Majd",
+    "Cheng",
+    "Pahlevan"
+   ],
+   "full_authors": [
+    "Mehryar Majd",
+    "Feng Cheng",
+    "Ali Pahlevan"
+   ],
+   "published": "2026-06-12",
+   "journal_ref": null,
+   "doi": null
+  },
+  "search_doi": "10.1109/wi-iat67162.2025.00037",
+  "crossref": {
+   "title": "Right-Sizing Recommendations (RSR): Cloud Workload Conformal Prediction for Virtual Machines in Data Center Operations",
+   "authors": [
+    "Majd",
+    "Cheng",
+    "Pahlevan"
+   ],
+   "year": 2025,
+   "venue": "2025 IEEE/WIC International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)",
+   "volume": null,
+   "issue": null,
+   "pages": "224-232",
+   "doi": "10.1109/wi-iat67162.2025.00037",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Shahrad2020": {
+  "cited": "Shahrad, Fonseca, Goiri, Chaudhry, Batum, Cooke, Laureano, Tresness, Russinovich, Bianchini (2020). Serverless in the Wild. *USENIX ATC 20*, 205–218; arXiv:2003.03423.",
+  "title_cited": "Serverless in the Wild",
+  "arxiv": {
+   "title": "Serverless in the Wild: Characterizing and Optimizing the Serverless Workload at a Large Cloud Provider",
+   "authors": [
+    "Shahrad",
+    "Fonseca",
+    "Goiri",
+    "Chaudhry",
+    "Batum",
+    "Cooke",
+    "Laureano",
+    "Tresness",
+    "Russinovich",
+    "Bianchini"
+   ],
+   "full_authors": [
+    "Mohammad Shahrad",
+    "Rodrigo Fonseca",
+    "Íñigo Goiri",
+    "Gohar Chaudhry",
+    "Paul Batum",
+    "Jason Cooke",
+    "Eduardo Laureano",
+    "Colby Tresness",
+    "Mark Russinovich",
+    "Ricardo Bianchini"
+   ],
+   "published": "2020-03-06",
+   "journal_ref": null,
+   "doi": null
+  },
+  "title_match": 0.35,
+  "first_author_match": true
+ },
+ "Stojkovic2025": {
+  "cited": "Stojkovic, Zhang, Goiri, Torrellas, Choukse (2025). DynamoLLM: Designing LLM Inference Clusters for Performance and Energy Efficiency. *HPCA 2025*; arXiv:2408.00741.",
+  "title_cited": "DynamoLLM: Designing LLM Inference Clusters for Performance and Energy Efficiency",
+  "arxiv": {
+   "title": "DynamoLLM: Designing LLM Inference Clusters for Performance and Energy Efficiency",
+   "authors": [
+    "Stojkovic",
+    "Zhang",
+    "Goiri",
+    "Torrellas",
+    "Choukse"
+   ],
+   "full_authors": [
+    "Jovan Stojkovic",
+    "Chaojie Zhang",
+    "Íñigo Goiri",
+    "Josep Torrellas",
+    "Esha Choukse"
+   ],
+   "published": "2024-08-01",
+   "journal_ref": null,
+   "doi": "10.1109/HPCA61900.2025.00102"
+  },
+  "search_doi": "10.1109/hpca61900.2025.00102",
+  "crossref": {
+   "title": "DynamoLLM: Designing LLM Inference Clusters for Performance and Energy Efficiency",
+   "authors": [
+    "Stojkovic",
+    "Zhang",
+    "Goiri",
+    "Torrellas",
+    "Choukse"
+   ],
+   "year": 2025,
+   "venue": "2025 IEEE International Symposium on High Performance Computer Architecture (HPCA)",
+   "volume": null,
+   "issue": null,
+   "pages": "1348-1362",
+   "doi": "10.1109/hpca61900.2025.00102",
+   "type": "proceedings-article"
+  },
+  "title_match": 1.0,
+  "first_author_match": true
+ },
+ "Reiss2011": {
+  "cited": "Reiss, Wilkes, Hellerstein (2011, revised 2014). Google cluster-usage traces: format + schema. Technical Report, Google.",
+  "title_cited": "Google cluster-usage traces: format + schema"
+ }
+}
