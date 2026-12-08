@@ -92,8 +92,7 @@ exponential, or with a coefficient of variation of 0.5 or 2, and independent of 
 are single-stage and interchangeable, each occupying one node, and are served first come, first
 served from one queue. Real analytics jobs have several stages, data-dependent durations and
 priorities. The rule itself uses none of these assumptions, since it needs only the count of
-late jobs, but the cost figures might change. (TODO: state in Appendix B how the anomalous steps of the Google 2011 series were
-treated.)
+late jobs, but the cost figures might change.
 
 **Scope of the service level.** The target is a fraction of jobs over all jobs. It does not
 protect a particular tenant or job class; a per-class target would need one reserve per class

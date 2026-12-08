@@ -179,8 +179,9 @@ assumption, since the Azure Functions trace does not record individual arrival t
 Service times are independent of the trace: exponential with mean 2 min, so the mean offered
 load is 20 nodes; log-normal service times with coefficient of variation 0.5 and 2 are used as
 a sensitivity check. The first days of each series (Table 2) warm up the forecaster and the
-controller and are excluded from all metrics. TODO: describe the known anomalies of the Google
-2011 job events and how they were treated.
+controller and are excluded from all metrics. Appendix B describes the extraction, the
+anomalies of the Google series (gaps, a burst day, resubmissions), which were kept, and the
+generation of jobs.
 
 ## 3.10 Simulator
 
