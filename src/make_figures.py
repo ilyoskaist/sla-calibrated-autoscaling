@@ -193,32 +193,40 @@ def fig_regime_change(name="azure_functions_all", seed=0, eps=0.05):
 
 # ------------------------------------------------------------------ Fig. 6
 def fig_testbed(base=None, seed="seed0"):
+    """Five-day runs if present: workers (hourly mean) and the late fraction, cumulative and per day."""
     base = base or os.path.join(RES, "testbed_server_v2")
-    cal = "calibrated_daily" if os.path.isdir(os.path.join(base, "calibrated_daily", seed)) else "calibrated"
-    runs = [(cal, "Calibrated reserve", BLUE, "-"), ("reactive_u055", "Reactive, utilisation 0.55", ORANGE, "--")]
-    fig, axes = plt.subplots(3, 1, figsize=(6.4, 6.0), sharex=True, gridspec_kw={"height_ratios": [0.8, 1.2, 1.2]})
-    win = 72
+    five = os.path.isdir(os.path.join(base, "calibrated_daily_5d", seed))
+    cal = "calibrated_daily_5d" if five else "calibrated_daily"
+    rea = "reactive_u055_5d" if five else "reactive_u055"
+    runs = [(cal, "Calibrated reserve", BLUE, "-"), (rea, "Reactive, utilisation 0.55", ORANGE, "--")]
+    fig, axes = plt.subplots(3, 1, figsize=(6.4, 6.2), sharex=True, gridspec_kw={"height_ratios": [0.8, 1.1, 1.3]})
+    WARM, M5 = 60, 288                                           # warm-up steps; steps per trace day
     for i, (pol, lab, col, ls) in enumerate(runs):
         d = os.path.join(base, pol, seed)
         s = pd.read_csv(os.path.join(d, "steps.csv"))
         j = pd.read_csv(os.path.join(d, "jobs.csv"))
-        hours = s.k * 5 / 60                                     # trace time: one step = 5 trace minutes
+        days = s.k / M5                                          # trace time in days (one step = 5 trace minutes)
         if i == 0:
-            axes[0].plot(hours, s.y, color=INK2, lw=1.0)
-        axes[1].plot(hours, s.active, color=col, ls=ls, label=lab, lw=1.5)
+            axes[0].plot(days, s.y.rolling(12, min_periods=1).mean(), color=INK2, lw=1.0)
+        axes[1].plot(days, s.active.rolling(12, min_periods=1).mean(), color=col, ls=ls, label=lab, lw=1.5)
         k = (j.arr // 5).astype(int).clip(upper=s.k.max())
         late = ((j.start - j.arr).fillna(np.inf) > 1.0).groupby(k).sum().reindex(s.k, fill_value=0)
         n = k.groupby(k).size().reindex(s.k, fill_value=0)
-        roll = 100 * late.rolling(win).sum() / n.rolling(win).sum()
-        axes[2].plot(hours, roll.to_numpy(), color=col, ls=ls, label=lab, lw=1.5)
+        m = s.k >= WARM
+        cum = 100 * late[m].cumsum() / n[m].cumsum()
+        axes[2].plot(days[m], cum.to_numpy(), color=col, ls=ls, lw=2.0, label=f"{lab}, since warm-up")
+        day = 100 * late.rolling(M5).sum() / n.rolling(M5).sum()
+        axes[2].plot(days, day.to_numpy(), color=col, ls=ls, lw=0.8, alpha=0.55)
     target_line(axes[2], 5.0)
     axes[2].text(1.01, 5.0, "target\n5 %", color=INK2, fontsize=8, va="center", transform=axes[2].get_yaxis_transform())
+    axes[2].text(0.99, 0.97, "thick: cumulative since warm-up\nthin: last 24 hours", transform=axes[2].transAxes,
+                 ha="right", va="top", fontsize=7.5, color=INK2)
     axes[0].set_ylabel("Arrivals,\njobs per step")
-    axes[1].set_ylabel("Active workers")
-    axes[2].set_ylabel("Late jobs, %\n(6-hour moving window)")
-    axes[2].set_xlabel("Trace time, hours (replayed 60× faster)")
-    axes[2].set_ylim(bottom=0)
-    axes[1].legend(loc="upper left", ncol=2)
+    axes[1].set_ylabel("Active workers\n(hourly mean)")
+    axes[2].set_ylabel("Late jobs, %")
+    axes[2].set_xlabel("Trace time, days (replayed 60× faster)")
+    axes[2].set_ylim(0, 16)
+    axes[1].legend(loc="upper right", ncol=1)
     axes[0].set_title("Spark testbed, one run per policy with the same workload", loc="left", fontsize=8.5, color=INK2)
     fig.tight_layout()
     save(fig, "fig6_testbed")

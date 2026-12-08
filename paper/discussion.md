@@ -37,7 +37,9 @@ forecaster can be dropped in without re-tuning.
 time varied, and 1–2.6 % of jobs were late even with capacity to spare. Policies without
 service-level feedback inherited the whole mismatch: a reactive setting that the simulator
 predicted to leave 0.4 % of jobs late left 5.5 %. The calibrated rule compensated by adding
-about three workers, and came within a point of the target in two days from a zero reserve. For practice this may be the main result: a simulator, or a queueing model,
+about three workers and reached the target over five days from a zero reserve. The
+starkest case is Erlang C with the hold rule and no reserve: 5.9 % late in the simulator,
+27 % on the cluster. For practice this may be the main result: a simulator, or a queueing model,
 that is wrong by an unknown amount is still good enough to drive the rule.
 
 **What the decomposition says about Erlang C.** The formula is often blamed when a
@@ -70,12 +72,11 @@ the real time scale, so the testbed probably overstates platform effects. This s
 finding that the rule absorbs them and weakens any claim about their size in production.
 
 **Few testbed runs.** Each policy was run three times. The confidence intervals on the late
-fraction are wide (5.9 ± 1.3 % for the calibrated rule), and the testbed does not show that the
-calibrated and the reactive policy differ in late fraction. It shows that, at late fractions
-that cannot be told apart, the reactive policy uses 2.9 ± 0.3 more workers, in every seed.
-Each run also lasts only two days, which is short against the convergence time of the reserve:
-the late fraction over the whole run is 0.9 points above the target, and it is at the target
-only on the second day.
+fraction are wide for the reactive rule (7.5 ± 3.9 % over five days), so the testbed does not
+show that the calibrated rule gives better service. It shows that the reactive rule is not
+better while using 2.5 ± 1.0 more workers, more in every seed.
+The runs last five days of trace time at most (two for most baselines); the late fraction over
+the whole run is on target, but over a single day it still varies between 3 and 8 %.
 
 **Baselines.** The SLO-paced conformal baseline is our re-implementation of the feedback law of
 BACC inside our sizing and scaling logic, without its budget ceiling and load-profile sizing.
@@ -146,8 +147,8 @@ provided the target is attainable within the cluster limit. In simulation the ru
 traces, at 13.5 points less over-provisioning than reactive utilisation-based scaling and
 2.5 points more than a conformal baseline tuned in hindsight for each trace. On a Spark cluster
 it compensated for slower service and variable start-up that the simulator did not
-model: started from a zero reserve it was within a point of the target after two days, with
-about 11 % fewer workers than a reactive rule tuned by hand to a similar late fraction.
+model, reaching 5.11 ± 0.61 % over five-day runs from a zero reserve, where the same sizing
+without the reserve left 27 % late and a hand-tuned reactive rule used 11 % more workers.
 The rule needs the target and the job waiting times and nothing else, which makes it suitable
 where workloads are many or change over time. Its cost is set by the quality of the forecast,
 and a perfect forecast would halve its over-provisioning; better forecasting and a

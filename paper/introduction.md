@@ -81,9 +81,10 @@ The contributions are as follows.
    over-delivers tenfold, and the violation-paced recursion of [Liu2026], as we re-implemented it,
    settles at 3.0 %.
 5. **A testbed evaluation.** On an Apache Spark cluster in containers the rule, started from a
-   zero reserve, leaves 5.9 ± 1.3 % of jobs late over a two-day run (4.6 % on the second day)
-   although service is slower and start-up more variable than in the simulator; a reactive rule
-   tuned by hand to a similar late fraction needs about 13 % more worker nodes.
+   zero reserve, leaves 5.11 ± 0.61 % of jobs late over five-day runs, although service is slower
+   and start-up more variable than in the simulator. Erlang C sizing without the reserve, which
+   the simulator predicts to be almost on target, leaves 27 % late, and a hand-tuned reactive rule
+   uses about 11 % more worker nodes and still misses the target (7.5 %).
 
 The paper does not claim that the calibrated rule is the cheapest policy: a rule with a parameter
 chosen in hindsight can be cheaper, and a perfect forecast would save a further 18 points of
