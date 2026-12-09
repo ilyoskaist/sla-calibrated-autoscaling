@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/appendix_c.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # Appendix C  Testbed calibration and cold-start handling
 
 Draft. Scripts: `testbed/calibrate.py`, `testbed/run_testbed.py`, `testbed/analyze.py`;

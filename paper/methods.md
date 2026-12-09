@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/methods.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # 3 Methods
 
 Draft. Numbers in this section are read from the code and result files of the repository;

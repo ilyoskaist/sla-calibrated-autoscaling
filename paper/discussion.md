@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/discussion.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # 5 Discussion
 
 Draft. Numbers are those of Section 4.
