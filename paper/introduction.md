@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/introduction.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # 1 Introduction
 
 Draft. Citation keys in square brackets refer to `paper/references_status.md`; numbers come from

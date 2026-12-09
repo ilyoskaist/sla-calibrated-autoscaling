@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/related_work.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # 2 Background and related work
 
 Draft. Citation keys refer to `paper/references_status.md`, which records how far each entry has

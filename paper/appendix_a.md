@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/appendix_a.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # Appendix A  Proof of the long-run guarantee
 
 Draft. This appendix states the setting and assumptions of Section 3.7 in full and proves

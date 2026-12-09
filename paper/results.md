@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/results.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # 4 Results
 
 Draft. All numbers are read from `results/` (simulation: 10 seeds unless stated; "±" is the

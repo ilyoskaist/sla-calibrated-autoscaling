@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/abstract.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # Abstract
 
 Draft, 250 words (limit to be checked against the journal's instructions; Springer journals

@@ -1,3 +1,5 @@
+> **Superseded.** The manuscript source is `paper/latex/sections/appendix_b.tex`; this Markdown draft is kept for reference and is no longer updated.
+
 # Appendix B  Trace preparation
 
 Draft. Scripts: `src/download_data.sh` (raw traces, about 4 GB), `src/prep_traces.py`
