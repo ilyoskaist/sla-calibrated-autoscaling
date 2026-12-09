@@ -52,7 +52,7 @@ The scale $R$ gives a mean offered load of 20 nodes, large enough for Erlang C t
 
 \subsection{Warm-up and evaluation periods}\label{app:B.4}
 
-The first days of each series (4 for the Azure Functions series, 2 for the LLM series, 7 for Google) are used to choose the Holt--Winters constants by a grid search on the three-step-ahead error and to start the controller; they are excluded from every metric. The evaluation periods are therefore 10, 10, 5, 5 and 22 days long. The testbed replays day 1 of the LLM conversation series as forecaster history and days 2--3 (two-day runs) or 2--6 (five-day runs) under control.
+The first days of each series (4 for the Azure Functions series, 2 for the LLM series, 7 for Google) initialise the Holt--Winters level and seasonal terms and start the controller; they are excluded from every metric. The evaluation periods are therefore 10, 10, 5, 5 and 22 days long. The testbed replays day 1 of the LLM conversation series as forecaster history and days 2--3 (two-day runs) or 2--6 (five-day runs) under control.
 
 \subsection{Data availability}\label{app:B.5}
 
