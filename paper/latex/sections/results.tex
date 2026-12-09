@@ -15,7 +15,7 @@ Sizing the cluster by the Erlang C rule for the forecast load, with no further m
 Three observations follow.
 
 \begin{enumerate}
-\item \emph{Early release is the largest single source.} A rule that releases nodes as soon as the requirement for step $t+\tau$ drops removes capacity that steps $t+1, \dots, t+\tau-1$ still need. Holding nodes down to the largest of the last $\tau$ requirements halves the miss (20.0\,\% $\to$ 10.4\,\% at the 5\,\% target). With a perfect forecast the effect is starker: 12.9\,\% with immediate release and 0.75\,\% with the hold rule.
+\item \emph{Early release is the largest single source.} A rule that releases nodes as soon as the requirement for step $t+\tau$ drops removes capacity that steps $t+1, \dots, t+\tau-1$ still need. Holding nodes down to the largest of the last $\tau$ requirements halves the miss (20.0\,\% $\to$ 10.4\,\% at the 5\,\% target; the decomposition uses five seeds, hence the small differences from Table~\ref{tab:3}). With a perfect forecast the effect is starker: 12.9\,\% with immediate release and 0.75\,\% with the hold rule.
 \item \emph{Forecast error is the second source.} With the hold rule, a Holt--Winters forecast gives 10.4\,\% and an oracle 0.75\,\%. Removing the start-up delay, so that the forecast horizon shrinks from three steps to one, gives 9.3\,\%.
 \item \emph{The formula itself is conservative.} When the load of each step is known and capacity is in place on time, Erlang C over-delivers (2.2\,\% at a 5\,\% target; 2.9\,\% for stationary Poisson arrivals, because the node count is rounded up). Burstiness within a step matters only on the Google trace (5.6\,\% with the true count per step, 3.3\,\% after smoothing arrivals within steps).
 \end{enumerate}
@@ -77,24 +77,24 @@ Fig.~\ref{fig:4} shows the trade-off each policy family offers; Table~\ref{tab:4
 \footnotesize
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Policy & Difference & Calibrated cheaper in & Wilcoxon p \\
+Policy & Difference & Calibrated cheaper in & Wilcoxon $p$ \\
 \midrule
 Reactive, utilisation target & $+13.5 \pm 5.0$ & 48 / 50 & $4\cdot 10^{-14}$ \\
-Forecast + $k\sigma$, last value, Erlang C & $+4.0 \pm 1.2$ & 44 / 50 & $3\cdot 10^{-9}$ \\
-Forecast + $k\sigma$, Holt--Winters, Erlang C & $+1.3 \pm 0.7$ & 31 / 50 & 0.004 \\
+Forecast + $k\hat\sigma$, last value, Erlang C & $+4.0 \pm 1.2$ & 44 / 50 & $3\cdot 10^{-9}$ \\
+Forecast + $k\hat\sigma$, Holt--Winters, Erlang C & $+1.3 \pm 0.7$ & 31 / 50 & 0.004 \\
 Reactive, Erlang C & $+0.4 \pm 0.9$ & 28 / 40 & 0.27 \\
 Calibrated, last-value forecast & $-0.1 \pm 1.4$ & 17 / 50 & 0.25 \\
 ACI, $\alpha$ chosen in hindsight & $-2.5 \pm 0.5$ & 0 / 40 & $2\cdot 10^{-12}$ \\
 Calibrated, oracle forecast & $-17.8 \pm 3.8$ & 0 / 50 & $2\cdot 10^{-15}$ \\
-BACC control, $$c = 1$$ (reaches 4.0\,\%) & $+88.0 \pm 22.3$ & 50 / 50 & $2\cdot 10^{-15}$ \\
-BACC control, $$c = 10$$ (reaches 4.0\,\%) & $+45.4 \pm 6.3$ & 50 / 50 & $2\cdot 10^{-15}$ \\
+BACC control, $c = 1$ (reaches 4.0\,\%) & $+88.0 \pm 22.3$ & 50 / 50 & $2\cdot 10^{-15}$ \\
+BACC control, $c = 10$ (reaches 4.0\,\%) & $+45.4 \pm 6.3$ & 50 / 50 & $2\cdot 10^{-15}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The calibrated rule needs $35.3 \pm 0.8$\,\% over-provisioning for a 5\,\% late fraction. It is clearly cheaper than reactive scaling on a utilisation target, most of all on the Google trace ($+47.8 \pm 3.5$ points), and slightly cheaper than the fixed-margin predictive rule even when that rule's margin $k$ is chosen in hindsight per trace. Reactive scaling with Erlang C sizing costs the same where it reaches the target, but it cannot reach 5\,\% on the Google trace for any of the settings tried.
 
-Two results bound what calibration can deliver. First, adaptive conformal inference with its level $\alpha$ chosen in hindsight per trace is $2.5 \pm 0.5$ points cheaper in every pair: a quantile of recent forecast errors tracks the load-dependent spread of the errors, which a scalar reserve cannot. The price is the knob --- the $\alpha$ that gives 5\,\% late jobs lies between about 0.15 and 0.5 depending on the trace, and $\alpha = 0.5$, which suits the Functions series (4.6\,\% late), leaves 29.0\,\% late on the Google trace. Second, an oracle forecast would save $17.8 \pm 3.8$ points, whereas replacing Holt--Winters by the last observed value changes nothing ($-0.1 \pm 1.4$): forecast accuracy matters, but the forecasters compared here are equally far from what is attainable.
+Two results bound what calibration can deliver. First, adaptive conformal inference with its level $\alpha$ chosen in hindsight per trace is $2.5 \pm 0.5$ points cheaper in every pair: a quantile of recent forecast errors tracks the load-dependent spread of the errors, which a scalar reserve cannot. The price is the knob---the $\alpha$ that gives 5\,\% late jobs lies between about 0.15 and 0.5 depending on the trace, and $\alpha = 0.5$, which suits the Functions series (4.6\,\% late), leaves 29.0\,\% late on the Google trace. Second, an oracle forecast would save $17.8 \pm 3.8$ points, whereas replacing Holt--Winters by the last observed value changes nothing ($-0.1 \pm 1.4$): forecast accuracy matters, but the forecasters compared here are equally far from what is attainable.
 
 At a 1\,\% target the picture is the same with larger margins ($56.6 \pm 1.8$\,\% over-provisioning for the calibrated rule; reactive utilisation $+18.2 \pm 2.3$ points, 33 of 33 pairs), with the caveat that the calibrated rule exceeds 1.25\,\% late in 7 of 50 trace--seed pairs and is counted as not reaching the target there.
 
@@ -104,7 +104,7 @@ The conformal baselines share the forecaster, the sizing rule and the scaling lo
 
 \emph{ACI with $\alpha = \varepsilon$} calibrates the coverage of the forecast interval, not the SLA. A forecast that is exceeded in 5\,\% of the steps leaves far fewer than 5\,\% of jobs late, because Erlang C adds its own headroom: the achieved rate is $0.50 \pm 0.03$\,\% at a 5\,\% target, at 66.0\,\% over-provisioning against 35.3\,\% for the calibrated rule. Coverage and SLA are different quantities, and no value of $\alpha$ maps one to the other across traces (Section~\ref{sec:4.3}).
 
-\emph{BACC control} responds to the right signal and meets the target on every trace, with a margin: $4.04 \pm 0.09$\,\% late jobs at 5\,\% and $0.76 \pm 0.03$\,\% at 1\,\%. The margin is what its design aims at. Tightening is five times faster than relaxing, the error is the larger of a rolling and a cumulative rate, and the remaining-budget ceiling lowers the tolerance further as the period ends; all three push the outcome below the budget. Its risk tolerance settles at about 0.23 for a 5\,\% target, far above $\varepsilon$, as in the original paper: the tolerance is a per-step miss probability of the forecast, not the SLA. The cost is high. At a 5\,\% target it needs 123\,\% over-provisioning with $c = 1$, 81\,\% with $c = 10$ and 69\,\% with $c = 50$, against 35\,\% for the calibrated rule, which is cheaper in all 50 trace--seed pairs (Table~\ref{tab:4}). The difference is not only the lower violation rate: the calibrated rule run for a 2\,\% target leaves 1.96\,\% of jobs late at 46\,\% over-provisioning, less than BACC control at 4\,\% late for any $c$ and on every trace. Most of the cost comes from the ratio score, not from the ceiling: without the ceiling it is even slightly higher (131\,\% against 123\,\%), whereas the ablation below, with additive scores, needs 52\,\% at an even lower violation rate. A multiplicative correction derived from quiet steps is applied at peak load, and on the burstiest series (Google, 288\,\% at $c = 1$) the clipped scores reach large values. The sensitivity to $c$, which the paper does not report, is a second tuning dimension.
+\emph{BACC control} responds to the right signal and meets the target on every trace, with a margin: $4.04 \pm 0.09$\,\% late jobs at 5\,\% and $0.76 \pm 0.03$\,\% at 1\,\%. The margin is what its design aims at. Tightening is five times faster than relaxing, the error is the larger of a rolling and a cumulative rate, and the remaining-budget ceiling lowers the tolerance further as the period ends; all three push the outcome below the budget. Its risk tolerance settles at about 0.23 for a 5\,\% target, far above $\varepsilon$, as in the original paper: the tolerance is a per-step miss probability of the forecast, not the SLA. The cost is high. At a 5\,\% target it needs 123\,\% over-provisioning with $c = 1$, 81\,\% with $c = 10$ and 69\,\% with $c = 50$, against 35\,\% for the calibrated rule, which is cheaper in all 50 trace--seed pairs (Table~\ref{tab:4}). The difference is not only the lower violation rate: the calibrated rule run for a 2\,\% target leaves 1.96\,\% of jobs late at 46\,\% over-provisioning, less than BACC control at 4\,\% late for any $c$ and on every trace. Most of the cost comes from the ratio score, not from the ceiling: without the ceiling it is even slightly higher (131\,\% against 123\,\%), whereas the ablation below, with additive scores, needs 52\,\% at an even lower violation rate. A multiplicative correction derived from quiet steps is applied at peak load, and on the burstiest series (Google, 288\,\% at $c = 1$) the clipped scores reach large values. The sensitivity to $c$, which \cite{Liu2026} does not report, is a second tuning dimension.
 
 \emph{The SLO-paced ablation} keeps the pacing recursion but uses additive scores, a 3-hour window and no ceiling. It is cheaper than the full control (52\,\% over-provisioning) and settles further below the target: $3.00 \pm 0.08$\,\% at 5\,\%. With symmetric steps the rate rises to 3.45\,\% but does not reach the target, because the level is clipped and acts through a quantile of forecast errors.
 
@@ -114,7 +114,7 @@ Both versions are transcriptions inside our simulator, not the published system:
 
 The gain $\eta$ trades tracking speed against cost. Without a regime change the achieved rate is insensitive to it (4.90--5.07\,\% for $\eta$ from 0.025 to 1 at a 5\,\% target; three seeds), while over-provisioning rises from 34.2\,\% at $\eta = 0.025$ to 67.9\,\% at $\eta = 1$, because a large step makes the reserve, and with it the cluster size, oscillate. We use $\eta = 0.1$ (35.8\,\%).
 
-A small $\eta$ is slow to follow a change. When the mean service time rises by half in the middle of the evaluation period, the reserve alone needs about a day to absorb it: with $\eta = 0.1$, 17.1\,\% of the jobs of the first 24 hours are late, and 43.1\,\% with $\eta = 0.025$. Estimating the service rate online (Section~\ref{sec:3.6}) removes most of the transient --- 5.9\,\% in the first 24 hours with $\eta = 0.1$ --- at the same cost (38.3\,\% against 39.1\,\%), and the overall rate returns to 5.07\,\%.
+A small $\eta$ is slow to follow a change. When the mean service time rises by half in the middle of the evaluation period, the reserve alone needs about a day to absorb it: with $\eta = 0.1$, 17.1\,\% of the jobs of the first 24 hours are late, and 43.1\,\% with $\eta = 0.025$. Estimating the service rate online (Section~\ref{sec:3.6}) removes most of the transient---5.9\,\% in the first 24 hours with $\eta = 0.1$---at the same cost (38.3\,\% against 39.1\,\%), and the overall rate returns to 5.07\,\%.
 
 \begin{figure}[htbp]
 \centering
@@ -127,11 +127,11 @@ A small $\eta$ is slow to follow a change. When the mean service time rises by h
 Corollary~\ref{cor:const} predicts that with a constant step size the excess of late jobs over the allowance equals $(r_T - r_0)/g$ exactly. In 90 runs (five traces, three seeds, two targets, three step-size schedules) the identity behind the proof holds to rounding error. Table~\ref{tab:5} gives the achieved rate and the finite-horizon bound of Theorem~\ref{thm:sla} evaluated with the realised range of the reserve.
 
 \begin{table}[htbp]
-\caption{Achieved late jobs and bound on the excess over the target (percentage points).}\label{tab:5}
+\caption{Achieved late jobs and bound on the excess over the target.}\label{tab:5}
 \footnotesize
 \begin{tabular}{@{}rlrrr@{}}
 \toprule
-Target & Step size refreshed & Achieved, \% & Over-provisioning, \% & Bound \\
+Target & Step size refreshed & Achieved, \% & Over-provisioning, \% & Bound, pp \\
 \midrule
 5\,\% & every step & 4.88 & 36.7 & 5.25 \\
 5\,\% & once a day & 5.03 & 36.0 & 1.14 \\

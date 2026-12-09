@@ -32,7 +32,7 @@ bounds how negative it may be).
 estimate), a non-decreasing function from load to nodes.
 \end{itemize}
 
-\paragraph{Controller.} At the end of step $t \ge 1$:
+\noindent\textbf{Controller.} At the end of step $t \ge 1$:
 \begin{enumerate}
 \item reserve update: $r_t = \max(r_{t-1} + g_t d_{t-1},\, r_{\min})$, with $g_t > 0$;
 \item requirement: $\mathrm{need}_t = S_t\bigl(\max(F_t + r_t, 0)\bigr)$;
@@ -41,7 +41,7 @@ requested at once;
 \item scale-down: only if no node is starting, and never below
 $\max(\mathrm{need}_{t-2}, \mathrm{need}_{t-1}, \mathrm{need}_t)$.
 \end{enumerate}
-In the implementation $g_t = \eta\, \mathrm{scale}_t / \bar n_t$, where $\mathrm{scale}_t$ is a
+In the implementation $g_t = \eta \max(\hat\sigma_t, \sqrt{F_t}) / \bar n_t$ (eq.~\eqref{eq:6}), where the numerator is a
 forecast-error scale and $\bar n_t$ a running mean of jobs per step; $r_{\min}$ is a floor below
 which forecast plus reserve is zero anyway. The quantity of interest is the job-weighted violation
 rate
@@ -124,15 +124,15 @@ step size.
 
 \begin{proof}
 The floor only raises the reserve, so $r_t \ge r_{t-1} + g_t d_{t-1}$, i.e.\
-$d_{t-1} \le a_t (\rho_t - \rho_{t-1})$ with $a_t = 1/g_t$ and $\rho_t = r_t - r_{\min} \in [0, R]$
+$d_{t-1} \le w_t (\rho_t - \rho_{t-1})$ with $w_t = 1/g_t$ and $\rho_t = r_t - r_{\min} \in [0, R]$
 (Theorem~\ref{thm:bounded}). Summation by parts gives
 \begin{align*}
-  \sum_{t=1}^{T} a_t (\rho_t - \rho_{t-1})
-  &= a_T \rho_T - a_1 \rho_0 + \sum_{t=1}^{T-1} \rho_t (a_t - a_{t+1}) \\
-  &\le R \Bigl( a_T + \sum_{t=1}^{T-1} (a_t - a_{t+1})^+ \Bigr) = R\, (a_1 + W_T),
+  \sum_{t=1}^{T} w_t (\rho_t - \rho_{t-1})
+  &= w_T \rho_T - w_1 \rho_0 + \sum_{t=1}^{T-1} \rho_t (w_t - w_{t+1}) \\
+  &\le R \Bigl( w_T + \sum_{t=1}^{T-1} (w_t - w_{t+1})^+ \Bigr) = R\, (w_1 + W_T),
 \end{align*}
-the last equality because $a_T - a_1 = \sum_{t=1}^{T-1} (a_{t+1} - a_t)$. Hence
-$\sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t \le R\,(a_1 + W_T)$; divide by
+the last equality because $w_T - w_1 = \sum_{t=1}^{T-1} (w_{t+1} - w_t)$. Hence
+$\sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t \le R\,(w_1 + W_T)$; divide by
 $\sum_{t<T} n_t$.
 \end{proof}
 
@@ -163,7 +163,7 @@ nothing to save.
 
 \begin{remark}[what the theorem does not say]
 (i)~It is a long-run statement; over a short window the violation rate can exceed $\varepsilon$
-by $R(1/g_1 + W_T)/\sum_{t<T} n_t$, which is why Section~\ref{sec:4.6} reports that term.
+by up to $R(1/g_1 + W_T)/\sum_{t<T} n_t$, which is why Section~\ref{sec:4.6} reports that term.
 (ii)~Assumption~\ref{as:2} is a condition on the sample path; it excludes a cluster limit below
 $\bar c$ and workloads whose backlog cannot be drained in bounded time. (iii)~Exact one-step
 feedback needs $t^* \le \Delta$; with longer $t^*$ the feedback of step $t$ is delayed by

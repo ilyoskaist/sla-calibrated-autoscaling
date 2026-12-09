@@ -1,6 +1,7 @@
 % Converted from paper/appendix_b.md; edited by hand afterwards.
 
 \section{Trace preparation}\label{app:B}
+\setcounter{table}{0}
 
 \subsection{Sources and extraction}\label{app:B.1}
 
@@ -43,12 +44,12 @@ Five-minute aggregates, which the controller observes, are summarised in Table~\
 The traces fix the shape of the load, not its scale; a series with 600,000 invocations per minute cannot be replayed on a cluster of tens of nodes. For every series and seed:
 
 \begin{enumerate}
-\item The per-minute counts $c_m$ are scaled to rates $\lambda_m = c_m R / \bar c$, where $\bar c$ is the mean of the whole series and $R = 10$ jobs per minute in the simulations ($R = 6.86$ jobs per second of compressed time on the testbed).
+\item The per-minute counts $c_m$ are scaled to rates $\lambda_m = L\, c_m / \langle c \rangle$, where $\langle c \rangle$ is the mean of the whole series and $L = 10$ jobs per minute in the simulations ($L = 6.86$ jobs per second of compressed time on the testbed).
 \item The number of jobs in minute $m$ is drawn from a Poisson distribution with mean $\lambda_m$, and their arrival times are uniform within the minute.
 \item Service times are drawn independently of the arrivals: exponential with mean 2 minutes, or log-normal with coefficient of variation 0.5 or 2 and the same mean. In the regime-change experiment every service time after the change point is multiplied by 1.5.
 \end{enumerate}
 
-The scale $R$ gives a mean offered load of 20 nodes, large enough for Erlang C to matter and small enough for ten seeds of every configuration. Because the scaling uses the mean of the whole series, the warm-up days and the evaluation period are on the same scale.
+The scale $L$ gives a mean offered load of 20 nodes, large enough for Erlang C to matter and small enough for ten seeds of every configuration. Because the scaling uses the mean of the whole series, the warm-up days and the evaluation period are on the same scale.
 
 \subsection{Warm-up and evaluation periods}\label{app:B.4}
 
