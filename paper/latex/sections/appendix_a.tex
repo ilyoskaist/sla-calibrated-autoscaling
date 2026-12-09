@@ -25,7 +25,7 @@ step $t$ has either started or has already waited longer than $t^*$.
 \item $d_t = \ell_t - \varepsilon n_t$: excess of late jobs over the allowance
 $\varepsilon \in (0, 1)$.
 \item $c_t$: number of active nodes during step $t$; a node requested at the end of step $s$
-serves from step $s + \tau$ on (start-up delay $\tau \ge 0$ steps).
+serves from step $s + \tau$ on ($\tau \ge 1$; the start-up delay is $(\tau - 1)\Delta$).
 \item $F_t \ge -B$: the workload forecast used at the end of step $t$ (any forecaster; $B \ge 0$
 bounds how negative it may be).
 \item $S_t(\cdot)$: the sizing rule at step $t$ (Erlang C with the current service-rate
@@ -39,7 +39,7 @@ estimate), a non-decreasing function from load to nodes.
 \item scale-up: if $\mathrm{need}_t$ exceeds active plus starting nodes, the difference is
 requested at once;
 \item scale-down: only if no node is starting, and never below
-$\max(\mathrm{need}_{t-2}, \mathrm{need}_{t-1}, \mathrm{need}_t)$.
+$\max_{0 \le j < \tau} \mathrm{need}_{t-j}$.
 \end{enumerate}
 In the implementation $g_t = \eta \max(\hat\sigma_t, \sqrt{F_t}) / \bar n_t$ (eq.~\eqref{eq:6}), where the numerator is a
 forecast-error scale and $\bar n_t$ a running mean of jobs per step; $r_{\min}$ is a floor below

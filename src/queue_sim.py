@@ -209,9 +209,9 @@ class bacc_state:
 
 # -------------------------------------------------------------- closed loop
 def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta=1.0,
-               tstar=1.0, static_n=None, stab=3, cooldown=3, sigma=None, r0=0.0, n0=None,
+               tstar=1.0, static_n=None, stab=None, cooldown=3, sigma=None, r0=0.0, n0=None,
                mu_online=False, mu_alpha=0.05, conf=None,
-               scale_every=M, scale_from=0, log=None):
+               scale_every=M, scale_from=0, log=None, cluster_tau=None):
     """Closed-loop run. y[t] = arrivals in step t (the monitored signal).
 
     policy: 'static' | 'reactive' (sizes for the current rate) |
@@ -236,6 +236,12 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
     (math.inf: frozen). The default refreshes it once a day, which keeps the
     bound of the guarantee (paper/theory.md, Theorem 2) informative. log: optional dict that receives the per-step traces
     g (step size), late and n (late jobs and jobs fed back at that step).
+    tau: steps from a decision to its effect. A decision is taken at the end of step t (after
+    the arrivals of step t are known); a node requested then serves from step t + tau, i.e.
+    after a start-up delay of (tau - 1) control steps. It is also the forecast horizon.
+    stab: length of the hold window of the calibrated and conformal rules (default: tau).
+    cluster_tau: start-up offset of the cluster if it differs from the controller's tau
+    (used to replay the testbed, whose workers join one step later than its controller assumed).
     Returns per-step node counts, waits per job, reserve trace.
     """
     T = len(y)
@@ -246,7 +252,9 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
         sigma = rolling_sigma(forecast_errors(y, F, tau))
     if n0 is None:
         n0 = static_n if policy == "static" else size_fn(max(y[0], 1.0))
-    cl = Cluster(n0, tau)
+    if stab is None:
+        stab = tau
+    cl = Cluster(n0, tau if cluster_tau is None else cluster_tau)
     N = np.zeros(T, dtype=int)
     R = np.full(T, np.nan)
     r = g = None
