@@ -14,7 +14,9 @@ from core import ROOT, M, fc_holt_winters, fc_naive, fc_sar, fc_oracle
 from queue_sim import *
 from run_stage1 import TRACES
 
-MU, TSTAR, RATE, H = 0.5, 1.0, 10.0, 3
+# H: steps from a decision (end of step t) to its effect; a node requested at the end of step t
+# serves from step t + H, i.e. after (H - 1) * 5 min = 15 min. Also the forecast horizon.
+MU, TSTAR, RATE, H = 0.5, 1.0, 10.0, 4
 ETA = 0.1          # calibration step size (sensitivity: 0.05, 0.25, 1.0)
 EPS_GRID = (0.01, 0.02, 0.05, 0.10)
 RES = os.path.join(ROOT, "results")

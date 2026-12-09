@@ -7,8 +7,9 @@
 We consider a cluster of identical nodes that serves a stream of jobs. Each node runs one job at
 a time; jobs that find all nodes busy wait in a single first-come-first-served queue. The
 controller acts at the end of every control step of length $\Delta$ and decides how many nodes to
-request or release. A requested node starts serving $\tau$ steps after the request (start-up
-delay); a released node finishes its current job and leaves.
+request or release. A node requested at the end of step $t$ serves from the beginning of step
+$t + \tau$, i.e.\ after a start-up delay of $(\tau - 1)\Delta$; a released node finishes its current
+job and leaves.
 
 The service-level agreement (SLA) bounds the fraction of jobs that wait too long:
 \begin{equation}
@@ -24,12 +25,12 @@ quantity the SLA constrains is the job-weighted late fraction
 With $t^* \le \Delta$, $\ell_t$ is known exactly one step later: every job of step $t$ has by then
 either started or waited longer than $t^*$.
 
-Unless stated otherwise $\Delta = 5$~min, $\tau = 3$ steps (15~min) and $t^* = 1$~min.
+Unless stated otherwise $\Delta = 5$~min, $\tau = 4$ (a start-up delay of 15~min) and $t^* = 1$~min.
 
 \subsection{Workload forecast}\label{sec:3.2}
 
-The controller needs the number of arrivals $\tau$ steps ahead, when nodes requested now will be
-ready. We use additive Holt--Winters smoothing with a daily season ($m = 288$ steps) and fixed
+The controller needs the number of arrivals $\tau$ steps ahead, in the first step in which nodes
+requested now serve. We use additive Holt--Winters smoothing with a daily season ($m = 288$ steps) and fixed
 level, trend and seasonal smoothing constants 0.3, 0.01 and 0.3; the first day initialises the
 level and seasonal terms. $F_t$ denotes the forecast, made at the end of step $t$, of the arrivals
 in step $t + \tau$. The method does not depend on this choice: Section~\ref{sec:4.2} repeats the
@@ -104,7 +105,7 @@ Let $A_t$ be the number of active nodes and $B_t$ the number of nodes still star
 \item \textbf{Scale-up.} If $\mathrm{need}_t > A_t + B_t$, the difference is requested
 immediately. There is no cooldown: a cooldown delays exactly the reaction the reserve relies on.
 \item \textbf{Scale-down.} Nodes are released only when no node is starting, and only down to
-$\max(\mathrm{need}_{t-2}, \mathrm{need}_{t-1}, \mathrm{need}_t)$. Because $\mathrm{need}_t$
+$\max_{0 \le j < \tau} \mathrm{need}_{t-j}$. Because $\mathrm{need}_t$
 refers to step $t + \tau$, releasing down to $\mathrm{need}_t$ alone would remove nodes that steps
 $t+1, \dots, t+\tau-1$ still require; the window of $\tau$ requirements holds them.
 Section~\ref{sec:4.1} shows that this early release is the largest single source of SLA

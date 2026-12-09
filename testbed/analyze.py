@@ -54,15 +54,15 @@ def simulated(meta):
     eps, mu0 = meta["eps"], 1.0 / tb.MEAN_SVC
     erl = lambda jobs, mu=mu0: size_erlang(max(jobs, 0.0) / DT, mu, tb.TSTAR, eps)
     if meta["policy"] == "calibrated":
-        N, w, _ = run_policy(arr, svc, y, "calibrated", erl, tau=tb.TAU, F=F, eps=eps, eta=tb.ETA,
+        N, w, _ = run_policy(arr, svc, y, "calibrated", erl, tau=tb.TAU, cluster_tau=tb.TAU + 1, F=F, eps=eps, eta=tb.ETA,
                              tstar=tb.TSTAR, mu_online=True, mu_alpha=tb.MU_ALPHA,
                              scale_every=meta.get("scale_every", 1))
     elif meta["policy"] == "uncalibrated_hold":       # eta = 0: no calibration, same scale-up/hold logic
-        N, w, _ = run_policy(arr, svc, y, "calibrated", erl, tau=tb.TAU, F=F, eps=eps, eta=0.0, tstar=tb.TSTAR)
+        N, w, _ = run_policy(arr, svc, y, "calibrated", erl, tau=tb.TAU, cluster_tau=tb.TAU + 1, F=F, eps=eps, eta=0.0, tstar=tb.TSTAR)
     elif meta["policy"] == "uncalibrated":
-        N, w, _ = run_policy(arr, svc, y, "predictive", erl, tau=tb.TAU, F=F, k=0.0, cooldown=0)
+        N, w, _ = run_policy(arr, svc, y, "predictive", erl, tau=tb.TAU, cluster_tau=tb.TAU + 1, F=F, k=0.0, cooldown=0)
     else:
-        N, w, _ = run_policy(arr, svc, y, "reactive", lambda jobs: size_util(jobs / DT, mu0, meta.get("reactive_u", 0.7)), tau=tb.TAU)
+        N, w, _ = run_policy(arr, svc, y, "reactive", lambda jobs: size_util(jobs / DT, mu0, meta.get("reactive_u", 0.7)), tau=tb.TAU, cluster_tau=tb.TAU + 1)
     m = job_metrics(arr, svc, w, N, M + WARM, tb.TSTAR)
     return {"sim_viol_pct": m["viol_pct"], "sim_over_pct": m["over_pct"], "sim_mean_nodes": N[M + WARM:].mean()}
 
