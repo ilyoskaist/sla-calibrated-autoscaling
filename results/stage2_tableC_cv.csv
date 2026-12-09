@@ -1,7 +1,7 @@
 ,,azure_functions_all,azure_functions_http,azure_llm_conv,azure_llm_code,google2011_jobs
-Calibrated: HW + Erlang C,cv=0.5,4.95 / +21,5.27 / +24,4.96 / +23,4.58 / +29,4.97 / +71
-Calibrated: HW + Erlang C,cv=1,4.96 / +25,5.25 / +27,5.01 / +26,4.91 / +30,4.97 / +69
-Calibrated: HW + Erlang C,cv=2,5.03 / +28,5.24 / +31,4.85 / +30,4.64 / +34,4.96 / +65
-Uncalibrated: HW + Erlang C,cv=0.5,6.19 / +20,7.98 / +19,9.63 / +18,14.81 / +16,47.37 / +16
-Uncalibrated: HW + Erlang C,cv=1,9.15 / +20,10.98 / +19,12.44 / +18,18.34 / +16,46.98 / +16
-Uncalibrated: HW + Erlang C,cv=2,13.32 / +20,15.27 / +19,16.98 / +18,21.87 / +16,45.78 / +16
+Calibrated: HW + Erlang C,cv=0.5,4.99 / +22,5.34 / +25,4.98 / +26,4.54 / +31,4.96 / +76
+Calibrated: HW + Erlang C,cv=1,4.99 / +25,5.27 / +27,5.03 / +28,4.66 / +34,4.95 / +75
+Calibrated: HW + Erlang C,cv=2,5.06 / +29,5.29 / +32,4.86 / +31,4.55 / +36,4.95 / +70
+Uncalibrated: HW + Erlang C,cv=0.5,8.00 / +19,10.08 / +19,12.82 / +18,19.58 / +15,54.23 / +15
+Uncalibrated: HW + Erlang C,cv=1,11.43 / +19,13.18 / +19,15.78 / +18,23.08 / +15,53.63 / +15
+Uncalibrated: HW + Erlang C,cv=2,15.30 / +19,17.60 / +19,19.83 / +18,26.47 / +15,52.81 / +15
