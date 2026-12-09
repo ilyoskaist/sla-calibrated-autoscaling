@@ -166,7 +166,7 @@ The predictive rule with fixed margin provisions for the forecast plus $k$ stand
 the recent forecast error; with utilisation sizing it is $N = \lceil (\hat y + k\hat\sigma)/(\mu U^*) \rceil$.
 
 \emph{BACC control} transcribes Section~III of \cite{Liu2026} (v2) with its published
-configuration, for a decision at every control step. Each completed step gives a score
+parameters where they are given, for a decision at every control step. Each completed step gives a score
 $s = (y + c)/(\hat y + c)$, clipped to $[1/20, 20]$, where $\hat y$ is the forecast made $\tau$
 steps earlier; the last 12 hours of scores are kept. For a risk tolerance $a$ the calibrated demand
 is $(\hat y + c)\, s_{(j)} - c$ with $j = \min\bigl(m, \lceil (m+1)(1-a) \rceil\bigr)$. The
@@ -223,7 +223,7 @@ The simulator is an event-driven FCFS multi-server queue advanced one control st
 Within a step the number of nodes is constant; when it decreases, running jobs complete and no new
 job starts until fewer nodes are busy than allowed. It was validated against the analytic
 value~\eqref{eq:2} for stationary input.
-Every configuration is run with 10 independent seeds for arrivals and service times.
+Unless stated otherwise, every configuration is run with 10 independent seeds for arrivals and service times.
 
 \subsection{Spark testbed}\label{sec:3.11}
 
