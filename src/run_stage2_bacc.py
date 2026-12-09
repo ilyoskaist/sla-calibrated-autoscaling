@@ -5,7 +5,7 @@ with our own window and bounds. This script uses the published configuration: ra
 a 12-hour history, pacing with a 24-hour rolling window, bounds [0.2 eps, 0.9], steps 1.0 / 0.2,
 the remaining-budget ceiling over the evaluation period and a_cal_min = 0.1 eps. Sizing is Erlang C
 and the scale-up/scale-down logic is that of the calibrated rule, so only the calibration differs.
-The score constant c is not given in the paper; c = 1 job per step, with c = 10 as a check.
+The score constant c is not given in the paper; c = 1 job per step, with c = 10 and c = 50 as checks.
 Usage: python run_stage2_bacc.py [n_seeds]   ->  results/stage2_bacc_runs.csv
 """
 import os
@@ -34,6 +34,7 @@ def one(args):
         runs = [("Calibrated: HW + Erlang C", None),
                 ("BACC control: HW + Erlang C", {"mode": "bacc", "t0": t0}),
                 ("BACC control, c = 10", {"mode": "bacc", "t0": t0, "c": 10.0}),
+                ("BACC control, c = 50", {"mode": "bacc", "t0": t0, "c": 50.0}),
                 ("BACC control, no ceiling", {"mode": "bacc", "t0": t0, "ceiling": False})]
         for fam, conf in runs:
             if conf is None:
