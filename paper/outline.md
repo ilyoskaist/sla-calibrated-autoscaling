@@ -80,7 +80,6 @@ Appendix A: proofs. Appendix B: trace preparation. Appendix C: testbed calibrati
 
 ## Funding statement (as supplied by the project lead)
 
-This research was funded by the 2026 Research Fund of the Samarkand State University named after
-Sharof Rashidov, grant number 1-G-2026-01.05, and by the Agency for Innovative Development under
+This research was funded by the Agency for Innovative Development under
 the Ministry of Higher Education, Science and Innovation of the Republic of Uzbekistan, grant
 number AL-9224093980.
