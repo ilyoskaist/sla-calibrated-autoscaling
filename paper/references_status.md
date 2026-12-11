@@ -1,6 +1,6 @@
 # Reference list with verification status
 
-Generated from `reports/` for the keys cited in `introduction.md` and `related_work.md`.
+Generated from the literature-review notes (kept outside this repository) for the keys cited in `introduction.md` and `related_work.md`.
 Status: A = verified on a primary or bibliographic page; Б = partly verified or search only; В = unverified.
 Every entry must be re-checked on the publisher page before submission.
 
