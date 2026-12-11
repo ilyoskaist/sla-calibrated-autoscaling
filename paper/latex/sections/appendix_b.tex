@@ -57,4 +57,4 @@ The first days of each series (4 for the Azure Functions series, 2 for the LLM s
 
 \subsection{Data availability}\label{app:B.5}
 
-The raw traces are public (Azure Public Dataset; Google cluster-data). The derived per-minute series, all scripts and the raw results of every run are in the project repository, \url{https://github.com/ilyoskaist/sla-calibrated-autoscaling}.
+The raw traces are public under CC-BY 4.0 (Azure Public Dataset; Google cluster-data). The derived per-minute series are in the directory \texttt{data/series} of the project repository, \url{https://github.com/ilyoskaist/sla-calibrated-autoscaling}. The script \texttt{src/download\_data.sh} downloads the raw traces and checks them against stored SHA-256 sums; \texttt{src/prep\_traces.py} rebuilds the series, which are byte-identical to the stored ones. The script \texttt{reproduce.sh} recomputes every simulation result and figure from the series.

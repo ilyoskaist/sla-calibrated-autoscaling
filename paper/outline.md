@@ -70,8 +70,8 @@ Appendix A: proofs. Appendix B: trace preparation. Appendix C: testbed calibrati
 
 - Testbed: done (five-day calibrated and reactive runs, uncalibrated + hold).
 - BACC: done — published control transcribed (src/run_stage2_bacc.py); differences stated in 3.8 and 4.4.
-- References: every entry must be checked against the publisher page; statuses are in
-  `reports/` (many were confirmed only through search results).
+- References: every entry must be checked against the publisher page; statuses were kept in the
+  literature-review notes outside this repository (many were confirmed only through search results).
 - Journal: confirm SCIE/Scopus status and quartile at submission; check length limits and the
   LaTeX template (sn-jnl), then convert the Markdown drafts.
 - Authors (names and order to be supplied); affiliation: Samarkand State University named after

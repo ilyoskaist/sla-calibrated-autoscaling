@@ -1,0 +1,5 @@
+# Only for src/heavy_forecasts.py (ARIMA, Prophet and LSTM forecasts of the
+# exploratory stage 1; not needed for the results in the paper).
+statsmodels==0.15.0
+prophet
+torch
