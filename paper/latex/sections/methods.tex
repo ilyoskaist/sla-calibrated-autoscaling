@@ -2,6 +2,8 @@
 
 \section{Methods}\label{sec:3}
 
+This section defines the problem, the autoscaling rule and the experiments used to evaluate it. Sections~\ref{sec:3.1}--\ref{sec:3.6} give the system model and the service-level agreement, then the components of the rule: the load forecast, Erlang C sizing, the calibrated reserve, the scaling logic and the online estimate of the service rate. Section~\ref{sec:3.7} states the long-run guarantee, whose proof is in Appendix~\ref{app:A}. Sections~\ref{sec:3.8}--\ref{sec:3.12} describe the baselines, the workloads, the simulator, the Spark testbed and the metrics and statistical tests.
+
 \subsection{System model and service-level agreement}\label{sec:3.1}
 
 We consider a cluster of identical nodes that serves a stream of jobs. Each node runs one job at

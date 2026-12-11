@@ -2,6 +2,8 @@
 
 \section{Background and related work}\label{sec:2}
 
+This section places the calibrated rule among existing autoscaling methods. Section~\ref{sec:2.1} reviews reactive and predictive autoscalers and how they set their safety margin, Section~\ref{sec:2.2} covers sizing by queueing models, and Section~\ref{sec:2.3} covers methods that account for forecast uncertainty, including conformal inference. Section~\ref{sec:2.4} states what the present work adds.
+
 \subsection{Reactive and predictive autoscaling}\label{sec:2.1}
 
 Surveys divide autoscalers into threshold rules, control-theoretic loops, queueing models, time series prediction and reinforcement learning \cite{Lorido-Botran2014,Qu2018,Kumar2026}. Reactive rules dominate in practice. The Kubernetes Horizontal Pod Autoscaler tracks a target value of a utilisation metric with a stabilisation window \cite{HPA-docs}, and KEDA extends the same loop to queue-length metrics \cite{KEDA-docs}. AutoScale \cite{Gandhi2012} showed that a reactive policy becomes robust to changes in request rate, request size and server speed when it scales up at once and releases servers only after they have been idle for some time. Our scale-down hold follows the same principle, and Section~\ref{sec:4.1} shows that it accounts for about half of the miss of a naive Erlang C rule.

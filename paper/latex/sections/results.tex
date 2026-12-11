@@ -2,6 +2,8 @@
 
 \section{Results}\label{sec:4}
 
+This section first explains why sizing by Erlang C without a margin misses the target (Section~\ref{sec:4.1}) and then evaluates the calibrated rule. Sections~\ref{sec:4.2} and~\ref{sec:4.3} report how closely it meets the target and what it costs compared with the baselines at the same service level; Section~\ref{sec:4.4} compares it with conformal methods. Sections~\ref{sec:4.5} and~\ref{sec:4.6} examine the step size, a change of workload regime and the bound on the excess of late jobs, and Section~\ref{sec:4.7} reports the runs on the Spark cluster.
+
 \subsection{Why Erlang C sizing misses the target}\label{sec:4.1}
 
 Sizing the cluster by the Erlang C rule for the forecast load, with no further margin, leaves far more jobs late than the rule is sized for: $23.4 \pm 0.6$\,\% against a 5\,\% target and $12.7 \pm 0.3$\,\% against 1\,\%, averaged over the five traces, and up to 54\,\% on the Google trace. To find where the error comes from we removed one idealisation at a time (Fig.~\ref{fig:2}; five seeds).
