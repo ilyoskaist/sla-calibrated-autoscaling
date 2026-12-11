@@ -2,6 +2,8 @@
 
 \section{Discussion}\label{sec:5}
 
+This section interprets the results. It summarises what calibration provides (Section~\ref{sec:5.1}), states the limitations of the study (Section~\ref{sec:5.2}), gives guidance for applying the rule in practice (Section~\ref{sec:5.3}) and outlines future work (Section~\ref{sec:5.4}).
+
 \subsection{What calibration provides}\label{sec:5.1}
 
 \textbf{A service level without a knob, not the lowest cost.} The calibrated rule is accurate but not the cheapest policy in our comparison. Its late fraction follows the target on every trace, with every forecaster and for every service-time variability we tried, and on a real cluster whose behaviour the simulator did not predict. A policy with a free parameter can cost less when that parameter is set well: adaptive conformal inference with its level chosen in hindsight is 3.8 points cheaper. That saving is available only to someone who already knows the right level, and the level differs between traces by a factor of three; the value that suits one workload leaves 29\,\% of jobs late on another. The calibrated rule gives up those 3.8 points in exchange for needing no search. For an operator with many workloads, or one workload that changes, we consider this the better trade.

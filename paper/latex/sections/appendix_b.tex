@@ -3,6 +3,8 @@
 \section{Trace preparation}\label{app:B}
 \setcounter{table}{0}
 
+This appendix describes how the per-minute series used in the experiments were obtained from the public traces: the sources and the extraction (Appendix~\ref{app:B.1}), the properties and anomalies of each series (Appendix~\ref{app:B.2}), the conversion of counts into individual jobs (Appendix~\ref{app:B.3}), the warm-up and evaluation periods (Appendix~\ref{app:B.4}) and where the data can be obtained (Appendix~\ref{app:B.5}).
+
 \subsection{Sources and extraction}\label{app:B.1}
 
 \textbf{Azure Functions 2019} \cite{Shahrad2020}. Fourteen daily files give the number of invocations of every function in every minute. The series \emph{Functions (all)} is the sum over all functions; the series \emph{Functions (HTTP)} is the sum over functions whose trigger is \texttt{http}. Both cover 20,160 minutes without gaps.
