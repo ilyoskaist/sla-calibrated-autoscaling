@@ -2,8 +2,8 @@
 
 Code, data and results for the paper
 
-> I. Khujayarov, Sh. Isroilov, Z. Karshiyev. *SLA-Calibrated Predictive Autoscaling:
-> Meeting a Waiting-Time Target Without Tuning.* Submitted to Cluster Computing.
+> I. Khujayarov, Sh. Isroilov, Z. Karshiyev, M. Ochilov. *SLA-Calibrated Predictive Autoscaling:
+> Meeting a Waiting-Time Target Without Tuning.* Submitted to IEEE Access.
 
 A predictive autoscaler sizes the cluster by the Erlang C formula from a load
 forecast plus a scalar reserve. After every control step the reserve is corrected
@@ -66,7 +66,7 @@ the paper.
 ## Licence and citation
 
 Code: Apache License 2.0 (`LICENSE`), copyright 2026 Ilyos Khujayarov, Shukhrat
-Isroilov and Zaynidin Karshiyev. Data: the traces and the series derived from them
+Isroilov, Zaynidin Karshiyev and Mannon Ochilov. Data: the traces and the series derived from them
 keep their CC-BY 4.0 licences; cite Shahrad et al. (USENIX ATC 2020), Stojkovic et al.
 (HPCA 2025) and Reiss et al. (2011) when using them. Please cite the paper above when
 using the code.
