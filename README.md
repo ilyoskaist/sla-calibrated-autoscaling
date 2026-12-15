@@ -1,9 +1,9 @@
-# SLA-calibrated predictive autoscaling
+# Tuning-free predictive autoscaling
 
 Code, data and results for the paper
 
-> I. Khujayarov, Sh. Isroilov, Z. Karshiyev, M. Ochilov. *SLA-Calibrated Predictive Autoscaling:
-> Meeting a Waiting-Time Target Without Tuning.* Submitted to IEEE Access.
+> I. Khujayarov, Sh. Isroilov, Z. Karshiyev, M. Ochilov. *Tuning-Free Predictive Autoscaling for Waiting-Time
+> Service Levels in Cloud Clusters.* Submitted to IEEE Access.
 
 A predictive autoscaler sizes the cluster by the Erlang C formula from a load
 forecast plus a scalar reserve. After every control step the reserve is corrected

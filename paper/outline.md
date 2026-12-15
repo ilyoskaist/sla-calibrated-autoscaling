@@ -1,7 +1,7 @@
 # Paper outline
 
 Target journal: Cluster Computing (Springer). Language: English. Structure: IMRaD.
-Working title: **SLA-Calibrated Predictive Autoscaling: Meeting a Waiting-Time Target Without Tuning**
+Working title: **Tuning-Free Predictive Autoscaling for Waiting-Time Service Levels in Cloud Clusters**
 
 Alternative titles:
 - Online Calibration of Predictive Autoscaling to a Waiting-Time Service Level
