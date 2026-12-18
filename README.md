@@ -24,7 +24,7 @@ bash reproduce.sh
 
 `reproduce.sh` recomputes every simulation result in `results/` and every figure in
 `paper/figures/` from the per-minute series in `data/series/` (about 20 min on four
-cores). The paper is built with `cd paper/latex && ./build.sh` (pdflatex, bibtex).
+cores). The paper is built with `cd paper/latex && ./build.sh` (pdflatex, bibtex); the IEEE Access version with `cd paper/ieee && ./build.sh`.
 
 ## Data
 
@@ -50,6 +50,7 @@ rebuild them from the raw traces with `src/download_data.sh` and
 | `testbed/` | Spark-on-Docker testbed: controller, workload driver, setup and analysis |
 | `results/` | all result tables (CSV); `results/testbed_server_v2/` holds the testbed runs |
 | `paper/latex/` | manuscript (Springer Nature `sn-jnl` template) |
+| `paper/ieee/` | IEEE Access version (official template); text taken from `paper/latex/sections` by `make_sections.py`, build with `./build.sh` |
 
 The scripts `run_stage1*.py`, `run_pareto.py`, `heavy_forecasts.py` and
 `check_reproduction.py` belong to an exploratory first stage with a fluid capacity

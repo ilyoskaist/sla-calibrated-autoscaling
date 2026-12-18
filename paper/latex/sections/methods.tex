@@ -49,10 +49,9 @@ and
 \end{equation}
 The sizing rule returns the smallest number of nodes that satisfies the SLA for a given load:
 \begin{equation}
-  S(P; \mu) = \min\bigl\{ c : C(c, a)\, \exp\bigl(-(c\mu - \lambda)\, t^*\bigr) \le \varepsilon \bigr\},
-  \qquad \lambda = P/\Delta, \label{eq:3}
+  S(P; \mu) = \min\bigl\{ c : C(c, a)\, e^{-(c\mu - \lambda)\, t^*} \le \varepsilon \bigr\}, \label{eq:3}
 \end{equation}
-where $P$ is the number of arrivals per step the cluster is provisioned for. For non-exponential
+with $\lambda = P/\Delta$, where $P$ is the number of arrivals per step the cluster is provisioned for. For non-exponential
 service times the exponent is multiplied by $2/(1 + c_s^2)$ (Allen--Cunneen approximation), $c_s$
 being the coefficient of variation of the service time. Rule~\eqref{eq:3} assumes a stationary
 queue that has reached steady state within a step; Section~\ref{sec:4.1} measures how far real

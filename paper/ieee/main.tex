@@ -1,0 +1,102 @@
+%% IEEE Access version (official template ACCESS_latex_template_20260513).
+%% The text is maintained in ../latex/sections; run ./build.sh, which regenerates ./sections.
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array,tabularx}
+\usepackage{url}
+
+\graphicspath{{../figures/}{bio/}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2026.DOI}
+
+\title{Tuning-Free Predictive Autoscaling for Waiting-Time Service Levels in Cloud Clusters}
+
+\author{\uppercase{Ilyos Khujayarov}\authorrefmark{1,2},
+\uppercase{Shukhrat Isroilov}\authorrefmark{2},
+\uppercase{Zaynidin Karshiyev}\authorrefmark{3},
+AND \uppercase{Mannon Ochilov}\authorrefmark{1}}
+
+\address[1]{Department of Robotics and Intelligent Systems, Muhammad al-Khwarizmi Tashkent University
+of Information Technologies, Tashkent, Uzbekistan}
+\address[2]{Department of Computing Systems Engineering, Samarkand State University named after
+Sharof Rashidov, Samarkand 140104, Uzbekistan}
+\address[3]{Department of Artificial Intelligence, Muhammad al-Khwarizmi Tashkent University of
+Information Technologies, Tashkent, Uzbekistan}
+
+\tfootnote{This work was supported by the Agency for Innovative Development under the Ministry of
+Higher Education, Science and Innovation of the Republic of Uzbekistan under Grant AL-9224093980.}
+
+\markboth
+{Khujayarov \headeretal: Tuning-Free Predictive Autoscaling}
+{Khujayarov \headeretal: Tuning-Free Predictive Autoscaling}
+
+\corresp{Corresponding authors: Ilyos Khujayarov (e-mail: i.khujayorov@tuit.uz), Shukhrat Isroilov
+(e-mail: sh\_isroilov84@samdu.uz), and Mannon Ochilov (e-mail: ochilov.mannon@tuit.uz).}
+
+\begin{abstract}
+\input{../latex/sections/abstract}
+\end{abstract}
+
+\begin{keywords}
+Apache Spark, autoscaling, conformal inference, Erlang C, online calibration, service level
+agreement, waiting time.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+
+\appendices
+\input{sections/appendix_a}
+\input{sections/appendix_b}
+\input{sections/appendix_c}
+
+\section*{Data and Code Availability}
+All workloads are public traces released under CC-BY 4.0: the Azure Functions 2019 and Azure LLM
+inference 2024 traces of the Azure Public Dataset \cite{Shahrad2020,Stojkovic2025} and the Google
+cluster-usage trace 2011 \cite{Reiss2011}. The derived per-minute series, a script that downloads
+the raw traces and rebuilds the series, checksums of both, the raw results of every simulation and
+testbed run, and the simulator, controller, testbed and analysis code (Apache License 2.0) are
+available at \url{https://github.com/ilyoskaist/sla-calibrated-autoscaling}.
+
+\section*{Author Contributions}
+Ilyos Khujayarov: conceptualization, methodology, formal analysis, software, investigation,
+writing -- original draft. Shukhrat Isroilov: methodology, validation, resources, supervision,
+project administration, funding acquisition, writing -- review and editing. Zaynidin Karshiyev:
+data curation, visualization, validation, writing -- review and editing. Mannon Ochilov:
+validation, writing -- review and editing. All authors read and approved the final manuscript.
+
+\bibliographystyle{IEEEtran}
+\bibliography{../latex/refs}
+
+\input{bio/khujayarov_bio}
+\input{bio/isroilov_bio}
+\input{bio/karshiyev_bio}
+\input{bio/ochilov_bio}
+
+\EOD
+\end{document}

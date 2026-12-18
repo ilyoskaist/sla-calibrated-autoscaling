@@ -127,10 +127,10 @@ Under Assumptions~\ref{as:1}--\ref{as:3},
 Suppose not, and let $t$ be the first step with $r_t > R_{\max}$. Then $r_t > r_{t-1}$, so
 $d_{t-1} > 0$, i.e.\ $\ell_{t-1} > \varepsilon n_{t-1}$. Since the reserve rises by at most
 $\delta$ per step,
-\begin{equation*}
-  r_{t-j} \ge r_t - j\delta > \max(r_0, \bar R) + (K + 1 - j)\,\delta \ge \bar R
-  \qquad \text{for } j = 1, \dots, K+1
-\end{equation*}
+\begin{align*}
+  r_{t-j} &\ge r_t - j\delta > \max(r_0, \bar R) + (K + 1 - j)\,\delta \\
+  &\ge \bar R \qquad \text{for } j = 1, \dots, K+1
+\end{align*}
 (these steps exist because $r_t > r_0 + (K+1)\delta$ forces $t > K+1$). So $r_s \ge \bar R$ for
 all $s$ from $t-1-K$ to $t-2$; by Lemma~\ref{lem:capacity}, $c_u \ge \bar c$ for
 $u = t-1-K_0, \dots, t-1$, and Assumption~\ref{as:2} gives $\ell_{t-1} \le \varepsilon n_{t-1}$, a
@@ -146,12 +146,11 @@ $d_{t-1} \le (r_t - r_{t-1})/g_t$, which holds with or without it.
 
 \begin{theorem}[constant step size]\label{thm:const}
 Under Assumptions~\ref{as:1}--\ref{as:3} with $g_t \equiv g$,
-\begin{equation*}
-  \sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t \le \frac{r_T - r_0}{g}
-  \le \frac{R_{\max} - r_0}{g},
-  \qquad
-  V_T \le \varepsilon + \frac{R_{\max} - r_0}{g \sum_{t<T} n_t},
-\end{equation*}
+\begin{align*}
+  \sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t &\le \frac{r_T - r_0}{g}
+  \le \frac{R_{\max} - r_0}{g}, \\
+  V_T &\le \varepsilon + \frac{R_{\max} - r_0}{g \sum_{t<T} n_t},
+\end{align*}
 with equality in the first relation when the floor is never active. If, in addition, the arrivals
 grow linearly, $\sum_{t<T} n_t \ge \underline{n}\, T$ for some $\underline{n} > 0$, then
 $V_T \le \varepsilon + O(1/T)$.
@@ -180,7 +179,8 @@ cancels in the difference. Summation by parts gives
 \begin{align*}
   \sum_{t=1}^{T} w_t (\rho_t - \rho_{t-1})
   &= w_T \rho_T - w_1 \rho_0 + \sum_{t=1}^{T-1} \rho_t (w_t - w_{t+1}) \\
-  &\le R \Bigl( w_T + \sum_{t=1}^{T-1} (w_t - w_{t+1})^+ \Bigr) = R\, (w_1 + W_T),
+  &\le R \Bigl( w_T + \sum_{t=1}^{T-1} (w_t - w_{t+1})^+ \Bigr) \\
+  &= R\, (w_1 + W_T),
 \end{align*}
 the last equality because $w_T - w_1 = \sum_{t=1}^{T-1} (w_{t+1} - w_t)$. Hence
 $\sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t \le R\,(w_1 + W_T)$; divide by
