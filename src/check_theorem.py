@@ -33,10 +33,14 @@ for name in TRACES:
         rows.append(dict(trace=name, seed=seed, eps=eps, scale=lab, viol=m["viol_pct"], over=m["over_pct"],
             excess_late=d.sum(), ident=(dr/g).sum(), fb_rate=100*log["late"][sl].sum()/log["n"][sl].sum(),
             bound_pct=100*bound/log["n"][sl].sum(), exact_pct=100*(R[T-1]-R[t0])/g[0]/log["n"][sl].sum() if lab=="frozen" else np.nan,
-            Rspan_over_scale=Rspan*ETA/(g.mean()*log["n"][sl].mean())))
+            Rspan_over_scale=Rspan*ETA/(g.mean()*log["n"][sl].mean()),
+            floor_hits=int(log["floor"].sum()), g_ratio=np.nanmax(g)/np.nanmin(g)))
 df=pd.DataFrame(rows)
 pd.set_option("display.width",250)
 print("identity max abs err:", (df.excess_late-df.ident).abs().max())
 print(df.groupby(["eps","scale","trace"])[["viol","over","fb_rate","bound_pct","exact_pct","Rspan_over_scale"]].mean().round(2).to_string())
 print(df.groupby(["eps","scale"])[["viol","over","bound_pct"]].mean().round(2))
+print("floor activations (all runs):", df.floor_hits.sum())
+print(df.groupby("scale").g_ratio.agg(["mean", "max"]).round(2))
+print("frozen: exact excess, pp, min/max:", df.exact_pct.min().round(2), df.exact_pct.max().round(2))
 df.to_csv(os.path.join(ROOT, "results", "theorem_check.csv"), index=False)

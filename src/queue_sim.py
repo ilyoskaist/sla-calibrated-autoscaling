@@ -260,7 +260,7 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
     r = g = None
     f_max = 0.0
     if log is not None:
-        log.update(g=np.full(T, np.nan), late=np.zeros(T), n=np.zeros(T))
+        log.update(g=np.full(T, np.nan), late=np.zeros(T), n=np.zeros(T), floor=np.zeros(T, dtype=bool))
     need_hist = []
     n_bar = max(y[:M].mean(), 1.0)
     s_bar = None
@@ -308,6 +308,8 @@ def run_policy(arr, svc, y, policy, size_fn, tau=3, F=None, k=1.0, eps=0.05, eta
                 # job-weighted update: sum(late) / sum(jobs) -> eps
                 r += g * (late - eps * (b - a))
                 f_max = max(f_max, F[t])
+                if log is not None and r < -f_max:
+                    log["floor"][t] = True
                 r = max(r, -f_max)                           # floor: below it forecast + reserve is 0 anyway
                 if log is not None:
                     log["g"][t], log["late"][t], log["n"][t] = g, late, b - a

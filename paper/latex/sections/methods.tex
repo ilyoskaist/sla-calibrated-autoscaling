@@ -2,7 +2,7 @@
 
 \section{Methods}\label{sec:3}
 
-This section defines the problem, the autoscaling rule and the experiments used to evaluate it. Sections~\ref{sec:3.1}--\ref{sec:3.6} give the system model and the service-level agreement, then the components of the rule: the load forecast, Erlang C sizing, the calibrated reserve, the scaling logic and the online estimate of the service rate. Section~\ref{sec:3.7} states the long-run guarantee, whose proof is in Appendix~\ref{app:A}. Sections~\ref{sec:3.8}--\ref{sec:3.12} describe the baselines, the workloads, the simulator, the Spark testbed and the metrics and statistical tests.
+This section defines the problem, the autoscaling rule and the experiments used to evaluate it. Sections~\ref{sec:3.1}--\ref{sec:3.6} give the system model and the service-level agreement, then the components of the rule: the load forecast, Erlang C sizing, the calibrated reserve, the scaling logic and the online estimate of the service rate. Section~\ref{sec:3.7} states the guarantee, whose proof is in Appendix~\ref{app:A}. Sections~\ref{sec:3.8}--\ref{sec:3.12} describe the baselines, the workloads, the simulator, the Spark testbed and the metrics and statistical tests.
 
 \subsection{System model and service-level agreement}\label{sec:3.1}
 
@@ -91,16 +91,22 @@ interval---and the fact that it is weighted by job counts.
 
 The step size converts late jobs into load units:
 \begin{equation}
-  g_t = \eta\, \frac{\max\bigl(\hat\sigma_t, \sqrt{F_t}\bigr)}{\bar n_t}, \label{eq:6}
+  g_t = \eta\, \frac{\max\bigl(\hat\sigma_t, \sqrt{\max(F_t, 1)}\bigr)}{\bar n_t}, \label{eq:6}
 \end{equation}
-where $\hat\sigma_t$ is the root-mean-square forecast error over the last day, $\sqrt{F_t}$ a Poisson
-floor for the error scale, $\bar n_t$ a running mean of the number of jobs per step, and $\eta$ a
-dimensionless gain. With this normalisation a step in which all jobs are late raises the reserve
-by about $\eta(1 - \varepsilon)$ error scales. We use $\eta = 0.1$ throughout;
-Section~\ref{sec:4.5} varies it. The step size is recomputed once per day and held constant in
+where $\hat\sigma_t$ is the root-mean-square forecast error over the last day,
+$\sqrt{\max(F_t, 1)}$ a Poisson floor for the error scale (the forecast is clipped at one job per
+step, so the root is defined and the numerator is at least one), $\bar n_t$ an exponential moving
+average of the number of jobs per step (weight 0.01, started at the mean of the first day and at
+least one, so $\bar n_t > 0$), and $\eta$ a dimensionless gain. The two clippings bound the step
+size away from zero, as the guarantee requires. With this normalisation a step in which all jobs are late raises the reserve
+by about $\eta(1 - \varepsilon)$ error scales. We use $\eta = 0.1$ throughout. It is the same for all
+workloads and is not tuned per trace: with it a step in which all jobs are late moves the reserve
+by a tenth of an error scale, and Section~\ref{sec:4.5} shows the trade-off it sets
+between cost and recovery speed for $\eta$ from 0.05 to 0.2. The step size is recomputed once per day and held constant in
 between; the reason is the guarantee of Section~\ref{sec:3.7}, whose bound contains the variation
-of $1/g$. The floor $r_{\min} = -\max_{u \le t} F_u$ only prevents the reserve from drifting below
-the point where forecast plus reserve is zero. The reserve starts at $r_0 = 0$.
+of $1/g$. The floor $r_{\min,t} = -\max_{u \le t} F_u$ only prevents the reserve from drifting below
+the point where forecast plus reserve is zero; it is non-increasing in $t$, and it was never
+active in the runs reported here (Section~\ref{sec:4.6}). The reserve starts at $r_0 = 0$.
 
 \subsection{Scaling logic}\label{sec:3.5}
 
@@ -124,20 +130,38 @@ earlier so that most have finished) and sets $\hat\mu_t$ to its reciprocal. Cali
 would also absorb a change in service time, since it only observes late jobs, but more slowly;
 Section~\ref{sec:4.5} quantifies the difference.
 
-\subsection{Long-run guarantee}\label{sec:3.7}
+\subsection{Guarantee}\label{sec:3.7}
 
-Under three assumptions---bounded jobs per step and bounded step sizes (A1); feasibility, i.e.\ a
-capacity within the cluster limit that, held for a bounded number of steps, keeps the late
-fraction of a step within $\varepsilon$ (A2); and a non-decreasing sizing rule that reaches a
-sufficient capacity for a large enough reserve (A3)---the reserve stays bounded above and, for every horizon
-$T$,
+Three assumptions are needed: bounded jobs per step and step sizes bounded away from zero and
+infinity (A1); \emph{pathwise eventual safety} (A2): on the sample path considered there is a
+capacity within the cluster limit which, held for a bounded number of steps, keeps the late
+fraction of \emph{every} step within $\varepsilon$; and a non-decreasing sizing rule that reaches
+that capacity for a large enough reserve (A3). A2 is stronger than feasibility of the target on
+average: a step with fewer than $1/\varepsilon$ jobs must then have no late job at all. It holds,
+for example, when service times are bounded and the cluster limit is large enough for arriving
+jobs to find idle nodes once a backlog has drained, and it can fail for unbounded service times or
+when the platform makes jobs late at any capacity (Appendix~\ref{app:A.2}). Under A1--A3 the
+reserve stays bounded above, and two statements follow (Appendix~\ref{app:A}).
+
+\emph{Constant step size} (Theorem~\ref{thm:const}). The excess of late jobs over the allowance
+is at most $(r_T - r_0)/g$, with equality when the floor is not active, so
 \begin{equation}
-  V_T \le \varepsilon + R\, \frac{1/g_1 + W_T}{\sum_{t<T} n_t}, \label{eq:7}
+  V_T \le \varepsilon + \frac{R_{\max} - r_0}{g \sum_{t<T} n_t}, \label{eq:7}
 \end{equation}
-where $R$ is the range of the reserve and $W_T$ the upward variation of $1/g$. With a constant
-step size $W_T = 0$ and the excess equals $(r_T - r_0)/(g \sum_{t<T} n_t)$ exactly, which vanishes
-as $1/T$. Nothing is assumed about the arrival process, the service-time distribution or the
-forecaster. The statement and proof are in Appendix~\ref{app:A}; the argument instantiates the one
+which decreases as $1/T$ when the number of jobs grows linearly with the horizon.
+
+\emph{Varying step size} (Theorem~\ref{thm:sla}). For every horizon $T$,
+\begin{equation}
+  V_T \le \varepsilon + R\, \frac{1/g_1 + W_T}{\sum_{t<T} n_t}, \label{eq:7b}
+\end{equation}
+where $R$ is the range of the reserve and $W_T$ the upward variation of $1/g$. This bound vanishes
+only if $W_T$ grows more slowly than $\sum_{t<T} n_t$. With the daily refresh used here $W_T$ grows
+with the number of days, so for the implemented rule \eqref{eq:7b} is a finite-horizon bound, which
+Section~\ref{sec:4.6} evaluates on the realised path; it is not a statement that the excess
+vanishes. The frozen schedule of Section~\ref{sec:4.6} satisfies \eqref{eq:7}.
+
+Nothing further is assumed about the arrival process, the service-time distribution or the
+forecaster: the statements hold on every path on which A2 holds. The argument instantiates the one
 used for adaptive conformal inference and conformal decision theory, with a lemma that accounts
 for the start-up delay and the scaling logic of Section~\ref{sec:3.5}.
 
@@ -160,7 +184,7 @@ Predictive rule with fixed margin & forecast $+\, k \hat\sigma$, utilisation or 
 Uncalibrated Erlang C & rule~\eqref{eq:3} on the forecast, immediate release & target $\varepsilon$ \\
 Uncalibrated Erlang C + hold & rule~\eqref{eq:3} on the forecast with the logic of Section~\ref{sec:3.5} and $\eta = 0$ & target $\varepsilon$ \\
 ACI + Erlang C & forecast + conformal quantile of the last day's forecast errors; the miscoverage level follows adaptive conformal inference with step 0.01 & $\alpha = \varepsilon$, or swept over $\{0.005, \dots, 0.5\}$ \\
-BACC control + Erlang C & the risk-tolerance control of BACC as published: ratio scores, pacing, remaining-budget ceiling (see below) & target $\varepsilon$ \\
+Adapted BACC control + Erlang C & the risk-tolerance control of BACC as published: ratio scores, pacing, remaining-budget ceiling (see below) & target $\varepsilon$ \\
 SLO-paced conformal + Erlang C (ablation) & forecast + quantile of additive forecast errors; level moved by $e = \max(\text{rolling 3\,h}, \text{cumulative late fraction}) - \varepsilon$ with step 1.0 when $e > 0$ and 0.2 otherwise, clipped to $[0.001, 0.5]$; no ceiling & target $\varepsilon$ \\
 Calibrated (this paper) & Sections~\ref{sec:3.2}--\ref{sec:3.6} & target $\varepsilon$ \\
 \bottomrule
@@ -170,7 +194,7 @@ Calibrated (this paper) & Sections~\ref{sec:3.2}--\ref{sec:3.6} & target $\varep
 The predictive rule with fixed margin provisions for the forecast plus $k$ standard deviations of
 the recent forecast error; with utilisation sizing it is $N = \lceil (F_t + k\hat\sigma_t)/(\Delta\mu U^*) \rceil$.
 
-\emph{BACC control} transcribes Section~III of \cite{Liu2026} (v2) with its published
+\emph{Adapted BACC control + Erlang C} (``adapted BACC'' for short) transcribes Section~III of \cite{Liu2026} (v2) with its published
 parameters where they are given, for a decision at every control step. Each completed step gives a score
 $q = (y + c)/(\hat y + c)$, clipped to $[1/20, 20]$, where $y$ is the observed count and $\hat y$ the forecast of it made $\tau$
 steps earlier; the last 12 hours of scores are kept. With $K$ stored scores and risk tolerance $\kappa$
@@ -186,8 +210,9 @@ per-minute early trigger is dropped because our controller already decides at ev
 \emph{SLO-paced conformal} is an earlier, simplified version of the same feedback law (additive
 scores, a 3-hour rolling window, no ceiling), kept as an ablation.
 
-Swept families (utilisation, $k$, $\alpha$) are compared at equal SLA by interpolating their
-cost--violation curve at the target; this gives them a knob chosen in hindsight per trace.
+It is not the published BACC system, and each value of $c$ is reported as a separate
+policy. Swept families (utilisation, $k$, $\alpha$) are compared at equal SLA by interpolating
+their cost--violation curve at the target; this gives them a knob chosen in hindsight per trace.
 
 \subsection{Workloads}\label{sec:3.9}
 
@@ -244,8 +269,9 @@ iteration whose size sets its duration. The queueing delay is the time from subm
 moment the task starts computing on a worker.
 \item \textbf{Time compression.} One trace minute is replayed in one second: $\Delta = 5$~s,
 a start-up delay of 15~s, mean service time 2~s, $t^* = 1$~s. The arrival pattern is the Azure LLM
-conversation series, one day of history and two or five days of control (576 or 1,440 steps), at a
-mean of 6.86 jobs per second.
+conversation series, one day of history and two or five \emph{trace} days of control (576 or
+1,440 steps), at a mean of 6.86 jobs per second. Five trace days are replayed in about two hours of
+real time and two trace days in about 48 minutes.
 \item \textbf{Start-up.} A requested worker container is launched so that it registers about
 15~s after the request; a calibration run measures the real container and JVM start-up,
 which is subtracted from the emulated delay. A worker requested at the end of step $t$ therefore
@@ -266,8 +292,13 @@ each run are excluded. Per-machine calibration fixes the task size that gives th
 time.
 \end{itemize}
 
+The testbed therefore tests robustness to a real scheduler, real start-up and measurement
+noise and an error in the assumed start-up delay ($\tau = 3$ against 4); with single-task jobs,
+three runs per policy and time compression it is not a production deployment and gives no
+production guarantee.
+
 Policies on the testbed: the calibrated rule and reactive utilisation scaling with $U^* = 0.55$
-over five days; and over two days the calibrated rule (step size refreshed once a day or at every
+over five trace days; and over two trace days the calibrated rule (step size refreshed once a day or at every
 step), Erlang C without calibration with and without the hold rule, and reactive utilisation
 scaling with $U^* \in \{0.45, 0.55, 0.70\}$.
 
@@ -278,13 +309,22 @@ scaling with $U^* \in \{0.45, 0.55, 0.70\}$.
 warm-up.
 \item \textbf{Over-provisioning}: node time divided by the total service time of those jobs, minus
 one. Zero means every node was busy all the time; the metric is independent of the cluster scale.
-\item \textbf{Cost at equal SLA}: the over-provisioning a policy needs to reach a given violation
-rate (for calibrated policies the run with $\varepsilon$ equal to that rate, counted as reached if
-the achieved rate is at most 1.25 times the target; for swept policies by log-linear
-interpolation).
+\item \textbf{Strict compliance}: the number of trace--seed runs whose late fraction is at most
+$\varepsilon$ (also reported at $1.1\varepsilon$ and $1.25\varepsilon$).
+\item \textbf{Cost at equal SLA}: the over-provisioning a policy needs to reach an achieved late
+fraction of exactly the target. Every family is treated alike: its runs over its knob (the target
+$\varepsilon$ for target-driven rules, including the calibrated one, run at 0.5, 0.75, 1, 2, 5 and
+10\,\% for this purpose; $U^*$, $k$ or $\alpha$ for swept rules) form a cost--violation curve, which
+is interpolated log-linearly at the target. A family that does not bracket the target on a trace
+and seed does not reach it there. As a sensitivity analysis we also report the earlier, looser
+criterion, under which a target-driven rule is counted at its own target if it achieves at most
+1.25 times it.
 \end{itemize}
 
 Means are reported with 95\,\% confidence intervals (Student $t$ over seeds). Policies are compared
-on the same trace and seed; differences are tested with the Wilcoxon signed-rank test over all
-trace--seed pairs. On the testbed, with three runs per policy, individual values are reported next
+on the same trace and seed. The unit of inference is the series: we report the mean paired
+difference for each of the five series with its interval over ten seeds, and draw conclusions from
+the sign and size of these five differences. The Wilcoxon signed-rank test over all 50
+trace--seed pairs is reported as an auxiliary statistic only, because pairs from the same series
+are not independent. On the testbed, with three runs per policy, individual values are reported next
 to the intervals and statistical conclusions rest on the simulation.

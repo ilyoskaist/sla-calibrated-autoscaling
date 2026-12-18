@@ -11,7 +11,8 @@ PY=${PY:-python3}
 "$PY" run_stage2_bacc.py 10       # BACC baseline
 "$PY" run_erlang_decomp.py 5      # decomposition of the miss
 "$PY" run_stage3_eta.py 3         # step size, regime change, online service time
-"$PY" check_theorem.py            # bound of Theorem 1 (Appendix A)
+"$PY" check_theorem.py            # identity of Theorem 3 and bound of Theorem 4 (Appendix A)
+"$PY" run_revision.py 10          # strict compliance, equal-SLA cost per series, short windows, diagnostics, eta
 "$PY" ../testbed/analyze.py ../results/testbed_server_v2   # testbed table
 "$PY" run_stage2_summary.py
 "$PY" run_stats.py                # confidence intervals and paired tests

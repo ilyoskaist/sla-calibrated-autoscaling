@@ -3,7 +3,7 @@
 \section{Proof of the long-run guarantee}\label{app:A}
 
 This appendix states the setting and assumptions of Section~\ref{sec:3.7} in full and proves
-Theorems~\ref{thm:bounded} and~\ref{thm:sla}. The notation is that of Section~\ref{sec:3}; the
+Theorems~\ref{thm:bounded}--\ref{thm:sla}. The notation is that of Section~\ref{sec:3}; the
 controller is the one of Sections~\ref{sec:3.4} and~\ref{sec:3.5}. The argument follows adaptive
 conformal inference \cite{Gibbs2021}, rolling risk control \cite{Feldman2022} and conformal
 decision theory \cite{Lekeufack2023}: a bounded iterate, a telescoping sum and division by the
@@ -12,7 +12,9 @@ differs. (i)~The loss fed back is a count of late jobs weighted by the number of
 so the guarantee is on the job-weighted rate $V_T$. (ii)~Capacity follows the reserve only after
 the start-up delay and after the backlog has drained; Lemma~\ref{lem:capacity} handles this with
 the specific scale-up and scale-down rules. (iii)~The step size varies with the workload scale,
-which produces the explicit term $W_T$.
+which produces the explicit term $W_T$; we therefore state the constant and the varying case
+separately. (iv)~The implemented floor varies with time; the proofs use a constant lower bound
+of the reserve instead.
 
 \subsection{Setting}\label{app:A.1}
 
@@ -34,17 +36,20 @@ estimate), a non-decreasing function from load to nodes.
 
 \noindent\textbf{Controller.} At the end of step $t \ge 1$:
 \begin{enumerate}
-\item reserve update: $r_t = \max(r_{t-1} + g_t d_{t-1},\, r_{\min})$, with $g_t > 0$;
+\item reserve update: $r_t = \max(r_{t-1} + g_t d_{t-1},\, r_{\min,t})$, with $g_t > 0$ and a
+floor $r_{\min,t}$ that is non-increasing in $t$;
 \item requirement: $\mathrm{need}_t = S_t\bigl(\max(F_t + r_t, 0)\bigr)$;
 \item scale-up: if $\mathrm{need}_t$ exceeds active plus starting nodes, the difference is
 requested at once;
 \item scale-down: only if no node is starting, and never below
 $\max_{0 \le j < \tau} \mathrm{need}_{t-j}$.
 \end{enumerate}
-In the implementation $g_t = \eta \max(\hat\sigma_t, \sqrt{F_t}) / \bar n_t$ (eq.~\eqref{eq:6}), where the numerator is a
-forecast-error scale and $\bar n_t$ a running mean of jobs per step; $r_{\min}$ is a floor below
-which forecast plus reserve is zero anyway. The quantity of interest is the job-weighted violation
-rate
+In the implementation $g_t = \eta \max\bigl(\hat\sigma_t, \sqrt{\max(F_t, 1)}\bigr) / \bar n_t$
+(eq.~\eqref{eq:6}), where the numerator is a forecast-error scale, clipped below at one job per
+step, and $\bar n_t$ an exponential moving average of the jobs per step, started at
+$\max(\bar n_0, 1)$ and therefore positive; the floor is
+$r_{\min,t} = -\max_{u \le t} F_u$, below which forecast plus reserve is zero anyway. It is
+non-increasing, as required. The quantity of interest is the job-weighted violation rate
 \begin{equation*}
   V_T = \frac{\sum_{t<T} \ell_t}{\sum_{t<T} n_t}.
 \end{equation*}
@@ -55,28 +60,48 @@ rate
 $n_t \le n_{\max}$ and $0 < g_{\mathrm{lo}} \le g_t \le g_{\mathrm{hi}}$ for all $t$.
 \end{assumption}
 
-\begin{assumption}[feasibility, ``eventual safety'']\label{as:2}
+For the implemented step size, the clipping of the numerator at one and $\bar n_t \le
+\max(n_{\max}, \bar n_0)$ give $g_{\mathrm{lo}} \ge \eta / \max(n_{\max}, \bar n_0) > 0$; an upper
+bound $g_{\mathrm{hi}}$ holds on every finite horizon because $\bar n_t$ stays positive and
+$\hat\sigma_t$ is a root-mean-square of bounded errors.
+
+\begin{assumption}[pathwise eventual safety]\label{as:2}
 There are a capacity $\bar c$ (not above the cluster limit) and an integer $K_0 \ge 0$ such that,
 on the sample path considered, $c_s \ge \bar c$ for $s = t-K_0, \dots, t$ implies
-$\ell_t \le \varepsilon n_t$.
+$\ell_t \le \varepsilon n_t$ for every $t$.
 \end{assumption}
 
-In words: enough nodes, held long enough to drain any backlog, keep the late fraction of a step
-within the allowance.
+In words: on this path, enough nodes held long enough keep the late fraction of \emph{every}
+step within the allowance. This is stronger than the feasibility of the target on average. In a
+step with $n_t < 1/\varepsilon$ jobs it requires $\ell_t = 0$, so in practice it asks for a
+capacity at which, once the backlog has drained, essentially no job waits longer than $t^*$. Two
+examples: (i)~if $\bar c$ is at least the largest number of jobs simultaneously present on the path,
+every job finds an idle node, $\ell_t = 0$ and $K_0 = 0$; (ii)~with service times bounded by $s_{\max}$ and $m = \lceil s_{\max}/\Delta \rceil$, a capacity
+$\bar c > n_{\max}(m + 1)$ sustains itself: once no job has been queued for a period $s_{\max}$,
+every job present arrived within that period, so at most $n_{\max}(m+1)$ jobs are present, every
+arrival finds an idle node and $\ell_t = 0$ for as long as $c_t \ge \bar c$; $K_0$ is then the time
+the path needs, after capacity reaches $\bar c$, to clear its queue and pass $s_{\max}$ without one,
+which is finite when the backlog on the path is bounded. Conversely,
+the assumption can fail when service times are unbounded (all $\bar c$ nodes may be held by long
+jobs), when the platform makes jobs late at any capacity (the jitter of Section~\ref{sec:4.7}
+with $\varepsilon$ below its floor), or when the cluster limit is too low. The guarantee below
+therefore holds for every arrival sequence, service-time distribution and forecaster
+\emph{on which Assumption~\ref{as:2} holds}; it is a pathwise condition, not a property of the
+distribution, and observing it within a run does not show that it will hold later.
 
 \begin{assumption}[sizing responds to the reserve]\label{as:3}
 There is $\bar R$ with $S_t(\bar R - B) \ge \bar c$ for all $t$.
 \end{assumption}
 
-Nothing is assumed about the arrival process, the service-time distribution, the quality of the
-forecast or stationarity. Assumption~\ref{as:2} is the only place where the workload enters, and it
-is a feasibility condition: if it fails for every $\bar c$ the SLA cannot be met by any controller
-on that cluster.
+Nothing else is assumed about the arrival process, the service-time distribution, the quality of
+the forecast or stationarity.
 
 \subsection{Results}\label{app:A.3}
 
-Let $K = K_0 + \tau$ and $\delta = g_{\mathrm{hi}} (1 - \varepsilon)\, n_{\max}$, the largest
-possible increase of the reserve in one step.
+Let $K = K_0 + \tau$ and $\delta = g_{\mathrm{hi}} (1 - \varepsilon)\, n_{\max}$. Because the
+floor is non-increasing and $r_{t-1} \ge r_{\min,t-1} \ge r_{\min,t}$, the floor never raises the
+reserve above $r_{t-1}$: $r_t - r_{t-1} \le \max(g_t d_{t-1}, 0) \le \delta$, and $r_t > r_{t-1}$
+implies $d_{t-1} > 0$.
 
 \begin{lemma}[capacity follows the reserve]\label{lem:capacity}
 If $r_s \ge \bar R$ for $s = u-\tau, \dots, u-1$, then $c_u \ge \bar c$.
@@ -112,20 +137,46 @@ $u = t-1-K_0, \dots, t-1$, and Assumption~\ref{as:2} gives $\ell_{t-1} \le \vare
 contradiction.
 \end{proof}
 
-\begin{theorem}[SLA guarantee]\label{thm:sla}
+The two results that follow use a \emph{constant} lower bound of the reserve. Over a horizon $T$,
+let $r_{\mathrm{lo}} = \min(r_0, r_{\min,T-1})$; with the implemented floor
+$r_{\mathrm{lo}} = \min(0, -\max_{u<T} F_u)$. Every reserve satisfies
+$r_{\mathrm{lo}} \le r_t \le R_{\max}$, and we write $R = R_{\max} - r_{\mathrm{lo}}$. The
+time-varying floor enters the proofs only through the inequality
+$d_{t-1} \le (r_t - r_{t-1})/g_t$, which holds with or without it.
+
+\begin{theorem}[constant step size]\label{thm:const}
+Under Assumptions~\ref{as:1}--\ref{as:3} with $g_t \equiv g$,
+\begin{equation*}
+  \sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t \le \frac{r_T - r_0}{g}
+  \le \frac{R_{\max} - r_0}{g},
+  \qquad
+  V_T \le \varepsilon + \frac{R_{\max} - r_0}{g \sum_{t<T} n_t},
+\end{equation*}
+with equality in the first relation when the floor is never active. If, in addition, the arrivals
+grow linearly, $\sum_{t<T} n_t \ge \underline{n}\, T$ for some $\underline{n} > 0$, then
+$V_T \le \varepsilon + O(1/T)$.
+\end{theorem}
+
+\begin{proof}
+Sum $d_{t-1} \le (r_t - r_{t-1})/g$ over $t = 1, \dots, T$; the right-hand side telescopes.
+Equality holds term by term when the maximum in the update is attained by its first argument.
+\end{proof}
+
+\begin{theorem}[varying step size]\label{thm:sla}
 Under Assumptions~\ref{as:1}--\ref{as:3}, for every horizon $T$,
 \begin{equation*}
   V_T \le \varepsilon + R\, \frac{1/g_1 + W_T}{\sum_{t<T} n_t},
 \end{equation*}
-where $R = R_{\max} - r_{\min}$ and
-$W_T = \sum_{t=1}^{T-1} \bigl(1/g_{t+1} - 1/g_t\bigr)^+$ is the upward variation of the inverse
-step size.
+where $W_T = \sum_{t=1}^{T-1} \bigl(1/g_{t+1} - 1/g_t\bigr)^+$ is the upward variation of the
+inverse step size. The bound tends to $\varepsilon$ as $T \to \infty$ if
+$\sum_{t<T} n_t \to \infty$ and $W_T = o\bigl(\sum_{t<T} n_t\bigr)$; otherwise it is a
+finite-horizon bound only.
 \end{theorem}
 
 \begin{proof}
-The floor only raises the reserve, so $r_t \ge r_{t-1} + g_t d_{t-1}$, i.e.\
-$d_{t-1} \le w_t (\rho_t - \rho_{t-1})$ with $w_t = 1/g_t$ and $\rho_t = r_t - r_{\min} \in [0, R]$
-(Theorem~\ref{thm:bounded}). Summation by parts gives
+With $w_t = 1/g_t$ and $\rho_t = r_t - r_{\mathrm{lo}} \in [0, R]$ (Theorem~\ref{thm:bounded}),
+$d_{t-1} \le w_t (r_t - r_{t-1}) = w_t (\rho_t - \rho_{t-1})$; the constant $r_{\mathrm{lo}}$
+cancels in the difference. Summation by parts gives
 \begin{align*}
   \sum_{t=1}^{T} w_t (\rho_t - \rho_{t-1})
   &= w_T \rho_T - w_1 \rho_0 + \sum_{t=1}^{T-1} \rho_t (w_t - w_{t+1}) \\
@@ -136,46 +187,46 @@ $\sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t \le R\,(w_1 + W_T)$; divide by
 $\sum_{t<T} n_t$.
 \end{proof}
 
-\begin{corollary}[constant step size]\label{cor:const}
-If $g_t \equiv g$, then $W_T = 0$, no floor is needed, and
-\begin{align*}
-  \sum_{t<T} \ell_t - \varepsilon \sum_{t<T} n_t &= \frac{r_T - r_0}{g}
-  \qquad \text{(exact identity)}, \\
-  V_T &\le \varepsilon + \frac{R_{\max} - r_0}{g \sum_{t<T} n_t} = \varepsilon + O(1/T).
-\end{align*}
-\end{corollary}
-
 \begin{corollary}[step size refreshed $J$ times]\label{cor:refresh}
 If $g_t$ changes at most $J$ times up to $T$, then
 $W_T \le J\,(1/g_{\mathrm{lo}} - 1/g_{\mathrm{hi}})$.
 \end{corollary}
 
-Refreshing the scale once per day therefore keeps the extra term a factor ``steps per day''
-(288 here) smaller than refreshing it at every step.
+\begin{remark}[what this means for the daily refresh]\label{rem:daily}
+The implementation refreshes the step size once a day, so $J \approx T/M$ with $M = 288$ steps
+per day, and $\sum_{t<T} n_t \approx \bar n T$. The bound of Theorem~\ref{thm:sla} then tends to
+at most $R\,(1/g_{\mathrm{lo}} - 1/g_{\mathrm{hi}})/(M \bar n)$, which does \emph{not} vanish in
+general: for the daily-refreshed rule we claim only the finite-horizon bound, evaluated on the
+realised path in Section~\ref{sec:4.6}. It is still a factor $M$ smaller than with a refresh at
+every step. A vanishing bound requires $W_T = o(\sum_{t<T} n_t)$, which holds if the step size is
+frozen after a warm-up (Theorem~\ref{thm:const}), if it is refreshed at geometrically spaced
+times, or if $1/g_t$ converges. Section~\ref{sec:4.6} compares the frozen and the daily schedule;
+they give the same late fraction and cost.
+\end{remark}
 
 \begin{remark}[two-sided statement]
 The guarantee is one-sided, which is what an SLA requires. If, in addition, a persistently low
 reserve makes $\ell_t \ge \varepsilon n_t$ (the load is high enough for the constraint to bind),
-the same argument bounds the reserve from below and $V_T \to \varepsilon$: the controller does not
-over-deliver in the long run. When the constraint does not bind even at minimum capacity there is
-nothing to save.
+the same argument bounds the reserve from below and, for a constant step size, $V_T \to
+\varepsilon$: the controller does not over-deliver in the long run. When the constraint does not
+bind even at minimum capacity there is nothing to save.
 \end{remark}
 
-\begin{remark}[what the theorem does not say]
-(i)~It is a long-run statement; over a short window the violation rate can exceed $\varepsilon$
-by up to $R(1/g_1 + W_T)/\sum_{t<T} n_t$, which is why Section~\ref{sec:4.6} reports that term.
-(ii)~Assumption~\ref{as:2} is a condition on the sample path; it excludes a cluster limit below
-$\bar c$ and workloads whose backlog cannot be drained in bounded time. (iii)~Exact one-step
-feedback needs $t^* \le \Delta$; with longer $t^*$ the feedback of step $t$ is delayed by
-$\lceil t^*/\Delta \rceil$ steps, which enlarges $K$ only. (iv)~The bound says nothing about cost;
-cost is an empirical question.
+\begin{remark}[what the theorems do not say]
+(i)~They are statements about the whole horizon; over a short window the violation rate can
+exceed $\varepsilon$ by much more than the bound, and Section~\ref{sec:4.6} reports the worst
+days and six-hour windows. (ii)~Assumption~\ref{as:2} is a condition on the sample path (see the
+examples above). (iii)~Exact one-step feedback needs $t^* \le \Delta$; with longer $t^*$ the
+feedback of step $t$ is delayed by $\lceil t^*/\Delta \rceil$ steps, which enlarges $K$ only.
+(iv)~The bounds say nothing about cost; cost is an empirical question.
 \end{remark}
 
 \subsection{Numerical check}\label{app:A.4}
 
-The identity of Corollary~\ref{cor:const} and the bound of Theorem~\ref{thm:sla} were evaluated
+The identity of Theorem~\ref{thm:const} and the bound of Theorem~\ref{thm:sla} were evaluated
 on 90 simulation runs (five traces, three seeds, two targets, three step-size schedules). The
-identity holds to rounding error (largest deviation $10^{-11}$ jobs). In every run the achieved
-rate is below the target plus the bound computed with the realised range of the reserve; the
-smallest margin is 0.19 percentage points. Table~\ref{tab:5} in Section~\ref{sec:4.6} gives the
-averages.
+floor was never active in any of these runs, so the identity applies with equality; it holds to
+rounding error (largest deviation $10^{-11}$ jobs). In every run the achieved rate is below the
+target plus the bound computed with the realised range of the reserve; the smallest margin is
+0.19 percentage points. Table~\ref{tab:5} in Section~\ref{sec:4.6} gives the averages, and
+Table~\ref{tab:diag} the diagnostics of the daily-refreshed rule over ten seeds.

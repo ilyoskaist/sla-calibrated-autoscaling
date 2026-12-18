@@ -1,0 +1,29 @@
+policy,target,runs,<= eps,<= 1.1 eps,<= 1.25 eps,mean,max,traces with mean <= eps,cost
+Calibrated: HW + Erlang C,1.0,50,22,30,36,1.06,1.64,2,58.0
+Calibrated: HW + Erlang C,2.0,50,20,37,49,2.04,2.67,4,49.0
+Calibrated: HW + Erlang C,5.0,50,25,49,50,4.98,5.54,3,38.1
+Calibrated: HW + Erlang C,10.0,50,25,50,50,10.02,10.82,3,29.7
+BACC control: HW + Erlang C,1.0,50,44,49,50,0.78,1.17,5,181.2
+BACC control: HW + Erlang C,2.0,50,50,50,50,1.53,1.85,5,162.1
+BACC control: HW + Erlang C,5.0,50,50,50,50,4.17,4.71,5,131.1
+BACC control: HW + Erlang C,10.0,50,50,50,50,8.45,9.21,5,98.4
+"BACC control, c = 10",1.0,50,44,48,49,0.78,1.37,5,112.6
+"BACC control, c = 10",2.0,50,49,50,50,1.54,2.17,5,101.7
+"BACC control, c = 10",5.0,50,50,50,50,4.05,4.66,5,85.2
+"BACC control, c = 10",10.0,50,49,50,50,8.65,10.19,5,69.5
+"BACC control, c = 50",1.0,50,46,50,50,0.77,1.05,5,91.9
+"BACC control, c = 50",2.0,50,49,49,50,1.55,2.25,5,83.5
+"BACC control, c = 50",5.0,50,50,50,50,4.1,4.6,5,70.6
+"BACC control, c = 50",10.0,50,50,50,50,8.73,9.66,5,58.0
+SLO-paced conformal: HW + Erlang C,1.0,50,48,49,49,0.65,1.32,5,83.8
+SLO-paced conformal: HW + Erlang C,2.0,50,50,50,50,1.24,1.81,5,66.8
+SLO-paced conformal: HW + Erlang C,5.0,50,50,50,50,3.03,4.31,5,53.5
+SLO-paced conformal: HW + Erlang C,10.0,50,50,50,50,5.83,7.77,5,46.1
+ACI (alpha = eps): HW + Erlang C,1.0,50,50,50,50,0.17,0.66,5,114.7
+ACI (alpha = eps): HW + Erlang C,2.0,50,50,50,50,0.24,0.68,5,96.5
+ACI (alpha = eps): HW + Erlang C,5.0,50,50,50,50,0.53,1.69,5,69.3
+ACI (alpha = eps): HW + Erlang C,10.0,50,50,50,50,1.31,4.21,5,52.5
+Uncalibrated + hold: HW + Erlang C,1.0,50,3,5,9,5.22,18.19,0,34.9
+Uncalibrated + hold: HW + Erlang C,2.0,50,6,13,18,6.76,21.78,1,31.0
+Uncalibrated + hold: HW + Erlang C,5.0,50,23,26,26,9.93,27.47,2,25.8
+Uncalibrated + hold: HW + Erlang C,10.0,50,26,29,36,13.74,33.13,3,21.8

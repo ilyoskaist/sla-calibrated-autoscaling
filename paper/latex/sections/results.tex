@@ -1,7 +1,7 @@
 
 \section{Results}\label{sec:4}
 
-This section first explains why sizing by Erlang C without a margin misses the target (Section~\ref{sec:4.1}) and then evaluates the calibrated rule. Sections~\ref{sec:4.2} and~\ref{sec:4.3} report how closely it meets the target and what it costs compared with the baselines at the same service level; Section~\ref{sec:4.4} compares it with conformal methods. Sections~\ref{sec:4.5} and~\ref{sec:4.6} examine the step size, a change of workload regime and the bound on the excess of late jobs, and Section~\ref{sec:4.7} reports the runs on the Spark cluster.
+This section first explains why sizing by Erlang C without a margin misses the target (Section~\ref{sec:4.1}) and then evaluates the calibrated rule. Sections~\ref{sec:4.2} and~\ref{sec:4.3} report how closely it meets the target, pooled and per run, and what it costs compared with the baselines at the same achieved service level; Section~\ref{sec:4.4} compares it with conformal methods. Sections~\ref{sec:4.5} and~\ref{sec:4.6} examine the step size, a change of workload regime, short windows and the finite-horizon bound, and Section~\ref{sec:4.7} reports the runs on the Spark cluster.
 
 \subsection{Why Erlang C sizing misses the target}\label{sec:4.1}
 
@@ -37,14 +37,14 @@ Target & Policy & Functions (all) & Functions (HTTP) & LLM (conv.) & LLM (code) 
 \midrule
 5\,\% & Calibrated, Holt--Winters & $4.99 \pm 0.08$ & $5.27 \pm 0.13$ & $5.03 \pm 0.19$ & $4.66 \pm 0.26$ & $4.95 \pm 0.03$ & $4.98 \pm 0.08$ \\
 5\,\% & Calibrated, last value & $5.01 \pm 0.06$ & $5.32 \pm 0.11$ & $5.02 \pm 0.10$ & $4.98 \pm 0.28$ & $4.90 \pm 0.03$ & $5.05 \pm 0.06$ \\
-5\,\% & BACC control & $3.93 \pm 0.19$ & $3.99 \pm 0.10$ & $4.24 \pm 0.14$ & $4.26 \pm 0.25$ & $4.44 \pm 0.06$ & $4.17 \pm 0.08$ \\
+5\,\% & Adapted BACC, $c = 1$ & $3.93 \pm 0.19$ & $3.99 \pm 0.10$ & $4.24 \pm 0.14$ & $4.26 \pm 0.25$ & $4.44 \pm 0.06$ & $4.17 \pm 0.08$ \\
 5\,\% & SLO-paced conformal & $2.44 \pm 0.15$ & $3.10 \pm 0.09$ & $2.80 \pm 0.29$ & $2.71 \pm 0.33$ & $4.11 \pm 0.13$ & $3.03 \pm 0.11$ \\
 5\,\% & ACI, $\alpha = \varepsilon$ & $0.16 \pm 0.09$ & $0.76 \pm 0.04$ & $0.03 \pm 0.02$ & $0.20 \pm 0.19$ & $1.51 \pm 0.08$ & $0.53 \pm 0.05$ \\
 5\,\% & Uncalibrated + hold & $3.91 \pm 0.43$ & $4.70 \pm 0.25$ & $5.65 \pm 1.01$ & $8.48 \pm 1.09$ & $26.88 \pm 0.32$ & $9.93 \pm 0.39$ \\
 5\,\% & Uncalibrated & $11.43 \pm 0.58$ & $13.18 \pm 0.53$ & $15.78 \pm 1.50$ & $23.08 \pm 2.20$ & $53.63 \pm 0.31$ & $23.42 \pm 0.58$ \\
 1\,\% & Calibrated, Holt--Winters & $0.96 \pm 0.08$ & $1.33 \pm 0.06$ & $0.99 \pm 0.20$ & $1.03 \pm 0.26$ & $1.01 \pm 0.02$ & $1.06 \pm 0.04$ \\
 1\,\% & Calibrated, last value & $0.98 \pm 0.06$ & $1.25 \pm 0.05$ & $0.93 \pm 0.07$ & $1.09 \pm 0.34$ & $1.07 \pm 0.03$ & $1.06 \pm 0.07$ \\
-1\,\% & BACC control & $0.62 \pm 0.03$ & $1.00 \pm 0.03$ & $0.61 \pm 0.06$ & $0.78 \pm 0.14$ & $0.90 \pm 0.03$ & $0.78 \pm 0.03$ \\
+1\,\% & Adapted BACC, $c = 1$ & $0.62 \pm 0.03$ & $1.00 \pm 0.03$ & $0.61 \pm 0.06$ & $0.78 \pm 0.14$ & $0.90 \pm 0.03$ & $0.78 \pm 0.03$ \\
 1\,\% & SLO-paced conformal & $0.47 \pm 0.06$ & $0.89 \pm 0.03$ & $0.41 \pm 0.08$ & $0.60 \pm 0.24$ & $0.90 \pm 0.04$ & $0.65 \pm 0.05$ \\
 1\,\% & ACI, $\alpha = \varepsilon$ & $0.02 \pm 0.02$ & $0.63 \pm 0.02$ & $0.00 \pm 0.00$ & $0.00 \pm 0.01$ & $0.19 \pm 0.05$ & $0.17 \pm 0.01$ \\
 1\,\% & Uncalibrated + hold & $1.17 \pm 0.22$ & $1.88 \pm 0.16$ & $1.77 \pm 0.56$ & $3.47 \pm 0.64$ & $17.81 \pm 0.26$ & $5.22 \pm 0.20$ \\
@@ -59,13 +59,57 @@ Target & Policy & Functions (all) & Functions (HTTP) & LLM (conv.) & LLM (code) 
 \caption{Achieved against target late fraction for targets of 1, 2, 5 and 10\,\%. Lines: mean over traces; bands: range across traces.}\label{fig:3}
 \end{figure}
 
-The calibrated rule is the only one whose achieved rate follows the target: $4.98 \pm 0.08$\,\% at 5\,\% and $1.06 \pm 0.04$\,\% at 1\,\% over all traces, and between 4.66 and 5.27\,\% on individual traces at the 5\,\% target. The same holds with a last-value forecast ($5.05 \pm 0.06$\,\%), a seasonal autoregression (5.00\,\%) and an oracle (4.94\,\%), and when the coefficient of variation of the service time is 0.5 or 2 instead of 1 (4.54--5.34\,\% on individual traces). Without calibration the same sizing rule with the hold leaves 3.9--26.9\,\% of jobs late at a 5\,\% target depending on the trace, and its error grows with service-time variability (Functions (all): 8.0, 11.4 and 15.3\,\% for $c_s = 0.5, 1, 2$ with immediate release).
+Pooled over traces and seeds, the calibrated rule is the only one whose achieved rate follows the target: $4.98 \pm 0.08$\,\% at 5\,\% and $1.06 \pm 0.04$\,\% at 1\,\%. The pooled mean hides variation between series. At the 5\,\% target the series means range from 4.66 to 5.27\,\%, and at 1\,\% from 0.96 to 1.33\,\%; the HTTP-triggered Functions series lies above the target at both ($5.27 \pm 0.13$\,\% and $1.33 \pm 0.06$\,\%). The same behaviour holds with a last-value forecast ($5.05 \pm 0.06$\,\%), a seasonal autoregression (5.00\,\%) and an oracle (4.94\,\%), and when the coefficient of variation of the service time is 0.5 or 2 instead of 1 (4.54--5.34\,\% on individual traces). Without calibration the same sizing rule with the hold leaves 3.9--26.9\,\% of jobs late at a 5\,\% target depending on the trace, and its error grows with service-time variability (Functions (all): 8.0, 11.4 and 15.3\,\% for $c_s = 0.5, 1, 2$ with immediate release).
 
-The largest deviation of the calibrated rule is on the HTTP-triggered Functions series ($5.27 \pm 0.13$\,\% and $1.33 \pm 0.06$\,\%). The guarantee is asymptotic and this series has the burstiest daily peaks relative to its ten-day evaluation window; Section~\ref{sec:4.6} shows that the deviation is within the finite-horizon bound.
+\textbf{Strict compliance.} A rule that aims at $\varepsilon$ ends up on either side of it, so a strict reading of the SLA ($\ell/n \le \varepsilon$ in each run) is met in about half of the runs. Table~\ref{tab:strict} counts the runs. At the 5 and 10\,\% targets 25 of 50 runs are at or below the target and 49--50 within $1.1\varepsilon$; at 2\,\% the counts are 20, 37 and 49 (within $\varepsilon$, $1.1\varepsilon$, $1.25\varepsilon$); at 1\,\% they are 22, 30 and 36, and 14 of the 50 runs are above 1.25\,\%. The baselines with a downward bias meet the strict criterion in almost every run, at two to three times the over-provisioning. An operator who needs the strict reading with high probability should therefore run the calibrated rule at a lower internal target; Section~\ref{sec:4.3} gives the cost of doing so.
+
+\begin{table}[htbp]
+\caption{Strict compliance: number of the 50 trace--seed runs (5 series $\times$ 10 seeds, exponential service times) whose late fraction is at most $\varepsilon$, $1.1\varepsilon$ and $1.25\varepsilon$; number of series whose mean is at most $\varepsilon$; mean and largest late fraction over runs, \%; and mean over-provisioning, \%, of the runs at that target.}\label{tab:strict}
+\footnotesize
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+$\varepsilon$ & Policy & ${\le}\,\varepsilon$ & ${\le}\,1.1\varepsilon$ & ${\le}\,1.25\varepsilon$ & Series & Mean & Max & Over-prov. \\
+\midrule
+1\,\% & Calibrated & 22 & 30 & 36 & 2 & 1.06 & 1.64 & 58.0 \\
+1\,\% & Adapted BACC, $c = 1$ & 44 & 49 & 50 & 5 & 0.78 & 1.17 & 181.2 \\
+1\,\% & Adapted BACC, $c = 10$ & 44 & 48 & 49 & 5 & 0.78 & 1.37 & 112.6 \\
+1\,\% & Adapted BACC, $c = 50$ & 46 & 50 & 50 & 5 & 0.77 & 1.05 & 91.9 \\
+1\,\% & SLO-paced conformal & 48 & 49 & 49 & 5 & 0.65 & 1.32 & 83.8 \\
+1\,\% & ACI, $\alpha = \varepsilon$ & 50 & 50 & 50 & 5 & 0.17 & 0.66 & 114.7 \\
+1\,\% & Uncalibrated + hold & 3 & 5 & 9 & 0 & 5.22 & 18.19 & 34.9 \\
+\addlinespace
+2\,\% & Calibrated & 20 & 37 & 49 & 4 & 2.04 & 2.67 & 49.0 \\
+2\,\% & Adapted BACC, $c = 1$ & 50 & 50 & 50 & 5 & 1.53 & 1.85 & 162.1 \\
+2\,\% & Adapted BACC, $c = 10$ & 49 & 50 & 50 & 5 & 1.54 & 2.17 & 101.7 \\
+2\,\% & Adapted BACC, $c = 50$ & 49 & 49 & 50 & 5 & 1.55 & 2.25 & 83.5 \\
+2\,\% & SLO-paced conformal & 50 & 50 & 50 & 5 & 1.24 & 1.81 & 66.8 \\
+2\,\% & ACI, $\alpha = \varepsilon$ & 50 & 50 & 50 & 5 & 0.24 & 0.68 & 96.5 \\
+2\,\% & Uncalibrated + hold & 6 & 13 & 18 & 1 & 6.76 & 21.78 & 31.0 \\
+\addlinespace
+5\,\% & Calibrated & 25 & 49 & 50 & 3 & 4.98 & 5.54 & 38.1 \\
+5\,\% & Adapted BACC, $c = 1$ & 50 & 50 & 50 & 5 & 4.17 & 4.71 & 131.1 \\
+5\,\% & Adapted BACC, $c = 10$ & 50 & 50 & 50 & 5 & 4.05 & 4.66 & 85.2 \\
+5\,\% & Adapted BACC, $c = 50$ & 50 & 50 & 50 & 5 & 4.10 & 4.60 & 70.6 \\
+5\,\% & SLO-paced conformal & 50 & 50 & 50 & 5 & 3.03 & 4.31 & 53.5 \\
+5\,\% & ACI, $\alpha = \varepsilon$ & 50 & 50 & 50 & 5 & 0.53 & 1.69 & 69.3 \\
+5\,\% & Uncalibrated + hold & 23 & 26 & 26 & 2 & 9.93 & 27.47 & 25.8 \\
+\addlinespace
+10\,\% & Calibrated & 25 & 50 & 50 & 3 & 10.02 & 10.82 & 29.7 \\
+10\,\% & Adapted BACC, $c = 1$ & 50 & 50 & 50 & 5 & 8.45 & 9.21 & 98.4 \\
+10\,\% & Adapted BACC, $c = 10$ & 49 & 50 & 50 & 5 & 8.65 & 10.19 & 69.5 \\
+10\,\% & Adapted BACC, $c = 50$ & 50 & 50 & 50 & 5 & 8.73 & 9.66 & 58.0 \\
+10\,\% & SLO-paced conformal & 50 & 50 & 50 & 5 & 5.83 & 7.77 & 46.1 \\
+10\,\% & ACI, $\alpha = \varepsilon$ & 50 & 50 & 50 & 5 & 1.31 & 4.21 & 52.5 \\
+10\,\% & Uncalibrated + hold & 26 & 29 & 36 & 3 & 13.74 & 33.13 & 21.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest deviations are on the HTTP-triggered Functions series at the 1\,\% target. This series has the burstiest daily peaks relative to its ten-day evaluation window, and its finite-horizon term is the largest of the five (Section~\ref{sec:4.6}); the deviation is within the bound, but the bound does not force the late fraction below the target over a horizon of this length.
 
 \subsection{Cost at equal SLA}\label{sec:4.3}
 
-Fig.~\ref{fig:4} shows the trade-off each policy family offers; Table~\ref{tab:4} compares the over-provisioning needed for a 5\,\% late fraction on the same trace and seed.
+Fig.~\ref{fig:4} shows the trade-off each policy family offers. Table~\ref{tab:4} compares the over-provisioning needed for an achieved late fraction of exactly 5\,\% and 1\,\% on the same trace and seed, with every family, the calibrated rule included, interpolated over its own knob (Section~\ref{sec:3.12}). The unit of comparison is the series; the pooled difference and the Wilcoxon test over pairs are auxiliary.
 
 \begin{figure}[htbp]
 \centering
@@ -73,31 +117,47 @@ Fig.~\ref{fig:4} shows the trade-off each policy family offers; Table~\ref{tab:4
 \caption{Late jobs against over-provisioning. Swept families trace a curve as their knob varies; for the calibrated rule and the SLO-paced baseline the points are the targets 1, 2, 5 and 10\,\%.}\label{fig:4}
 \end{figure}
 
-\begin{table}[htbp]
-\caption{Extra over-provisioning relative to the calibrated rule at a 5\,\% late fraction (percentage points; positive: the calibrated rule is cheaper). Pairs: trace--seed combinations in which both policies reach the target.}\label{tab:4}
+\begin{sidewaystable}
+\caption{Extra over-provisioning relative to the calibrated rule at an achieved late fraction equal to the target (percentage points; positive: the calibrated rule is cheaper), with every family interpolated over its own knob. Per-series columns: mean $\pm$ 95\,\% CI over the ten seeds; ---: the policy does not reach the target on that series. Series: number of series on which the calibrated rule is cheaper, out of those on which both reach the target. Pairs: trace--seed pairs in which the calibrated rule is cheaper. Pooled difference and Wilcoxon $p$ over pairs are auxiliary, since pairs from one series are correlated.}\label{tab:4}
 \footnotesize
-\begin{tabular}{@{}lrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textheight}{@{}>{\raggedright\arraybackslash}Xrrrrrrrr@{}}
 \toprule
-Policy & Difference & Calibrated cheaper in & Wilcoxon $p$ \\
+Policy & Functions (all) & Functions (HTTP) & LLM (conv.) & LLM (code) & Google & Series & Pairs & Pooled, $p$ \\
 \midrule
-Reactive, utilisation target & $+16.8 \pm 5.9$ & 46 / 50 & $2\cdot 10^{-13}$ \\
-Forecast + $k\hat\sigma$, last value, Erlang C & $+2.7 \pm 1.2$ & 40 / 50 & $2\cdot 10^{-5}$ \\
-Forecast + $k\hat\sigma$, Holt--Winters, Erlang C & $+1.0 \pm 0.9$ & 34 / 50 & 0.03 \\
-Reactive, Erlang C & $+0.9 \pm 1.4$ & 27 / 40 & 0.10 \\
-Calibrated, last-value forecast & $+0.5 \pm 2.0$ & 20 / 50 & 0.61 \\
-ACI, $\alpha$ chosen in hindsight & $-3.8 \pm 0.9$ & 1 / 36 & $6\cdot 10^{-11}$ \\
-Calibrated, oracle forecast & $-19.7 \pm 4.3$ & 0 / 50 & $2\cdot 10^{-15}$ \\
-BACC control, $c = 1$ (reaches 4.2\,\%) & $+93.0 \pm 21.4$ & 50 / 50 & $2\cdot 10^{-15}$ \\
-BACC control, $c = 10$ (reaches 4.1\,\%) & $+47.1 \pm 6.5$ & 50 / 50 & $2\cdot 10^{-15}$ \\
+\multicolumn{9}{@{}l}{\emph{Achieved late fraction 5\,\%; calibrated rule $37.9 \pm 1.0$\,\% over-provisioning, reached in 50 of 50 runs}} \\
+Reactive, utilisation target & $+9.5 \pm 1.0$ & $+7.8 \pm 1.0$ & $+6.8 \pm 2.4$ & $+3.1 \pm 2.5$ & $+57.3 \pm 3.3$ & 5 / 5 & 48 / 50 & $+16.9$, $4\cdot 10^{-14}$ \\
+Reactive, Erlang C & $+4.2 \pm 1.0$ & $+3.0 \pm 1.0$ & $+0.6 \pm 1.8$ & $-3.9 \pm 2.7$ & --- & 3 / 4 & 27 / 40 & $+1.0$, 0.09 \\
+Forecast + $k\hat\sigma$, Holt--Winters & $+0.2 \pm 0.6$ & $+1.2 \pm 0.8$ & $-0.9 \pm 1.3$ & $-0.7 \pm 1.7$ & $+6.0 \pm 1.9$ & 3 / 5 & 33 / 50 & $+1.1$, 0.02 \\
+Forecast + $k\hat\sigma$, last value & $+3.8 \pm 0.8$ & $+2.4 \pm 0.9$ & $+0.5 \pm 2.3$ & $+0.5 \pm 3.6$ & $+6.8 \pm 2.7$ & 5 / 5 & 39 / 50 & $+2.8$, $3\cdot 10^{-6}$ \\
+Uncalibrated + hold, target chosen in hindsight & $-1.6 \pm 0.4$ & $-2.9 \pm 0.4$ & $-2.0 \pm 0.6$ & $-5.7 \pm 1.3$ & --- & 0 / 4 & 0 / 40 & $-3.1$, $2\cdot 10^{-12}$ \\
+ACI, $\alpha$ chosen in hindsight & --- & $-2.4 \pm 0.4$ & $-1.4 \pm 0.8$ & $-5.2 \pm 1.2$ & $-4.7 \pm 1.3$ & 0 / 4 & 1 / 36 & $-3.6$, $6\cdot 10^{-11}$ \\
+SLO-paced conformal & $+6.7 \pm 3.2$ & $+12.9 \pm 0.9$ & $+8.3 \pm 1.8$ & $+5.5 \pm 2.5$ & $+20.4 \pm 1.6$ & 5 / 5 & 42 / 43 & $+11.4$, $4\cdot 10^{-13}$ \\
+Adapted BACC + Erlang C, $c = 1$ & $+25.0 \pm 2.9$ & $+44.7 \pm 4.8$ & $+31.4 \pm 4.3$ & $+131.1 \pm 13.0$ & $+195.6 \pm 26.2$ & 5 / 5 & 50 / 50 & $+85.6$, $2\cdot 10^{-15}$ \\
+Adapted BACC + Erlang C, $c = 10$ & $+24.5 \pm 2.2$ & $+42.2 \pm 4.2$ & $+28.5 \pm 4.1$ & $+40.5 \pm 2.7$ & $+80.9 \pm 6.6$ & 5 / 5 & 50 / 50 & $+43.3$, $2\cdot 10^{-15}$ \\
+Adapted BACC + Erlang C, $c = 50$ & $+24.1 \pm 2.7$ & $+37.3 \pm 3.6$ & $+23.0 \pm 4.1$ & $+21.5 \pm 2.6$ & $+42.3 \pm 3.6$ & 5 / 5 & 50 / 50 & $+29.6$, $2\cdot 10^{-15}$ \\
+Calibrated, last-value forecast & $+0.9 \pm 0.9$ & $-0.9 \pm 0.6$ & $-2.9 \pm 1.7$ & $-6.1 \pm 2.5$ & $+12.2 \pm 2.1$ & 2 / 5 & 21 / 50 & $+0.6$, 0.78 \\
+Calibrated, oracle forecast & $-8.7 \pm 1.1$ & $-11.2 \pm 0.8$ & $-11.8 \pm 1.6$ & $-18.5 \pm 1.8$ & $-48.1 \pm 1.5$ & 0 / 5 & 0 / 50 & $-19.7$, $2\cdot 10^{-15}$ \\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Achieved late fraction 1\,\%; calibrated rule $60.1 \pm 2.0$\,\% over-provisioning, reached in 47 of 50 runs}} \\
+Reactive, utilisation target & $+18.3 \pm 2.2$ & $+15.2 \pm 4.1$ & $+18.2 \pm 5.7$ & $+31.5 \pm 6.1$ & --- & 4 / 4 & 37 / 37 & $+20.8$, $2\cdot 10^{-11}$ \\
+Forecast + $k\hat\sigma$, Holt--Winters & $+0.1 \pm 1.2$ & $+8.1 \pm 5.7$ & $-1.2 \pm 3.2$ & $+3.4 \pm 3.3$ & --- & 3 / 4 & 23 / 37 & $+2.3$, 0.03 \\
+Forecast + $k\hat\sigma$, last value & $+4.1 \pm 1.6$ & $+4.7 \pm 3.1$ & $+1.3 \pm 4.1$ & $+5.8 \pm 8.1$ & $+28.6 \pm 7.0$ & 5 / 5 & 38 / 45 & $+8.8$, $5\cdot 10^{-7}$ \\
+ACI, $\alpha$ chosen in hindsight & $-1.2 \pm 0.7$ & $-3.3 \pm 2.9$ & $-1.2 \pm 1.9$ & $-1.2 \pm 3.0$ & $-1.4 \pm 4.2$ & 0 / 5 & 11 / 47 & $-1.6$, 0.002 \\
+SLO-paced conformal & $+6.8 \pm 1.2$ & $+32.1 \pm 5.1$ & $+6.8 \pm 2.3$ & $+23.8 \pm 7.8$ & $+19.7 \pm 6.2$ & 5 / 5 & 46 / 46 & $+17.0$, $3\cdot 10^{-14}$ \\
+Adapted BACC + Erlang C, $c = 1$ & $+19.5 \pm 1.1$ & $+56.8 \pm 13.2$ & $+25.0 \pm 4.6$ & $+167.1 \pm 16.4$ & $+320.0 \pm 21.3$ & 5 / 5 & 42 / 42 & $+121.4$, $4\cdot 10^{-13}$ \\
+Adapted BACC + Erlang C, $c = 10$ & $+19.6 \pm 1.7$ & $+51.2 \pm 10.3$ & $+23.1 \pm 5.1$ & $+53.2 \pm 6.8$ & $+106.0 \pm 9.1$ & 5 / 5 & 42 / 42 & $+50.4$, $4\cdot 10^{-13}$ \\
+Adapted BACC + Erlang C, $c = 50$ & $+17.5 \pm 1.6$ & $+45.8 \pm 7.9$ & $+20.3 \pm 5.1$ & $+27.7 \pm 4.0$ & $+42.4 \pm 4.3$ & 5 / 5 & 44 / 44 & $+29.1$, $1\cdot 10^{-13}$ \\
+Calibrated, oracle forecast & $-13.4 \pm 2.0$ & $-26.5 \pm 2.6$ & $-16.0 \pm 3.6$ & $-24.1 \pm 5.5$ & $-79.5 \pm 6.5$ & 0 / 5 & 0 / 38 & $-23.9$, $7\cdot 10^{-12}$ \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
+\end{sidewaystable}
 
-The calibrated rule needs $38.1 \pm 1.0$\,\% over-provisioning for a 5\,\% late fraction. It is clearly cheaper than reactive scaling on a utilisation target, most of all on the Google trace ($+57.1 \pm 3.4$ points), and slightly cheaper than the fixed-margin predictive rule even when that rule's margin $k$ is chosen in hindsight per trace. Reactive scaling with Erlang C sizing costs the same where it reaches the target, but it cannot reach 5\,\% on the Google trace for any of the settings tried.
+At an achieved 5\,\% the calibrated rule needs $37.9 \pm 1.0$\,\% over-provisioning. It is cheaper than reactive scaling on a utilisation target on every series, by 3.1 to 9.5 points on the four Azure series and by 57.3 points on the Google series; the pooled difference of 16.9 points is dominated by the Google series and should be read together with the per-series values. It is cheaper than the fixed-margin rule with a last-value forecast on all five series, though by less than one point on the two LLM series. Against the fixed-margin rule with Holt--Winters, whose margin $k$ is chosen in hindsight per trace, it is cheaper on three series and slightly more expensive on two; the pooled advantage of 1.1 points comes mostly from the Google series. Reactive scaling with Erlang C sizing is about as cheap where it reaches the target, but it cannot reach 5\,\% on the Google trace for any setting tried. Under the earlier, looser criterion (a target-driven rule counted at its own target if it achieves at most $1.25\varepsilon$) the differences to the swept baselines change by at most 0.3 points (e.g.\ $+16.8 \pm 5.9$ against reactive utilisation scaling), and those to adapted BACC, which was then compared at its own lower achieved rate, are larger ($+93.0$ and $+47.1$ points for $c = 1$ and 10); the conclusions do not depend on the criterion.
 
-Two results bound what calibration can deliver. First, adaptive conformal inference with its level $\alpha$ chosen in hindsight per trace is $3.8 \pm 0.9$ points cheaper in 35 of 36 pairs: a quantile of recent forecast errors tracks the load-dependent spread of the errors, which a scalar reserve cannot. The price is the knob---the $\alpha$ that gives 5\,\% late jobs lies between about 0.15 and 0.5 depending on the trace, and $\alpha = 0.5$, which suits the Functions series (4.3\,\% late), leaves 29.1\,\% late on the Google trace. Second, an oracle forecast would save $19.7 \pm 4.3$ points, whereas replacing Holt--Winters by the last observed value changes nothing significantly ($+0.5 \pm 2.0$, $p = 0.61$): forecast accuracy matters, but the forecasters compared here are equally far from what is attainable.
+Three results bound what calibration can deliver. First, adaptive conformal inference with its level $\alpha$ chosen in hindsight per trace is cheaper on each of the four series where it reaches 5\,\%, by 1.4 to 5.2 points: a quantile of recent forecast errors tracks the load-dependent spread of the errors, which a scalar reserve cannot. The price is the knob---the $\alpha$ that gives 5\,\% late jobs lies between about 0.15 and 0.5 depending on the trace, and $\alpha = 0.5$, which suits the Functions series (4.3\,\% late), leaves 29.1\,\% late on the Google trace. Second, the uncalibrated Erlang C rule with the hold is 1.6 to 5.7 points cheaper on the four Azure series \emph{if} its nominal target is chosen in hindsight to give 5\,\% late jobs on that series; the nominal target that does so varies from about 3 to 7\,\% between the series, and no setting reaches 5\,\% on the Google trace. Both comparisons give the baseline a per-workload knob that the calibrated rule does not have. Third, an oracle forecast would save 8.7 to 48.1 points, whereas replacing Holt--Winters by the last observed value moves the cost in both directions by up to 12 points depending on the series, with no consistent sign: forecast accuracy matters, but the two forecasters compared here are about equally far from what is attainable.
 
-At a 1\,\% target the picture is the same with larger margins ($64.0 \pm 2.9$\,\% over-provisioning for the calibrated rule; reactive utilisation $+21.8 \pm 3.2$ points, 26 of 26 pairs), with the caveat that the calibrated rule exceeds 1.25\,\% late in 14 of 50 trace--seed pairs and is counted as not reaching the target there. At this target the finite-horizon term of Theorem~\ref{thm:sla} is of the same order as $\varepsilon$ itself (0.6--0.9 points with a slowly varying step size, Table~\ref{tab:5}), so deviations of a few tenths of a point over 5 to 22 days are expected.
+At an achieved 1\,\% the picture is the same with larger margins: $60.1 \pm 2.0$\,\% over-provisioning for the calibrated rule, which on some series and seeds needs an internal target below 1\,\% to achieve it (hence the extra runs at 0.5 and 0.75\,\%; in 3 of the 50 runs even 0.5\,\% does not bring it to 1\,\%); reactive utilisation scaling costs 15.2 to 31.5 points more on every series on which it reaches 1\,\%, and the SLO-paced and adapted BACC baselines are more expensive on every series. ACI with $\alpha$ chosen in hindsight is again slightly cheaper (1.2 to 3.3 points), but its intervals include zero on three of the five series.
 
 \subsection{Conformal baselines}\label{sec:4.4}
 
@@ -105,7 +165,7 @@ The conformal baselines share the forecaster, the sizing rule and the scaling lo
 
 \emph{ACI with $\alpha = \varepsilon$} calibrates the coverage of the forecast interval, not the SLA. A forecast that is exceeded in 5\,\% of the steps leaves far fewer than 5\,\% of jobs late, because Erlang C adds its own headroom: the achieved rate is $0.53 \pm 0.05$\,\% at a 5\,\% target, at 69.3\,\% over-provisioning against 38.1\,\% for the calibrated rule. Coverage and SLA are different quantities, and no value of $\alpha$ maps one to the other across traces (Section~\ref{sec:4.3}).
 
-\emph{BACC control} responds to the right signal and meets the target on every trace, with a margin: $4.17 \pm 0.08$\,\% late jobs at 5\,\% and $0.78 \pm 0.03$\,\% at 1\,\%. The margin is what its design aims at. Tightening is five times faster than relaxing, the error is the larger of a rolling and a cumulative rate, and the remaining-budget ceiling lowers the tolerance further as the period ends; all three push the outcome below the budget. Its risk tolerance settles at about 0.23 for a 5\,\% target, far above $\varepsilon$, as in the original paper: the tolerance is a per-step miss probability of the forecast, not the SLA. The cost is high. At a 5\,\% target it needs 131\,\% over-provisioning with $c = 1$, 85\,\% with $c = 10$ and 71\,\% with $c = 50$, against 38\,\% for the calibrated rule, which is cheaper in all 50 trace--seed pairs (Table~\ref{tab:4}). The difference is not only the lower violation rate: the calibrated rule run for a 2\,\% target leaves 2.04\,\% of jobs late at 49\,\% over-provisioning, less than BACC control at 4\,\% late for any $c$ and on every trace. Most of the cost comes from the ratio score, not from the ceiling: without the ceiling it is even slightly higher (136\,\% against 131\,\%), whereas the ablation below, with additive scores, needs 53\,\% at an even lower violation rate. A multiplicative correction derived from quiet steps is applied at peak load, and on the burstiest series (Google, 281\,\% at $c = 1$) the clipped scores reach large values. The sensitivity to $c$, which \cite{Liu2026} does not report, is a second tuning dimension.
+\emph{Adapted BACC control + Erlang C} responds to the right signal and meets the target on every series, with a margin: $4.17 \pm 0.08$\,\% late jobs at 5\,\% and $0.78 \pm 0.03$\,\% at 1\,\% for $c = 1$, and similar rates for $c = 10$ and $c = 50$ (Table~\ref{tab:strict}). The margin is what its design aims at. Tightening is five times faster than relaxing, the error is the larger of a rolling and a cumulative rate, and the remaining-budget ceiling lowers the tolerance further as the period ends; all three push the outcome below the budget. Its risk tolerance settles at about 0.23 for a 5\,\% target, far above $\varepsilon$, as in the original paper: the tolerance is a per-step miss probability of the forecast, not the SLA. The cost is high and depends on $c$, so we report the three values separately. At a 5\,\% target it needs 131\,\% over-provisioning with $c = 1$, 85\,\% with $c = 10$ and 71\,\% with $c = 50$, against 38\,\% for the calibrated rule. At an equal achieved late fraction the calibrated rule is cheaper on every series and for every $c$, by 21.5 to 195.6 points depending on series and $c$ (Table~\ref{tab:4}). The difference is not only the lower violation rate: the calibrated rule run for a 2\,\% target leaves 2.04\,\% of jobs late at 49\,\% over-provisioning, less than adapted BACC at 4\,\% late for any $c$ and on every series. Most of the cost comes from the ratio score, not from the ceiling: without the ceiling it is even slightly higher (136\,\% against 131\,\%), whereas the ablation below, with additive scores, needs 53\,\% at an even lower violation rate. A multiplicative correction derived from quiet steps is applied at peak load, and on the burstiest series (Google, 281\,\% at $c = 1$) the clipped scores reach large values. The sensitivity to $c$, which \cite{Liu2026} does not report, is a second tuning dimension.
 
 \emph{The SLO-paced ablation} keeps the pacing recursion but uses additive scores, a 3-hour window and no ceiling. It is cheaper than the full control (53\,\% over-provisioning) and settles further below the target: $3.03 \pm 0.11$\,\% at 5\,\%. With symmetric steps the rate rises to 3.45\,\% but does not reach the target, because the level is clipped and acts through a quantile of forecast errors.
 
@@ -113,9 +173,30 @@ Both versions are transcriptions inside our simulator, not the published system:
 
 \subsection{Step size and regime change}\label{sec:4.5}
 
-The gain $\eta$ trades tracking speed against cost. Without a regime change the achieved rate is insensitive to it (4.79--5.15\,\% for $\eta$ from 0.025 to 1 at a 5\,\% target; three seeds), while over-provisioning rises from 36.0\,\% at $\eta = 0.025$ to 89.4\,\% at $\eta = 1$, because a large step makes the reserve, and with it the cluster size, oscillate. We use $\eta = 0.1$ (39.2\,\%).
+\textbf{What ``tuning-free'' means here.} The rule has one gain, $\eta$, set once for all workloads (Section~\ref{sec:3.4}); what it does not need is a per-workload margin, quantile level or utilisation target, which every baseline in Table~\ref{tab:4} that comes close to it in cost does need. The gain still sets a trade-off, and it is not irrelevant: over a wide range, from $\eta = 0.025$ to 1, the achieved rate is insensitive to it (4.79--5.15\,\% at a 5\,\% target; three seeds), while over-provisioning rises from 36.0\,\% to 89.4\,\%, because a large step makes the reserve, and with it the cluster size, oscillate. Table~\ref{tab:eta} gives the range that matters in practice, $\eta \in \{0.05, 0.1, 0.2\}$, over ten seeds.
 
-A small $\eta$ is slow to follow a change. When the mean service time rises by half in the middle of the evaluation period, the reserve alone needs about a day to absorb it: with $\eta = 0.1$, 15.7\,\% of the jobs of the first 24 hours are late, and 41.9\,\% with $\eta = 0.025$. Estimating the service rate online (Section~\ref{sec:3.6}) removes most of the transient---5.7\,\% in the first 24 hours with $\eta = 0.1$---at the same cost (41.7\,\% against 41.4\,\%), and the overall rate returns to 5.07\,\%.
+\begin{table}[htbp]
+\caption{Step size $\eta$: cost and recovery after a regime change (mean service time $\times 1.5$ in the middle of the evaluation period), mean over five series and ten seeds. Late: late fraction over the whole evaluation period, \%. Over: over-provisioning, \%. 24 h: late fraction of the jobs of the first day after the change, \%. 6 h: largest late fraction in a six-hour window in that day, \%. Rec.: recovery, median hours from the change until the six-hour late fraction, after its peak, is at most $2\varepsilon$.}\label{tab:eta}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rr rr rrrr rrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{No change} & \multicolumn{4}{c}{Change, fixed service rate} & \multicolumn{4}{c}{Change, online service rate} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}\cmidrule(l){9-12}
+$\varepsilon$ & $\eta$ & Late & Over & Late & 24 h & 6 h & Rec. & Late & 24 h & 6 h & Rec. \\
+\midrule
+1\,\% & 0.05 & 1.14 & 55.1 & 5.46 & 21.9 & 48.0 & 14.2 & 1.63 & 4.3 & 14.1 & 7.2 \\
+1\,\% & 0.1 & 1.06 & 58.0 & 3.23 & 11.3 & 30.8 & 11.8 & 1.43 & 3.2 & 10.3 & 6.9 \\
+1\,\% & 0.2 & 1.05 & 64.2 & 2.16 & 5.9 & 17.0 & 12.6 & 1.25 & 2.1 & 6.7 & 6.6 \\
+\addlinespace
+5\,\% & 0.05 & 5.06 & 36.2 & 9.29 & 28.6 & 60.6 & 10.4 & 5.21 & 7.8 & 24.7 & 7.3 \\
+5\,\% & 0.1 & 4.98 & 38.1 & 6.90 & 15.9 & 41.6 & 9.1 & 5.04 & 6.0 & 18.9 & 7.3 \\
+5\,\% & 0.2 & 4.93 & 42.3 & 5.82 & 9.4 & 24.1 & 8.4 & 4.98 & 4.2 & 14.3 & 7.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without a regime change, doubling $\eta$ from 0.1 to 0.2 adds 4 to 6 points of over-provisioning, and halving it saves 2 to 3 points, with achieved rates within 0.15 points of each other. After a change the larger gain reacts faster. When the mean service time rises by half and the service rate is not re-estimated, the reserve alone has to absorb the change: with $\eta = 0.1$, 15.9\,\% of the jobs of the first 24 hours are late at a 5\,\% target (11.3\,\% at 1\,\%), against 9.4\,\% with $\eta = 0.2$ and 28.6\,\% with $\eta = 0.05$, and over a whole run the late fraction stays above the target (6.9\,\% at 5\,\%). Estimating the service rate online (Section~\ref{sec:3.6}) removes most of the transient for every $\eta$: with $\eta = 0.1$, 6.0\,\% of the jobs of the first day are late, the six-hour late fraction is back below $2\varepsilon$ after a median of about 7 hours, and the overall rate is 5.04\,\%; at the 1\,\% target the overall rate is 1.43\,\%, because the change falls in a short evaluation window. We keep $\eta = 0.1$ as a compromise between the cost of $\eta = 0.2$ in steady state and the slower recovery of $\eta = 0.05$; a deployment that expects frequent abrupt changes would choose $\eta = 0.2$, one with a stable workload $\eta = 0.05$. This choice is per deployment, not per workload, and none of the three values misses the target in steady state.
 
 \begin{figure}[htbp]
 \centering
@@ -123,12 +204,12 @@ A small $\eta$ is slow to follow a change. When the mean service time rises by h
 \caption{Late fraction in a six-hour moving window and the reserve around a 1.5-fold increase of the mean service time (one run). With the online estimate the sizing rule adapts and the reserve returns to its previous level; without it the reserve has to absorb the whole change.}\label{fig:5}
 \end{figure}
 
-\subsection{Check of the guarantee}\label{sec:4.6}
+\subsection{Check of the guarantee and short windows}\label{sec:4.6}
 
-Corollary~\ref{cor:const} predicts that with a constant step size the excess of late jobs over the allowance equals $(r_T - r_0)/g$ exactly. In 90 runs (five traces, three seeds, two targets, three step-size schedules) the identity behind the proof holds to rounding error. Table~\ref{tab:5} gives the achieved rate and the finite-horizon bound of Theorem~\ref{thm:sla} evaluated with the realised range of the reserve.
+Theorem~\ref{thm:const} predicts that with a constant step size the excess of late jobs over the allowance equals $(r_T - r_0)/g$ exactly when the floor is not active. In 90 runs (five traces, three seeds, two targets, three step-size schedules) the floor was never active and the identity holds to rounding error. Table~\ref{tab:5} gives the achieved rate and the finite-horizon bound of Theorem~\ref{thm:sla} evaluated with the realised range of the reserve.
 
 \begin{table}[htbp]
-\caption{Achieved late jobs and bound on the excess over the target.}\label{tab:5}
+\caption{Achieved late jobs and bound on the excess over the target (three seeds).}\label{tab:5}
 \footnotesize
 \begin{tabular}{@{}rlrrr@{}}
 \toprule
@@ -144,11 +225,39 @@ Target & Step size refreshed & Achieved, \% & Over-provisioning, \% & Bound, pp 
 \end{tabular}
 \end{table}
 
-The three schedules behave alike, but only a slowly varying step size has an informative bound; this is why the step size is refreshed once a day. In every run the achieved rate is below target plus bound. With a frozen step size the exact excess ranges from $-0.43$ to $+0.65$ points, which is the size of the deviations in Table~\ref{tab:3}: over evaluation windows of 5 to 22 days the late fraction is within a few tenths of a point of the target, and the gap closes as $1/T$.
+The three schedules give the same late fraction and cost, but only a slowly varying step size has an informative bound. With a frozen step size, Theorem~\ref{thm:const} applies; the exact excess ranges from $-0.43$ to $+0.65$ points, which is the size of the deviations in Table~\ref{tab:3}, and it decreases as $1/T$ for a growing horizon. For the daily refresh used in the rest of the paper the bound is a finite-horizon bound only (Remark~\ref{rem:daily}): it holds in every run, but it is not a statement that the excess vanishes.
+
+Table~\ref{tab:diag} gives diagnostics for the daily-refreshed rule over ten seeds and the short-window behaviour that the long-run statements do not cover. The floor was never active, the step size varied by a factor of 2.1 on average between its smallest and largest daily value (at most 3.9), and the bound term evaluated after a quarter, half and all of the evaluation period does not decrease monotonically, because $W_T$ grows with every day: at the 1\,\% target it is 0.96, 1.48 and 0.90 points on average, and up to 5.8 points on the series with the most variable scale (LLM code). The A2 condition itself cannot be checked from a run: the reserve stayed bounded in every run, as Theorem~\ref{thm:bounded} requires, but that does not show that it would stay bounded on a longer path.
+
+\begin{table}[htbp]
+\caption{Diagnostics and short windows for the calibrated rule with daily refresh: mean over 50 runs (5 series $\times$ 10 seeds), largest value in parentheses. Bound term: $R(1/g_1 + W_t)/\sum n$ with the realised range of the reserve, evaluated after a quarter, half and all of the evaluation period, percentage points.}\label{tab:diag}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $\varepsilon = 1\,\%$ & $\varepsilon = 5\,\%$ \\
+\midrule
+Late jobs, whole period, \% & 1.06 (1.64) & 4.98 (5.54) \\
+Late jobs, first day of evaluation, \% & 1.05 (4.86) & 5.31 (10.79) \\
+Worst calendar day, \% & 4.40 (8.60) & 8.57 (12.22) \\
+Days above $1.5\varepsilon$, share & 0.19 & 0.11 \\
+Days above $2\varepsilon$, share & 0.14 & 0.04 \\
+Worst 24-hour window, \% & 5.19 (9.05) & 10.75 (18.92) \\
+Worst 6-hour window, \% & 15.9 (36.3) & 26.5 (50.9) \\
+\midrule
+Floor activations & 0 (0) & 0 (0) \\
+$\max g_t / \min g_t$ & 2.09 (3.86) & 2.09 (3.86) \\
+Bound term at $T/4$, pp & 0.96 (3.78) & 2.24 (7.59) \\
+Bound term at $T/2$, pp & 1.48 (5.80) & 2.68 (8.59) \\
+Bound term at $T$, pp & 0.90 (2.30) & 1.43 (3.23) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Over short windows the late fraction is far from the target. At a 5\,\% target the worst calendar day averages 8.6\,\% and the worst six-hour window 26.5\,\%; at 1\,\% they are 4.4\,\% and 15.9\,\%, and 14\,\% of the days exceed $2\varepsilon$. The worst windows are the daily peaks of the bursty series (HTTP Functions and Google), where the forecast error is largest and the reserve, set for the average, is too small. The guarantee of this paper is on the job-weighted rate over the horizon, and an SLA stated per hour or per day is a different requirement (Section~\ref{sec:5}).
 
 \subsection{Spark testbed}\label{sec:4.7}
 
-Table~\ref{tab:6} gives the testbed results for a 5\,\% target. Each policy was run three times with different workload seeds. The main comparison uses five-day runs (about 46,200 jobs per run after warm-up); the other policies were run for two days (about 17,900 jobs). Every run starts with a zero reserve.
+Table~\ref{tab:6} gives the testbed results for a 5\,\% target. Each policy was run three times with different workload seeds. The main comparison uses five trace days replayed at $60\times$ speed, about two hours of real time and 46,200 jobs per run after warm-up; the other policies were run for two trace days (about 48 minutes, 17,900 jobs). All jobs are single-task Spark jobs, and the controller assumed a start-up delay one step shorter than the real one (Section~\ref{sec:3.11}). The testbed therefore tests robustness to scheduler, start-up and measurement effects, with three runs per policy; it is not a production deployment. Every run starts with a zero reserve.
 
 \begin{sidewaystable}
 \caption{Spark testbed, target 5\,\%: mean $\pm$ 95\,\% CI over three runs, and the individual runs. Simulator: the same jobs and controller in the simulator, with workers joining 15\,s after the request as on the testbed.}\label{tab:6}
@@ -158,15 +267,15 @@ Table~\ref{tab:6} gives the testbed results for a 5\,\% target. Each policy was 
 \toprule
 Policy & Run length & Late jobs, \% & Runs, \% late & Mean workers & Over-prov., \% & Simulator, \% late \\
 \midrule
-Calibrated (daily refresh) & 5 days & $5.11 \pm 0.61$ & 5.00, 5.39, 4.94 & $21.67 \pm 0.75$ & $46.8 \pm 6.8$ & 5.16 \\
-Reactive, $U^* = 0.55$ & 5 days & $7.46 \pm 3.87$ & 8.29, 5.66, 8.42 & $24.16 \pm 0.46$ & $59.5 \pm 4.4$ & 1.22 \\
-Calibrated (daily refresh) & 2 days & $5.92 \pm 1.26$ & 5.39, 5.96, 6.41 & $22.35 \pm 0.68$ & $45.6 \pm 1.6$ & 5.15 \\
-Calibrated (refresh every step) & 2 days & $5.34 \pm 2.10$ & 4.38, 5.67, 5.97 & $22.75 \pm 0.87$ & $48.4 \pm 4.1$ & 5.13 \\
-Reactive, $U^* = 0.45$ & 2 days & $2.25 \pm 2.72$ & 1.02, 2.62, 3.12 & $30.36 \pm 0.24$ & $93.6 \pm 5.5$ & 0.25 \\
-Reactive, $U^* = 0.55$ & 2 days & $5.48 \pm 3.22$ & 4.35, 5.18, 6.89 & $25.24 \pm 0.51$ & $61.2 \pm 2.5$ & 0.51 \\
-Reactive, $U^* = 0.70$ & 2 days & $23.97 \pm 6.48$ & 23.14, 26.90, 21.88 & $20.15 \pm 0.24$ & $28.8 \pm 4.0$ & 4.60 \\
-Uncalibrated Erlang C + hold & 2 days & $26.96 \pm 8.28$ & 25.05, 30.81, 25.02 & $18.99 \pm 0.06$ & $23.6 \pm 2.9$ & 7.14 \\
-Uncalibrated Erlang C & 2 days & $47.05 \pm 11.82$ & 44.76, 52.52, 43.87 & $18.17 \pm 0.11$ & $17.4 \pm 2.3$ & 17.75 \\
+Calibrated (daily refresh) & 5 trace days & $5.11 \pm 0.61$ & 5.00, 5.39, 4.94 & $21.67 \pm 0.75$ & $46.8 \pm 6.8$ & 5.16 \\
+Reactive, $U^* = 0.55$ & 5 trace days & $7.46 \pm 3.87$ & 8.29, 5.66, 8.42 & $24.16 \pm 0.46$ & $59.5 \pm 4.4$ & 1.22 \\
+Calibrated (daily refresh) & 2 trace days & $5.92 \pm 1.26$ & 5.39, 5.96, 6.41 & $22.35 \pm 0.68$ & $45.6 \pm 1.6$ & 5.15 \\
+Calibrated (refresh every step) & 2 trace days & $5.34 \pm 2.10$ & 4.38, 5.67, 5.97 & $22.75 \pm 0.87$ & $48.4 \pm 4.1$ & 5.13 \\
+Reactive, $U^* = 0.45$ & 2 trace days & $2.25 \pm 2.72$ & 1.02, 2.62, 3.12 & $30.36 \pm 0.24$ & $93.6 \pm 5.5$ & 0.25 \\
+Reactive, $U^* = 0.55$ & 2 trace days & $5.48 \pm 3.22$ & 4.35, 5.18, 6.89 & $25.24 \pm 0.51$ & $61.2 \pm 2.5$ & 0.51 \\
+Reactive, $U^* = 0.70$ & 2 trace days & $23.97 \pm 6.48$ & 23.14, 26.90, 21.88 & $20.15 \pm 0.24$ & $28.8 \pm 4.0$ & 4.60 \\
+Uncalibrated Erlang C + hold & 2 trace days & $26.96 \pm 8.28$ & 25.05, 30.81, 25.02 & $18.99 \pm 0.06$ & $23.6 \pm 2.9$ & 7.14 \\
+Uncalibrated Erlang C & 2 trace days & $47.05 \pm 11.82$ & 44.76, 52.52, 43.87 & $18.17 \pm 0.11$ & $17.4 \pm 2.3$ & 17.75 \\
 \bottomrule
 \end{tabularx}
 \end{sidewaystable}
@@ -177,7 +286,7 @@ Uncalibrated Erlang C & 2 days & $47.05 \pm 11.82$ & 44.76, 52.52, 43.87 & $18.1
 \caption{Five-day testbed runs of the calibrated rule and of reactive scaling with $U^* = 0.55$ on the same workload: arrivals and active workers (hourly means), and the late fraction cumulated since the end of warm-up (thick) and over the last 24 hours (thin).}\label{fig:6}
 \end{figure}
 
-\textbf{The calibrated rule reaches the target on the real cluster.} Over five days it leaves $5.11 \pm 0.61$\,\% of jobs late (5.00, 5.39 and 4.94\,\% in the three runs), against 5.92\,\% over two days. The difference is the start-up transient. The reserve starts at zero and has to grow to about 5--7 load units before the cluster is large enough; the jobs that are late meanwhile weigh less in a longer run, as Theorem~\ref{thm:sla} predicts. Fig.~\ref{fig:6} shows the cumulative late fraction falling from above 10\,\% on the first day to 5.0\,\% at the end. The fraction over the last 24 hours still varies between runs (2.9, 7.6 and 4.5\,\%): the guarantee concerns the long-run average, and a single day is not long enough for it.
+\textbf{The calibrated rule comes close to the target on the real cluster.} Over five trace days it leaves $5.11 \pm 0.61$\,\% of jobs late (5.00, 5.39 and 4.94\,\% in the three runs, one of them above the target), against 5.92\,\% over two trace days. The difference is the start-up transient. The reserve starts at zero and has to grow to about 5--7 load units before the cluster is large enough; the jobs that are late meanwhile weigh less in a longer run, as Theorem~\ref{thm:sla} predicts. Fig.~\ref{fig:6} shows the cumulative late fraction falling from above 10\,\% on the first day to 5.0\,\% at the end. The fraction over the last 24 hours still varies between runs (2.9, 7.6 and 4.5\,\%): the guarantee concerns the long-run average, and a single day is not long enough for it.
 
 \textbf{It does so although the simulator is wrong about the platform.} The rule uses 21.7 workers on average where the simulator needs 18.6 for the same jobs. Service takes 6--9\,\% longer than nominal on the throttled workers, start-up time varies, and 1--2.6\,\% of jobs are late even in steps with enough capacity because of scheduling and executor jitter. The reserve absorbs all of this without a model of it.
 
