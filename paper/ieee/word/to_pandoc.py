@@ -124,6 +124,7 @@ for i, (key, t) in enumerate(items, 1):
     refs.append("[" + str(i) + "] " + t)
 bib = "\\section*{REFERENCES}\n\n" + "\n\n".join(refs) + "\n\n"
 body = re.sub(r"\\begin\{thebibliography\}.*?\\end\{thebibliography\}", lambda m: bib, body, flags=re.S)
+body = body.replace("\\hskip 1em plus 0.5em minus 0.4em\\relax", " ")   # IEEEtran bbl spacing
 
 body = re.sub(r"\\multicolumn\{(\d+)\}\{(?:[^{}]|\{\})*\}", r"\\multicolumn{\1}{l}", body)
 
