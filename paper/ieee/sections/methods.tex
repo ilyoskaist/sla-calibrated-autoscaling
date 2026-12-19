@@ -2,7 +2,7 @@
 
 \section{Methods}\label{sec:3}
 
-This section defines the problem, the autoscaling rule and the experiments used to evaluate it. Sections~\ref{sec:3.1}--\ref{sec:3.6} give the system model and the service-level agreement, then the components of the rule: the load forecast, Erlang C sizing, the calibrated reserve, the scaling logic and the online estimate of the service rate. Section~\ref{sec:3.7} states the guarantee, whose proof is in Appendix~\ref{app:A}. Sections~\ref{sec:3.8}--\ref{sec:3.12} describe the baselines, the workloads, the simulator, the Spark testbed and the metrics and statistical tests.
+This section defines the problem, the autoscaling rule, and the experiments used to evaluate it. Sections~\ref{sec:3.1}--\ref{sec:3.6} give the system model and the service-level agreement, then the components of the rule: the load forecast, Erlang C sizing, the calibrated reserve, the scaling logic, and the online estimate of the service rate. Section~\ref{sec:3.7} states the guarantee, whose proof is in Appendix~\ref{app:A}. Sections~\ref{sec:3.8}--\ref{sec:3.12} describe the baselines, the workloads, the simulator, the Spark testbed, and the metrics and statistical tests.
 
 \subsection{System model and service-level agreement}\label{sec:3.1}
 
@@ -17,7 +17,7 @@ The service-level agreement (SLA) bounds the fraction of jobs that wait too long
 \begin{equation}
   P(W_q > t^*) \le \varepsilon, \label{eq:1}
 \end{equation}
-where $W_q$ is the time a job spends in the queue, $t^*$ a waiting-time threshold and
+where $W_q$ is the time a job spends in the queue, $t^*$ a waiting-time threshold, and
 $\varepsilon$ the allowed fraction. We call a job \emph{late} if $W_q > t^*$. Let $n_t$ be the
 number of jobs that arrive in step $t$ and $\ell_t$ the number of them that are late. The
 quantity the SLA constrains is the job-weighted late fraction
@@ -27,21 +27,21 @@ quantity the SLA constrains is the job-weighted late fraction
 With $t^* \le \Delta$, $\ell_t$ is known exactly one step later: every job of step $t$ has by then
 either started or waited longer than $t^*$.
 
-Unless stated otherwise $\Delta = 5$~min, $\tau = 4$ (a start-up delay of 15~min) and $t^* = 1$~min.
+Unless stated otherwise, $\Delta = 5$~min, $\tau = 4$ (a start-up delay of 15~min), and $t^* = 1$~min.
 
 \subsection{Workload forecast}\label{sec:3.2}
 
 The controller needs the number of arrivals $\tau$ steps ahead, in the first step in which nodes
 requested now serve. We use additive Holt--Winters smoothing with a daily season ($m = 288$ steps) and fixed
-level, trend and seasonal smoothing constants 0.3, 0.01 and 0.3; the first day initialises the
+level, trend, and seasonal smoothing constants 0.3, 0.01, and 0.3; the first day initializes the
 level and seasonal terms. $F_t$ denotes the forecast, made at the end of step $t$, of the arrivals
 in step $t + \tau$. The method does not depend on this choice: Section~\ref{sec:4.2} repeats the
-experiments with a last-value forecast, a seasonal autoregression and an oracle that knows the
+experiments with a last-value forecast, a seasonal autoregression, and an oracle that knows the
 future count.
 
 \subsection{Sizing by the Erlang C delay formula}\label{sec:3.3}
 
-For a stationary $M/M/c$ queue with arrival rate $\lambda$, service rate $\mu$ and offered load
+For a stationary $M/M/c$ queue with arrival rate $\lambda$, service rate $\mu$, and offered load
 $a = \lambda/\mu < c$, the probability that a job has to wait is the Erlang C formula $C(c, a)$,
 and
 \begin{equation}
@@ -51,8 +51,8 @@ The sizing rule returns the smallest number of nodes that satisfies the SLA for 
 \begin{equation}
   S(P; \mu) = \min\bigl\{ c : C(c, a)\, e^{-(c\mu - \lambda)\, t^*} \le \varepsilon \bigr\}, \label{eq:3}
 \end{equation}
-with $\lambda = P/\Delta$, where $P$ is the number of arrivals per step the cluster is provisioned for. For non-exponential
-service times the exponent is multiplied by $2/(1 + c_s^2)$ (Allen--Cunneen approximation), $c_s$
+with $\lambda = P/\Delta$, where $P$ is the number of arrivals per step the cluster is provisioned for. For nonexponential
+service times, the exponent is multiplied by $2/(1 + c_s^2)$ (Allen--Cunneen approximation), $c_s$
 being the coefficient of variation of the service time. Rule~\eqref{eq:3} assumes a stationary
 queue that has reached steady state within a step; Section~\ref{sec:4.1} measures how far real
 workloads are from that.
@@ -97,14 +97,14 @@ $\sqrt{\max(F_t, 1)}$ a Poisson floor for the error scale (the forecast is clipp
 step, so the root is defined and the numerator is at least one), $\bar n_t$ an exponential moving
 average of the number of jobs per step (weight 0.01, started at the mean of the first day and at
 least one, so $\bar n_t > 0$), and $\eta$ a dimensionless gain. The two clippings bound the step
-size away from zero, as the guarantee requires. With this normalisation a step in which all jobs are late raises the reserve
+size away from zero, as the guarantee requires. With this normalization, a step in which all jobs are late raises the reserve
 by about $\eta(1 - \varepsilon)$ error scales. We use $\eta = 0.1$ throughout. It is the same for all
-workloads and is not tuned per trace: with it a step in which all jobs are late moves the reserve
+workloads and is not tuned per trace: with it, a step in which all jobs are late moves the reserve
 by a tenth of an error scale, and Section~\ref{sec:4.5} shows the trade-off it sets
 between cost and recovery speed for $\eta$ from 0.05 to 0.2. The step size is recomputed once per day and held constant in
 between; the reason is the guarantee of Section~\ref{sec:3.7}, whose bound contains the variation
 of $1/g$. The floor $r_{\min,t} = -\max_{u \le t} F_u$ only prevents the reserve from drifting below
-the point where forecast plus reserve is zero; it is non-increasing in $t$, and it was never
+the point where forecast plus reserve is zero; it is nonincreasing in $t$, and it was never
 active in the runs reported here (Section~\ref{sec:4.6}). The reserve starts at $r_0 = 0$.
 
 \subsection{Scaling logic}\label{sec:3.5}
@@ -132,14 +132,14 @@ Section~\ref{sec:4.5} quantifies the difference.
 \subsection{Guarantee}\label{sec:3.7}
 
 Three assumptions are needed: bounded jobs per step and step sizes bounded away from zero and
-infinity (A1); \emph{pathwise eventual safety} (A2): on the sample path considered there is a
+infinity (A1); \emph{pathwise eventual safety} (A2): on the sample path considered, there is a
 capacity within the cluster limit which, held for a bounded number of steps, keeps the late
-fraction of \emph{every} step within $\varepsilon$; and a non-decreasing sizing rule that reaches
+fraction of \emph{every} step within $\varepsilon$; and a nondecreasing sizing rule that reaches
 that capacity for a large enough reserve (A3). A2 is stronger than feasibility of the target on
 average: a step with fewer than $1/\varepsilon$ jobs must then have no late job at all. It holds,
 for example, when service times are bounded and the cluster limit is large enough for arriving
 jobs to find idle nodes once a backlog has drained, and it can fail for unbounded service times or
-when the platform makes jobs late at any capacity (Appendix~\ref{app:A.2}). Under A1--A3 the
+when the platform makes jobs late at any capacity (Appendix~\ref{app:A.2}). Under A1--A3, the
 reserve stays bounded above, and two statements follow (Appendix~\ref{app:A}).
 
 \emph{Constant step size} (Theorem~\ref{thm:const}). The excess of late jobs over the allowance
@@ -153,13 +153,13 @@ which decreases as $1/T$ when the number of jobs grows linearly with the horizon
 \begin{equation}
   V_T \le \varepsilon + R\, \frac{1/g_1 + W_T}{\sum_{t<T} n_t}, \label{eq:7b}
 \end{equation}
-where $R$ is the range of the reserve and $W_T$ the upward variation of $1/g$. This bound vanishes
-only if $W_T$ grows more slowly than $\sum_{t<T} n_t$. With the daily refresh used here $W_T$ grows
+where $R$ is the range of the reserve and $W_T$ is the upward variation of $1/g$. This bound vanishes
+only if $W_T$ grows more slowly than $\sum_{t<T} n_t$. With the daily refresh used here, $W_T$ grows
 with the number of days, so for the implemented rule \eqref{eq:7b} is a finite-horizon bound, which
-Section~\ref{sec:4.6} evaluates on the realised path; it is not a statement that the excess
+Section~\ref{sec:4.6} evaluates on the realized path; it is not a statement that the excess
 vanishes. The frozen schedule of Section~\ref{sec:4.6} satisfies \eqref{eq:7}.
 
-Nothing further is assumed about the arrival process, the service-time distribution or the
+Nothing further is assumed about the arrival process, the service-time distribution, or the
 forecaster: the statements hold on every path on which A2 holds. The argument instantiates the one
 used for adaptive conformal inference and conformal decision theory, with a lemma that accounts
 for the start-up delay and the scaling logic of Section~\ref{sec:3.5}.
@@ -177,9 +177,9 @@ scale-up and hold logic of Section~\ref{sec:3.5}.}\label{tab:baselines}
 Policy & Sizing & Margin / knob \\
 \midrule
 Static & fixed $N$ (peak, chosen in hindsight) & --- \\
-Reactive, utilisation & $N = \lceil \lambda_t / (\mu U^*) \rceil$ from the current rate; scale-in below $0.9N$ & $U^* \in \{0.40, \dots, 0.90\}$ \\
+Reactive, utilization & $N = \lceil \lambda_t / (\mu U^*) \rceil$ from the current rate; scale-in below $0.9N$ & $U^* \in \{0.40, \dots, 0.90\}$ \\
 Reactive, Erlang C & rule~\eqref{eq:3} on the current rate & $\varepsilon' \in \{0.001, \dots, 0.2\}$ \\
-Predictive rule with fixed margin & forecast $+\, k \hat\sigma$, utilisation or Erlang C sizing, 3-step cooldown, immediate release & $k \in \{0, \dots, 3\}$ \\
+Predictive rule with fixed margin & forecast $+\, k \hat\sigma$, utilization or Erlang C sizing, 3-step cooldown, immediate release & $k \in \{0, \dots, 3\}$ \\
 Uncalibrated Erlang C & rule~\eqref{eq:3} on the forecast, immediate release & target $\varepsilon$ \\
 Uncalibrated Erlang C + hold & rule~\eqref{eq:3} on the forecast with the logic of Section~\ref{sec:3.5} and $\eta = 0$ & target $\varepsilon$ \\
 ACI + Erlang C & forecast + conformal quantile of the last day's forecast errors; the miscoverage level follows adaptive conformal inference with step 0.01 & $\alpha = \varepsilon$, or swept over $\{0.005, \dots, 0.5\}$ \\
@@ -191,12 +191,12 @@ Calibrated (this paper) & Sections~\ref{sec:3.2}--\ref{sec:3.6} & target $\varep
 \end{table*}
 
 The predictive rule with fixed margin provisions for the forecast plus $k$ standard deviations of
-the recent forecast error; with utilisation sizing it is $N = \lceil (F_t + k\hat\sigma_t)/(\Delta\mu U^*) \rceil$.
+the recent forecast error; with utilization sizing it is $N = \lceil (F_t + k\hat\sigma_t)/(\Delta\mu U^*) \rceil$.
 
 \emph{Adapted BACC control + Erlang C} (``adapted BACC'' for short) transcribes Section~III of \cite{Liu2026} (v2) with its published
 parameters where they are given, for a decision at every control step. Each completed step gives a score
 $q = (y + c)/(\hat y + c)$, clipped to $[1/20, 20]$, where $y$ is the observed count and $\hat y$ the forecast of it made $\tau$
-steps earlier; the last 12 hours of scores are kept. With $K$ stored scores and risk tolerance $\kappa$
+steps earlier; the last 12 hours of scores are kept. With $K$ stored scores and risk tolerance $\kappa$,
 the calibrated demand is $(\hat y + c)\, q_{(j)} - c$, where $q_{(j)}$ is the $j$-th smallest score and $j = \min\bigl(K, \lceil (K+1)(1-\kappa) \rceil\bigr)$. The
 tolerance is paced by $e = \max(\text{rolling 24-hour}, \text{cumulative violation rate}) -
 \varepsilon$ with steps 1.0 ($e > 0$) and 0.2 ($e \le 0$) within $[0.2\varepsilon, 0.9]$, starting
@@ -206,11 +206,11 @@ score constant $c$ is not reported; we use $c = 1$ job per step and check $c = 1
 (about the mean load per step). Two parts of BACC are replaced: the measured load--violation
 profile used for sizing becomes Erlang C rule~\eqref{eq:3}, so that all rules size alike, and the
 per-minute early trigger is dropped because our controller already decides at every step.
-\emph{SLO-paced conformal} is an earlier, simplified version of the same feedback law (additive
+The \emph{SLO-paced conformal} baseline is an earlier, simplified version of the same feedback law (additive
 scores, a 3-hour rolling window, no ceiling), kept as an ablation.
 
 It is not the published BACC system, and each value of $c$ is reported as a separate
-policy. Swept families (utilisation, $k$, $\alpha$) are compared at equal SLA by interpolating
+policy. Swept families (utilization, $k$, $\alpha$) are compared at equal SLA by interpolating
 their cost--violation curve at the target; this gives them a knob chosen in hindsight per trace.
 
 \subsection{Workloads}\label{sec:3.9}
@@ -240,8 +240,8 @@ are drawn as a Poisson process whose rate follows the rescaled counts minute by 
 minute arrival times are uniform. This keeps the shape of the real load (daily cycle, ramps, bursts
 at minute resolution) and adds Poisson noise below that resolution; it is an assumption, since the
 Azure Functions trace does not record individual arrival times. Service times are independent of
-the trace: exponential with mean 2~min, so the mean offered load is 20 nodes; log-normal service
-times with coefficient of variation 0.5 and 2 are used as a sensitivity check. The first days of
+the trace: exponential with a mean of 2~min, so the mean offered load is 20 nodes; log-normal service
+times with coefficients of variation of 0.5 and 2 are used as a sensitivity check. The first days of
 each series (Table~\ref{tab:2}) warm up the forecaster and the controller and are excluded from
 all metrics. Appendix~\ref{app:B} describes the extraction, the anomalies of the Google series
 (gaps, a burst day, resubmissions), which were kept, and the generation of jobs.
@@ -249,14 +249,14 @@ all metrics. Appendix~\ref{app:B} describes the extraction, the anomalies of the
 \subsection{Simulator}\label{sec:3.10}
 
 The simulator is an event-driven FCFS multi-server queue advanced one control step at a time.
-Within a step the number of nodes is constant; when it decreases, running jobs complete and no new
+Within a step, the number of nodes is constant; when it decreases, running jobs complete and no new
 job starts until fewer nodes are busy than allowed. It was validated against the analytic
 value~\eqref{eq:2} for stationary input.
 Unless stated otherwise, every configuration is run with 10 independent seeds for arrivals and service times.
 
 \subsection{Spark testbed}\label{sec:3.11}
 
-To test the controller against a real scheduler, real process start-up and measurement noise, we
+To test the controller against a real scheduler, real process start-up, and measurement noise, we
 run it on an Apache Spark 3.5.3 standalone cluster in Docker on one server (Intel Core i9-14900KF,
 32 logical CPUs, 123~GB RAM, Ubuntu 26.04).
 \begin{itemize}
@@ -280,11 +280,11 @@ if workers served one step earlier than they do. We report this as it was run; i
 platform effect that the controller does not model, and the simulator column of
 Table~\ref{tab:6} replays the same mismatch.
 \item \textbf{Cold start.} The first task on a fresh executor pays a JVM and Python start-up of a
-few hundred milliseconds of CPU. Under the 0.25-CPU limit and $60\times$ compression this would
+few hundred milliseconds of CPU. Under the 0.25-CPU limit and $60\times$ compression, this would
 amount to several trace minutes, which no uncompressed deployment sees, so the CPU limit is applied
 when the first task starts computing. Without this, the late fraction of the reactive rule at $U^* = 0.55$
-rose from 5.5 to 9.5\,\% (Appendix~\ref{app:C}).
-\item \textbf{Controller.} A host-side process reads arrivals, start and completion events,
+rose from 5.5\,\% to 9.5\,\% (Appendix~\ref{app:C}).
+\item \textbf{Controller.} A host-side process reads arrivals, start, and completion events,
 computes the decision with the same code as the simulator and adds or removes worker containers.
 \item \textbf{Runs.} Each policy is run three times with different seeds; the first 60 steps of
 each run are excluded. Per-machine calibration fixes the task size that gives the nominal service
@@ -292,13 +292,13 @@ time.
 \end{itemize}
 
 The testbed therefore tests robustness to a real scheduler, real start-up and measurement
-noise and an error in the assumed start-up delay ($\tau = 3$ against 4); with single-task jobs,
-three runs per policy and time compression it is not a production deployment and gives no
+noise, and an error in the assumed start-up delay ($\tau = 3$ against 4); with single-task jobs,
+three runs per policy, and time compression, it is not a production deployment and gives no
 production guarantee.
 
-Policies on the testbed: the calibrated rule and reactive utilisation scaling with $U^* = 0.55$
-over five trace days; and over two trace days the calibrated rule (step size refreshed once a day or at every
-step), Erlang C without calibration with and without the hold rule, and reactive utilisation
+Policies on the testbed: the calibrated rule and reactive utilization scaling with $U^* = 0.55$
+over five trace days; and over two trace days, the calibrated rule (step size refreshed once a day or at every
+step), Erlang C without calibration with and without the hold rule, and reactive utilization
 scaling with $U^* \in \{0.45, 0.55, 0.70\}$.
 
 \subsection{Metrics and statistical analysis}\label{sec:3.12}
@@ -312,10 +312,10 @@ one. Zero means every node was busy all the time; the metric is independent of t
 $\varepsilon$ (also reported at $1.1\varepsilon$ and $1.25\varepsilon$).
 \item \textbf{Cost at equal SLA}: the over-provisioning a policy needs to reach an achieved late
 fraction of exactly the target. Every family is treated alike: its runs over its knob (the target
-$\varepsilon$ for target-driven rules, including the calibrated one, run at 0.5, 0.75, 1, 2, 5 and
-10\,\% for this purpose; $U^*$, $k$ or $\alpha$ for swept rules) form a cost--violation curve, which
+$\varepsilon$ for target-driven rules, including the calibrated one, run at 0.5, 0.75, 1, 2, 5, and
+10\,\% for this purpose; $U^*$, $k$, or $\alpha$ for swept rules) form a cost--violation curve, which
 is interpolated log-linearly at the target. A family that does not bracket the target on a trace
-and seed does not reach it there. As a sensitivity analysis we also report a looser
+and seed does not reach it there. As a sensitivity analysis, we also report a looser
 criterion, under which a target-driven rule is counted at its own target if it achieves at most
 1.25 times it.
 \end{itemize}

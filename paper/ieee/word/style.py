@@ -42,4 +42,10 @@ for t in d.tables:
 # margins
 for s in d.sections:
     s.left_margin = s.right_margin = Pt(54); s.top_margin = s.bottom_margin = Pt(54)
+# numbered lists as 1), 2), ... (IEEE style)
+from docx.oxml.ns import qn
+for lt in d.part.numbering_part.element.iter(qn("w:lvlText")):
+    v = lt.get(qn("w:val"))
+    if v and v.endswith(".") and v.startswith("%"):
+        lt.set(qn("w:val"), v[:-1] + ")")
 d.save(sys.argv[2])

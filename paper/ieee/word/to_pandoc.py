@@ -20,7 +20,13 @@ def cite(m):
     nums = [cites[k] for k in keys]
     if opt:
         return "[" + nums[0] + ", " + opt + "]"
-    return ", ".join("[" + n + "]" for n in nums)
+    ns = sorted(set(int(n) for n in nums)); out = []; i = 0
+    while i < len(ns):                      # compress runs of three or more, as the cite package does
+        j = i
+        while j + 1 < len(ns) and ns[j + 1] == ns[j] + 1: j += 1
+        out += ["[%d]–[%d]" % (ns[i], ns[j])] if j - i >= 2 else ["[%d]" % n for n in ns[i:j + 1]]
+        i = j + 1
+    return ", ".join(out)
 body = re.sub(r"\\cite(?:\[([^\]]*)\])?\{([^}]*)\}", cite, body)
 
 # --- headings with their numbers
@@ -126,11 +132,13 @@ SUP = str.maketrans("0123456789-+", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺")
 def plain(m):
     t = m.group(1)
     t2 = re.sub(r"10\^\{([^}]*)\}", lambda k: "10" + k.group(1).translate(SUP), t)
-    for a, b in ((r"\pm", "±"), (r"\cdot", "·"), (r"\varepsilon", "ε"), (r"\alpha", "α"), (r"\eta", "η"),
+    for a, b in ((r"\pm", "±"), (r"\cdot", " · "), (r"\varepsilon", "ε"), (r"\alpha", "α"), (r"\eta", "η"),
                  (r"\le", "≤"), (r"\times", "×"), (r"\hat\sigma", "σ̂"), (r"\tau", "τ"), (r"\mu", "μ"),
                  (r"\lambda", "λ"), (r"\,", " "), (r"{\le}", "≤"), (r"\;", " ")):
         t2 = t2.replace(a, b)
     t2 = t2.replace("{≤}", "≤").replace("{", "").replace("}", "")
+    t2 = re.sub(r"(?<![\w.])-(?=\d)", "−", t2)   # minus sign, not hyphen
+    t2 = re.sub(r" +", " ", t2).replace(" · ", " · ")
     if "\\" in t2 or "^" in t2 or "_" in t2:
         return m.group(0)
     return t2

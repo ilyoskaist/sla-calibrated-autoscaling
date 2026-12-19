@@ -118,7 +118,7 @@ def fig_frontier():
     c = pd.read_csv(os.path.join(RES, "stage2_conformal_runs.csv"))
     d = pd.concat([a, c[c.family != "Calibrated: HW + Erlang C"]])
     d = d[d.cv == 1.0].groupby(["trace", "family", "knob"], as_index=False)[["viol_pct", "over_pct"]].mean()
-    fams = [("Reactive: utilisation", "Reactive, utilisation target", MAGENTA, "D", ":"),
+    fams = [("Reactive: utilisation", "Reactive, utilization target", MAGENTA, "D", ":"),
             ("Report rule: HW + Erlang C", r"Forecast + $k\sigma$, Erlang C", YELLOW, "v", "-."),
             ("ACI swept: HW + Erlang C", r"ACI, swept $\alpha$", AQUA, "^", "-."),
             ("SLO-paced conformal: HW + Erlang C", "SLO-paced conformal level", ORANGE, "s", "--"),
@@ -199,7 +199,7 @@ def fig_testbed(base=None, seed="seed0"):
     five = os.path.isdir(os.path.join(base, "calibrated_daily_5d", seed))
     cal = "calibrated_daily_5d" if five else "calibrated_daily"
     rea = "reactive_u055_5d" if five else "reactive_u055"
-    runs = [(cal, "Calibrated reserve", BLUE, "-"), (rea, "Reactive, utilisation 0.55", ORANGE, "--")]
+    runs = [(cal, "Calibrated reserve", BLUE, "-"), (rea, "Reactive, utilization 0.55", ORANGE, "--")]
     fig, axes = plt.subplots(3, 1, figsize=(6.4, 6.2), sharex=True, gridspec_kw={"height_ratios": [0.8, 1.1, 1.3]})
     WARM, M5 = 60, 288                                           # warm-up steps; steps per trace day
     for i, (pol, lab, col, ls) in enumerate(runs):

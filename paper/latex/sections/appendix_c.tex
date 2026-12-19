@@ -1,14 +1,15 @@
 
 \section{Testbed calibration and cold-start handling}\label{app:C}
 \setcounter{table}{0}
+\renewcommand{\thetable}{C\arabic{table}}
 
-This appendix documents the measurements behind the testbed experiments of Section~\ref{sec:4.7}: the calibration of the service time and the start-up delay (Appendix~\ref{app:C.1}), the start-up times observed during the campaigns (Appendix~\ref{app:C.2}), the handling of the cold start of a new executor (Appendix~\ref{app:C.3}) and the isolation of the testbed from other load on the server (Appendix~\ref{app:C.4}).
+This appendix documents the measurements behind the testbed experiments of Section~\ref{sec:4.7}: the calibration of the service time and the start-up delay (Appendix~\ref{app:C.1}), the start-up times observed during the campaigns (Appendix~\ref{app:C.2}), the handling of the cold start of a new executor (Appendix~\ref{app:C.3}), and the isolation of the testbed from other load on the server (Appendix~\ref{app:C.4}).
 
 \subsection{Calibration of service time and start-up}\label{app:C.1}
 
 Two quantities of the testbed depend on the machine and are measured before a campaign.
 
-\emph{Task size.} A job runs a pure-Python k-means pass over a number of points chosen so that its duration equals the drawn service time. The calibration starts four throttled workers, submits 60 jobs of 60,000 points 0.8 s apart, discards the first ten (interpreter warm-up) and divides the size by the median duration. On the server this gave 58,264 points per second. During the campaigns the median ratio of measured to nominal duration was 1.06--1.09 (Table~\ref{tab:C1}): jobs run 6--9\,\% slower than nominal, presumably because of contention among up to 48 workers on 16 cores, which the calibration with four workers does not see.
+\emph{Task size.} A job runs a pure-Python k-means pass over a number of points chosen so that its duration equals the drawn service time. The calibration starts four throttled workers, submits 60 jobs of 60,000 points 0.8 s apart, discards the first ten (interpreter warm-up), and divides the size by the median duration. On the server this gave 58,264 points per second. During the campaigns, the median ratio of measured to nominal duration was 1.06--1.09 (Table~\ref{tab:C1}): jobs run 6--9\,\% slower than nominal, presumably because of contention among up to 48 workers on 16 cores, which the calibration with four workers does not see.
 
 \emph{Start-up allowance.} A requested worker should register 15 s (three control steps) after the request. Part of that time is the real start-up of a container and its Spark executor. The calibration starts three workers at once, four times, and measures the time until each registers with the driver; the allowance is the 90th percentile plus 1 s, at most 14 s. On the server this gave 4.82 s. The controller therefore launches a requested worker $15 - 4.82 = 10.18$~s after the request, so that a worker with a typical start-up registers after about 15 s.
 
@@ -32,9 +33,9 @@ Start-up is slower when many workers start together. The reactive rule adds 2.4 
 
 \subsection{Cold start of a new executor}\label{app:C.3}
 
-The first task on a fresh executor pays for starting the Python worker and loading the k-means code, a few hundred milliseconds of CPU. A deployment at real time scale would hardly notice this, but under $60\times$ compression and a 0.25-CPU limit it becomes several seconds of compressed time, that is, several trace minutes, and the job is late. In the first campaign the CPU limit was applied as soon as a worker registered, and this artefact dominated: policies that add many workers were penalised for an effect that does not exist at the real time scale.
+The first task on a fresh executor pays for starting the Python worker and loading the k-means code, a few hundred milliseconds of CPU. A deployment at real time scale would hardly notice this, but under $60\times$ compression and a 0.25-CPU limit it becomes several seconds of compressed time, that is, several trace minutes, and the job is late. In the first campaign the CPU limit was applied as soon as a worker registered, and this artefact dominated: policies that add many workers were penalized for an effect that does not exist at the real time scale.
 
-From the second campaign on, a worker runs without the CPU limit until its first task starts computing (signalled by a marker file the task writes), or for at most 10 s after registration, and is then limited to 0.25 CPU. The first task's own computation is therefore still throttled for most of its duration; only the interpreter start-up is not. Table~\ref{tab:C2} compares the two campaigns on the same jobs.
+From the second campaign on, a worker runs without the CPU limit until its first task starts computing (signaled by a marker file the task writes), or for at most 10 s after registration, and is then limited to 0.25 CPU. The first task's own computation is therefore still throttled for most of its duration; only the interpreter start-up is not. Table~\ref{tab:C2} compares the two campaigns on the same jobs.
 
 \begin{table}[htbp]
 \caption{Effect of the cold-start handling (two-day runs, three seeds, target 5\,\%).}\label{tab:C2}
