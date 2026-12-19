@@ -54,9 +54,10 @@ def fig_decomposition():
              ("3 oracle, start-up", "Oracle, start-up delay,\nimmediate release"),
              ("3h oracle, start-up, hold", "Oracle, start-up delay,\nhold"),
              ("4 oracle, instant", "Oracle, no delay"),
+             ("5 oracle rate", "Oracle rate (expected count),\nno delay"),
              ("6 smooth within step", "Oracle, no delay,\narrivals smoothed within step"),
              ("7 stationary", "Stationary Poisson arrivals")]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 4.3), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 4.7), sharey=True)
     for ax, tg in zip(axes, (5.0, 1.0)):
         m = d[d.target == tg].groupby(["rung", "trace"]).viol_pct.mean().groupby("rung").mean()
         v = [m[r] for r, _ in rungs][::-1]
