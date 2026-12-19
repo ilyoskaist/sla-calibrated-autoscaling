@@ -443,6 +443,10 @@ core = files["docProps/core.xml"].decode()
 core = re.sub(r"<dc:title>.*?</dc:title>|<dc:title/>", "<dc:title>%s</dc:title>" % TITLE, core)
 core = re.sub(r"<dc:creator>.*?</dc:creator>", "<dc:creator>Ilyos Khujayarov</dc:creator>", core)
 core = re.sub(r"<cp:lastModifiedBy>.*?</cp:lastModifiedBy>", "<cp:lastModifiedBy></cp:lastModifiedBy>", core)
+import datetime
+now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:00Z")
+core = re.sub(r"(<dcterms:(?:created|modified)[^>]*>)[^<]*", lambda m: m.group(1) + now, core)
+core = re.sub(r"<cp:revision>[^<]*</cp:revision>", "<cp:revision>1</cp:revision>", core)
 files["docProps/core.xml"] = core.encode()
 
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
